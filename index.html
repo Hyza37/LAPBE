@@ -1172,6 +1172,120 @@
     .minutos-input{flex:1 1 120px}
   }
 
+  /* ---------- calendário de aulas, opções de inscrição e semestres ---------- */
+  .proximas-aulas{
+    margin-top:20px;background:var(--card);border:1px solid var(--line);
+    border-radius:24px;padding:30px 32px;box-shadow:var(--shadow);
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .proximas-aulas h3{font-family:"Cormorant Garamond",serif;font-size:1.85rem;font-weight:600;line-height:1.15;margin:0 0 6px;color:var(--navy)}
+  :root[data-theme="dark"] .proximas-aulas h3{color:#F5F7FA}
+  .proximas-aulas .proximas-note{margin:0 0 20px;color:var(--muted);max-width:68ch}
+  .aulas-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .aula-card{
+    border:1px solid var(--line);border-radius:18px;padding:20px 22px;background:var(--input-bg);
+    display:flex;flex-direction:column;align-items:flex-start;gap:8px;overflow-wrap:break-word;
+  }
+  .aula-card.encerrada{opacity:.78}
+  .aula-card h4{margin:0;font-size:1.18rem;line-height:1.3;color:var(--navy)}
+  :root[data-theme="dark"] .aula-card h4{color:#F5F7FA}
+  .aula-card .aula-quando{margin:0;font-weight:800;color:var(--ink)}
+  .aula-card .aula-detalhe{margin:0;color:var(--muted);font-size:.97rem}
+  .aula-badge{
+    display:inline-flex;align-items:center;gap:7px;border-radius:999px;
+    padding:6px 14px;font-weight:800;font-size:.9rem;line-height:1.35;
+  }
+  .aula-badge.aberta{background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-text)}
+  .aula-badge.fechada{background:var(--sky-soft);border:1px solid var(--line);color:var(--muted)}
+  .aula-badge.cancelada{background:var(--error-bg);border:1px solid var(--error-border);color:var(--error-text)}
+  .aula-card .btn{margin-top:auto}
+  .aulas-aviso{
+    border:1px dashed var(--line);border-radius:18px;padding:26px 24px;text-align:center;
+    color:var(--muted);background:var(--sky-soft);
+  }
+  .aulas-aviso strong{display:block;font-size:1.12rem;color:var(--navy);margin-bottom:6px}
+  :root[data-theme="dark"] .aulas-aviso strong{color:#F5F7FA}
+  .aulas-aviso p{margin:0 auto;max-width:56ch}
+  .aula-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .aula-opcao{
+    display:flex;gap:13px;align-items:flex-start;cursor:pointer;
+    border:1px solid var(--line);border-radius:16px;padding:17px 18px;background:var(--input-bg);
+    transition:border-color .2s ease,background-color .25s ease,box-shadow .2s ease;
+  }
+  .aula-opcao:hover{border-color:var(--gold)}
+  .aula-opcao:has(input:checked){border-color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy);background:var(--gold-soft)}
+  :root[data-theme="dark"] .aula-opcao:has(input:checked){border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+  .aula-opcao:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
+  .aula-opcao.encerrada{opacity:.72;cursor:not-allowed}
+  .aula-opcao input[type="radio"]{
+    width:22px;height:22px;min-height:22px;flex:0 0 auto;margin:3px 0 0;padding:0;
+    accent-color:var(--navy);
+  }
+  .aula-opcao .aula-opcao-texto{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+  .aula-opcao strong{font-size:1.06rem;line-height:1.3;color:var(--navy);overflow-wrap:break-word}
+  :root[data-theme="dark"] .aula-opcao strong{color:#F5F7FA}
+  .aula-opcao .aula-quando{font-weight:800;color:var(--ink)}
+  .aula-opcao .aula-detalhe{color:var(--muted);font-size:.95rem}
+  .semestres-card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:24px 26px;box-shadow:var(--shadow);margin-bottom:30px;
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .semestres-card h3{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+  :root[data-theme="dark"] .semestres-card h3{color:#F5F7FA}
+  .semestres-card .semestres-note{margin:0 0 18px;color:var(--muted)}
+  .semestres-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .semestre-item{
+    border:1px solid var(--line);border-radius:16px;padding:17px 19px;background:var(--input-bg);
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;
+  }
+  .semestre-item.atual{border-color:var(--gold);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold)}
+  .semestre-item .semestre-nome{font-weight:800;font-size:1.08rem;color:var(--navy)}
+  :root[data-theme="dark"] .semestre-item .semestre-nome{color:#F5F7FA}
+  .semestre-item .semestre-info{color:var(--muted)}
+  .semestre-item .semestre-info strong{color:var(--ink)}
+  .semestre-atual-badge{
+    display:inline-flex;border-radius:999px;padding:5px 13px;font-weight:800;font-size:.86rem;
+    background:var(--navy);color:#F5F7FA;border:1px solid var(--band-line);
+  }
+  :root[data-theme="dark"] .semestre-atual-badge{background:var(--gold);color:var(--accent-ink)}
+  .calendario-list{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .calendario-item{
+    border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--input-bg);
+    display:flex;flex-direction:column;gap:7px;overflow-wrap:break-word;
+  }
+  .calendario-item.cancelada{opacity:.78}
+  .calendario-item .calendario-topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .calendario-item strong{font-size:1.1rem;color:var(--navy)}
+  :root[data-theme="dark"] .calendario-item strong{color:#F5F7FA}
+  .calendario-item p{margin:0;color:var(--muted)}
+  .calendario-item a{font-weight:700;color:var(--navy);text-underline-offset:3px;overflow-wrap:anywhere}
+  :root[data-theme="dark"] .calendario-item a{color:var(--sky)}
+  .calendario-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .calendario-acoes .btn{min-height:48px;padding:10px 20px}
+  .btn-perigo{
+    background:var(--error-bg);color:var(--error-text);border:1px solid var(--error-border);
+  }
+  .btn-perigo:hover{filter:brightness(1.04)}
+  .calendario-confirmar{
+    border:1px solid var(--error-border);background:var(--error-bg);color:var(--error-text);
+    border-radius:14px;padding:15px 17px;margin-top:8px;font-weight:700;
+  }
+  .calendario-confirmar p{margin:0 0 12px;color:inherit}
+  .calendario-form-acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  @media (max-width:820px){
+    .aulas-grid,.aula-opcoes{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .proximas-aulas{padding:24px 20px;border-radius:20px}
+    .proximas-aulas .btn,.aula-card .btn{width:100%;min-height:52px}
+    .semestres-card{padding:22px 20px;border-radius:18px}
+    .calendario-acoes .btn,.calendario-form-acoes .btn{flex:1 1 100%;min-height:52px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .proximas-aulas,.aula-opcao,.semestres-card{transition:none}
+  }
+
   /* ---------- inscrição pelo site + área da comissão ---------- */
   .enroll-form-card{
     background:var(--card);border:1px solid var(--line);border-radius:22px;
@@ -1783,16 +1897,27 @@
             </li>
             <li>
               <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M15 5v14" stroke-dasharray="2.5 3"/></svg></span>
-              <p><strong>Inscrição:</strong> por aula, direto aqui no site — <strong>R$ 10,00 por aula</strong>, sem valor fechado do semestre.</p>
+              <p><strong>Inscrição:</strong> por aula, direto aqui no site, o ano todo — <strong>R$ 10,00 por aula</strong>, sem valor fechado do semestre. Dá para se inscrever até <strong>12 horas antes</strong> do início da aula; depois disso, só na próxima.</p>
             </li>
             <li>
               <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5v-5Z"/></svg></span>
               <p><strong>Gravação:</strong> fica no Google Classroom por <strong>uma semana</strong> para quem não conseguir assistir ao vivo naquele sábado.</p>
             </li>
           </ul>
-          <p class="event-note">As datas, os temas e os horários de cada aula são divulgados pela comissão. Para participar, faça sua inscrição na aba Inscrições.</p>
+          <p class="event-note">As datas são escolhidas pela comissão, sábado a sábado — pode haver sábados sem aula. As próximas aulas aparecem logo abaixo; para participar, faça sua inscrição na aba Inscrições até 12 horas antes do início.</p>
         </div>
       </article>
+
+      <section class="proximas-aulas" aria-labelledby="proximas-aulas-titulo">
+        <h3 id="proximas-aulas-titulo">Próximas aulas</h3>
+        <p class="proximas-note">Aulas online quinzenais aos sábados, nas datas cadastradas pela comissão. As inscrições ficam abertas o ano todo e fecham <strong>12 horas antes</strong> de cada aula — depois desse horário, a inscrição é para a próxima aula.</p>
+        <div id="eventos-aulas" aria-live="polite">
+          <div class="aulas-aviso">
+            <strong>Carregando as próximas aulas…</strong>
+            <p>Um instante, estamos buscando as datas cadastradas pela comissão.</p>
+          </div>
+        </div>
+      </section>
 
       <article class="ambulatorio-card" aria-labelledby="acao-ambulatorio-titulo">
         <div class="ambulatorio-main">
@@ -1828,15 +1953,15 @@
       <div class="section-head">
         <div class="rule"></div>
         <h2 id="inscricoes-titulo">Inscrições</h2>
-        <p>Quer fazer parte da LAPBE? As aulas são <strong>online, quinzenais e aos sábados</strong>. A inscrição é <strong>por aula</strong>: você se inscreve em uma aula por vez, direto aqui no site, e paga somente o valor daquela aula — sem valor fechado do semestre.</p>
+        <p>Quer fazer parte da LAPBE? As aulas são <strong>online, quinzenais e aos sábados</strong>, nas datas cadastradas pela comissão. O período de inscrições é <strong>o ano todo</strong> e a inscrição é <strong>por aula</strong>: você se inscreve em uma aula por vez, direto aqui no site, até <strong>12 horas antes</strong> do início dela, e paga somente o valor daquela aula — sem valor fechado do semestre.</p>
       </div>
 
       <div class="enroll-details">
         <div class="enroll-period">
           <div>
             <p class="kicker">Período de inscrições</p>
-            <p class="period-dates">1º de janeiro a 1º de março de 2027</p>
-            <p class="period-note">A participação é renovada a cada semestre e, dentro dele, a inscrição é feita por aula: uma inscrição para cada aula em que você quiser participar.</p>
+            <p class="period-dates">O ano todo, por aula</p>
+            <p class="period-note">Você pode se inscrever em cada aula até <strong>12 horas antes</strong> do início dela. Passou desse horário, a inscrição daquela aula fecha e você se inscreve para a próxima. A frequência para horas complementares e certificado é contada por semestre e recomeça a cada semestre — o semestre passado continua visível na Área do aluno.</p>
           </div>
           <div class="enroll-price">
             <strong>R$ 10,00</strong>
@@ -1883,7 +2008,7 @@
             <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7.3 4.8-2.7 4.8 2.7-1.6-7.3"/></svg></span>
             <div>
               <h3>Horas complementares e certificado</h3>
-              <p>A participação na LAPBE vale <strong>horas complementares</strong> e <strong>certificado</strong>, com <strong>frequência mínima de 75%</strong>.</p>
+              <p>A participação na LAPBE vale <strong>horas complementares</strong> e <strong>certificado</strong>, com <strong>frequência mínima de 75%</strong> em cada semestre. A contagem da frequência recomeça a cada semestre, e o histórico dos semestres passados fica guardado na Área do aluno.</p>
             </div>
           </li>
           <li>
@@ -1939,9 +2064,14 @@
               <p class="field-hint" id="insc-email-hint">É por ele que você entra na turma da LAPBE no Google Classroom.</p>
             </div>
             <div class="field field-wide">
-              <label for="insc-aula">Aula em que você quer se inscrever</label>
-              <input id="insc-aula" name="aula" type="text" autocomplete="off" placeholder="Ex.: 20/02 — tema da aula" required aria-describedby="insc-aula-hint" />
-              <p class="field-hint" id="insc-aula-hint">Informe a data e o tema da aula, do jeito que a comissão divulgou.</p>
+              <label id="insc-aula-label">Aula em que você quer se inscrever</label>
+              <div id="insc-aula-opcoes" role="radiogroup" aria-labelledby="insc-aula-label" aria-describedby="insc-aula-hint">
+                <div class="aulas-aviso">
+                  <strong>Carregando as próximas aulas…</strong>
+                  <p>Um instante, estamos buscando as datas cadastradas pela comissão.</p>
+                </div>
+              </div>
+              <p class="field-hint" id="insc-aula-hint">Escolha uma aula com inscrições abertas. Cada aula aceita inscrições até 12 horas antes do início; depois disso, só a próxima.</p>
             </div>
             <div class="field field-wide">
               <label id="insc-vai-faltar-label">Você já sabe que vai faltar nesta aula?</label>
@@ -1960,11 +2090,12 @@
           <div class="termo-box">
             <h4>Termo de ciência</h4>
             <ul>
-              <li>As aulas são <strong>online, quinzenais e aos sábados</strong>.</li>
+              <li>As aulas são <strong>online, quinzenais e aos sábados</strong>, nas datas cadastradas pela comissão (pode haver sábados sem aula).</li>
+              <li>As inscrições ficam abertas <strong>o ano todo</strong>, por aula, até <strong>12 horas antes</strong> do início de cada aula; depois desse horário, só é possível se inscrever para a próxima.</li>
               <li>A inscrição e o pagamento são <strong>por aula</strong>: <strong>R$ 10,00 por aula</strong>, sem valor fechado do semestre.</li>
               <li>O valor da aula é devido <strong>mesmo em caso de falta</strong>.</li>
               <li>Ausência sem justificativa conta como falta.</li>
-              <li>Horas complementares e certificado exigem <strong>frequência mínima de 75%</strong>.</li>
+              <li>Horas complementares e certificado exigem <strong>frequência mínima de 75%</strong> em cada semestre; a contagem recomeça a cada semestre e o histórico passado fica na Área do aluno.</li>
               <li><strong>Três faltas consecutivas sem justificativa</strong> resultam em desligamento da liga.</li>
               <li>A gravação da aula fica disponível no Google Classroom por <strong>uma semana</strong>.</li>
             </ul>
@@ -1987,7 +2118,7 @@
             <div class="n" aria-hidden="true">1</div>
             <div>
               <h4>Passo 1 — Preencha o formulário aqui do site</h4>
-              <p>Informe seu <strong>nome</strong>, <strong>RA</strong>, <strong>ano</strong>, <strong>telefone/WhatsApp</strong>, <strong>e-mail institucional</strong> e a <strong>aula</strong> desejada. Se já souber que vai faltar, marque e justifique. Depois aceite o <strong>termo de ciência</strong> e envie.</p>
+              <p>Informe seu <strong>nome</strong>, <strong>RA</strong>, <strong>ano</strong>, <strong>telefone/WhatsApp</strong>, <strong>e-mail institucional</strong> e escolha a <strong>aula</strong> desejada entre as próximas aulas — até <strong>12 horas antes</strong> do início dela. Se já souber que vai faltar, marque e justifique. Depois aceite o <strong>termo de ciência</strong> e envie.</p>
             </div>
           </div>
           <div class="step">
@@ -2014,9 +2145,9 @@
         </div>
 
         <div class="enroll-card">
-          <span class="status">1º de jan. a 1º de mar. de 2027</span>
+          <span class="status">Inscrições abertas o ano todo</span>
           <h3>Faça sua inscrição na LAPBE</h3>
-          <p>É simples: preencha o formulário aqui do site, pague o Pix de <strong>R$ 10,00</strong> da aula online escolhida e acompanhe a confirmação na Área do aluno. Para a próxima aula, é só se inscrever de novo.</p>
+          <p>É simples: escolha uma das próximas aulas (até <strong>12 horas antes</strong> do início), preencha o formulário aqui do site, pague o Pix de <strong>R$ 10,00</strong> daquela aula e acompanhe a confirmação na Área do aluno. Para a próxima aula, é só se inscrever de novo.</p>
           <button type="button" class="btn btn-gold" style="align-self:flex-start" id="insc-goto-form">Preencher inscrição agora</button>
           <a class="btn btn-whats" style="align-self:flex-start" href="https://chat.whatsapp.com/BNTxU0sGv2H9WAI61XBCuv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" aria-label="Entrar no grupo de WhatsApp da LAPBE (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>Entrar no grupo de WhatsApp</a>
           <a class="rede-link insta-on-dark" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Siga a LAPBE: @lapbe.unifeb</a>
@@ -2133,6 +2264,8 @@
 
           <div class="frequencia-card" id="aluno-frequencia" hidden></div>
 
+          <div class="semestres-card" id="aluno-semestres" hidden></div>
+
           <h3>Suas aulas</h3>
           <div class="inscricao-list" id="aluno-inscricoes"></div>
           <p class="aluno-vazio" id="aluno-sem-inscricoes" hidden>Você ainda não tem nenhuma aula inscrita. Quando você se inscrever em uma aula, ela vai aparecer aqui.</p>
@@ -2147,7 +2280,7 @@
       <div class="section-head">
         <div class="rule"></div>
         <h2 id="comissao-area-titulo">Área da comissão</h2>
-        <p>Espaço restrito da comissão da LAPBE para acompanhar as inscrições, liberar o link do Meet só para quem pagou, registrar presença, ver as avaliações das aulas e exportar a lista.</p>
+        <p>Espaço restrito da comissão da LAPBE para cadastrar as datas das aulas, acompanhar as inscrições, liberar o link do Meet só para quem pagou, registrar presença, ver as avaliações das aulas e exportar a lista.</p>
       </div>
 
       <div class="comissao-shell">
@@ -2294,6 +2427,36 @@
           </div>
           <p class="comissao-section-note" id="comissao-resumo-extra"></p>
           <p class="comissao-section-note" id="comissao-avaliacoes-resumo" hidden></p>
+
+          <div class="comissao-tools" id="calendario-aulas">
+            <h3>Calendário de aulas</h3>
+            <p class="tools-note">Cadastre manualmente cada sábado em que haverá aula. Não precisa ser de 15 em 15 dias certinho: se a professora não puder em algum sábado, é só <strong>pular aquele sábado</strong> e cadastrar o próximo. A primeira aula é quando vocês cadastrarem — não há data fixa. As inscrições de cada aula ficam abertas o ano todo e <strong>fecham sozinhas 12 horas antes</strong> do início; depois disso, os alunos só conseguem se inscrever para a próxima aula. O semestre de cada aula (para horas complementares e certificado) é definido pela data dela.</p>
+            <form class="aluno-form" id="calendario-form" novalidate>
+              <div class="form-grid">
+                <div class="field field-wide">
+                  <label for="calendario-titulo">Título / tema da aula</label>
+                  <input id="calendario-titulo" type="text" autocomplete="off" placeholder="Ex.: Introdução à Psicologia Baseada em Evidências" required />
+                </div>
+                <div class="field">
+                  <label for="calendario-datahora">Data e hora da aula (sábado)</label>
+                  <input id="calendario-datahora" type="datetime-local" required aria-describedby="calendario-datahora-hint" />
+                  <p class="field-hint" id="calendario-datahora-hint">Escolha um sábado. As inscrições fecham 12 horas antes desse horário.</p>
+                </div>
+                <div class="field">
+                  <label for="calendario-link">Link do Google Meet (opcional)</label>
+                  <input id="calendario-link" type="url" inputmode="url" autocomplete="off" placeholder="https://meet.google.com/xxx-xxxx-xxx" aria-describedby="calendario-link-hint" />
+                  <p class="field-hint" id="calendario-link-hint">Pode preencher depois, editando a aula. Só aluno com pagamento confirmado vê o link.</p>
+                </div>
+              </div>
+              <div class="calendario-form-acoes">
+                <button type="submit" class="btn btn-gold" id="calendario-salvar">Cadastrar aula</button>
+                <button type="button" class="btn btn-outline" id="calendario-cancelar-edicao" hidden>Cancelar edição</button>
+              </div>
+              <p class="comissao-feedback" id="calendario-feedback" role="status" aria-live="polite" style="margin-top:14px"></p>
+            </form>
+            <ul class="calendario-list" id="calendario-lista"></ul>
+            <p class="comissao-section-note" id="calendario-vazio" style="margin-top:14px">Nenhuma aula cadastrada ainda. Cadastre a primeira aula no formulário acima e ela aparece em Eventos e nas Inscrições.</p>
+          </div>
 
           <div class="comissao-tools">
             <h3>Link das aulas (Meet)</h3>
@@ -2454,6 +2617,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     });
     if(name === 'aluno' && typeof onAlunoOpen === 'function') onAlunoOpen();
     if(name === 'comissao-area' && typeof onComissaoOpen === 'function') onComissaoOpen();
+    if((name === 'eventos' || name === 'inscricoes') && typeof onAulasPublicasOpen === 'function') onAulasPublicasOpen();
     if(history.replaceState) history.replaceState(null, '', '#' + name);
     window.scrollTo({top:0, behavior:'smooth'});
   }
@@ -2774,6 +2938,57 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     }
     return erro;
   }
+  /* semestre no formato "2027-1" vira "1º semestre de 2027" */
+  function lapbeSemestreRotulo(semestre){
+    if(semestre === null || semestre === undefined || semestre === '') return '';
+    var texto = String(semestre).trim();
+    var m = texto.match(/^(\d{4})\s*[-/]\s*([12])$/);
+    if(m) return m[2] + 'º semestre de ' + m[1];
+    return texto;
+  }
+  /* frequência pode vir como número (percentual) ou objeto detalhado */
+  function lapbeFrequenciaInfo(frequencia){
+    if(frequencia === null || frequencia === undefined || frequencia === '') return null;
+    if(typeof frequencia === 'number' || typeof frequencia === 'string'){
+      var pct = Number(frequencia);
+      return isFinite(pct) ? {percentual: Math.max(0, Math.min(100, Math.round(pct))), presencas: null, registradas: null} : null;
+    }
+    if(typeof frequencia === 'object'){
+      var registradas = alunoNumero(
+        frequencia.aulasComPresencaRegistrada !== undefined ? frequencia.aulasComPresencaRegistrada
+          : (frequencia.registradas !== undefined ? frequencia.registradas : frequencia.totalAulas), null);
+      var presencas = alunoNumero(frequencia.presencas, null);
+      var percentual = alunoNumero(frequencia.percentual, null);
+      if(percentual === null && registradas !== null && registradas > 0 && presencas !== null){
+        percentual = (presencas / registradas) * 100;
+      }
+      if(percentual === null && registradas === null && presencas === null) return null;
+      return {
+        percentual: percentual === null ? null : Math.max(0, Math.min(100, Math.round(percentual))),
+        presencas: presencas,
+        registradas: registradas
+      };
+    }
+    return null;
+  }
+  function lapbeAulaAberta(aula){
+    if(!aula) return false;
+    if(aula.inscricoesAbertas !== undefined && aula.inscricoesAbertas !== null){
+      return alunoIsTrue(aula.inscricoesAbertas);
+    }
+    if(aula.ativa !== undefined && aula.ativa !== null && !alunoIsTrue(aula.ativa)) return false;
+    var quando = new Date(aula.dataHora);
+    if(!isFinite(quando.getTime())) return false;
+    return Date.now() < quando.getTime() - 12 * 60 * 60 * 1000;
+  }
+  function lapbeAulaEncerraEm(aula){
+    if(aula && aula.encerraEm) return lapbeFormatDataHora(aula.encerraEm);
+    var quando = aula ? new Date(aula.dataHora) : null;
+    if(quando && isFinite(quando.getTime())){
+      return lapbeFormatDataHora(new Date(quando.getTime() - 12 * 60 * 60 * 1000));
+    }
+    return '';
+  }
   function lapbePresencaTexto(presenca){
     if(!presenca || typeof presenca !== 'object') return null;
     var presente = alunoIsTrue(presenca.presente);
@@ -2823,9 +3038,17 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       var percentual = freq ? alunoNumero(freq.percentual, registradas > 0 ? (presencas / registradas) * 100 : 0)
                             : (registradas > 0 ? (presencas / registradas) * 100 : 0);
       percentual = Math.max(0, Math.min(100, Math.round(percentual)));
-      if(freq || comRegistro.length > 0){
+      var semestresAluno = (data && Array.isArray(data.semestres)) ? data.semestres : [];
+      var semestreAtualAluno = null;
+      semestresAluno.forEach(function(s){
+        if(s && alunoIsTrue(s.atual)) semestreAtualAluno = s;
+      });
+      if(freq || comRegistro.length > 0 || semestreAtualAluno){
         frequenciaEl.innerHTML = '';
-        frequenciaEl.appendChild(el('h3', null, 'Sua frequência'));
+        frequenciaEl.appendChild(el('h3', null,
+          'Sua frequência' + (semestreAtualAluno && semestreAtualAluno.semestre
+            ? ' — ' + lapbeSemestreRotulo(semestreAtualAluno.semestre)
+            : '')));
         var freqTexto = el('p');
         if(registradas > 0){
           freqTexto.appendChild(document.createTextNode('Você esteve presente em '));
@@ -2846,11 +3069,60 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
         bar.appendChild(el('span', 'frequencia-meta'));
         frequenciaEl.appendChild(bar);
         frequenciaEl.appendChild(el('p', 'frequencia-legenda',
-          'A marquinha é a referência de 75% para o certificado e as horas complementares. É só um acompanhamento para você se organizar — qualquer dúvida, fale com a comissão.'));
+          'A marquinha é a referência de 75% para o certificado e as horas complementares. A contagem da frequência recomeça a cada semestre; os semestres passados continuam guardados no histórico abaixo. É só um acompanhamento para você se organizar — qualquer dúvida, fale com a comissão.'));
         frequenciaEl.hidden = false;
       } else {
         frequenciaEl.hidden = true;
         frequenciaEl.innerHTML = '';
+      }
+    }
+
+    /* semestres: o atual em destaque e o histórico dos passados, sem apagar
+       nada — a frequência de horas/certificado recomeça a cada semestre */
+    var semestresEl = document.getElementById('aluno-semestres');
+    if(semestresEl){
+      var semestres = (data && Array.isArray(data.semestres)) ? data.semestres.filter(function(s){ return s && s.semestre; }) : [];
+      if(semestres.length > 0){
+        semestresEl.innerHTML = '';
+        semestresEl.appendChild(el('h3', null, 'Seus semestres'));
+        semestresEl.appendChild(el('p', 'semestres-note',
+          'As horas complementares e o certificado são por semestre: a frequência recomeça do zero a cada semestre novo, e o semestre passado fica guardado aqui para você consultar.'));
+        var semestresOrdenados = semestres.slice().sort(function(a, b){
+          var atualA = alunoIsTrue(a.atual) ? 0 : 1;
+          var atualB = alunoIsTrue(b.atual) ? 0 : 1;
+          if(atualA !== atualB) return atualA - atualB;
+          return String(b.semestre).localeCompare(String(a.semestre));
+        });
+        var semestresList = el('ul', 'semestres-list');
+        semestresOrdenados.forEach(function(semestreItem){
+          var atual = alunoIsTrue(semestreItem.atual);
+          var item = el('li', 'semestre-item' + (atual ? ' atual' : ''));
+          item.appendChild(el('span', 'semestre-nome', lapbeSemestreRotulo(semestreItem.semestre)));
+          if(atual) item.appendChild(el('span', 'semestre-atual-badge', 'Semestre atual'));
+          var info = lapbeFrequenciaInfo(semestreItem.frequencia);
+          var totalInscricoes = alunoNumero(semestreItem.totalInscricoes, null);
+          var partes = [];
+          if(info && info.percentual !== null){
+            partes.push('frequência de ' + info.percentual + '%' +
+              (info.presencas !== null && info.registradas !== null && info.registradas > 0
+                ? ' (' + info.presencas + ' de ' + info.registradas + (info.registradas === 1 ? ' aula' : ' aulas') + ' com presença registrada)'
+                : ''));
+          } else if(info && info.registradas !== null && info.registradas === 0){
+            partes.push('frequência ainda sem registro');
+          } else {
+            partes.push('frequência ainda sem registro');
+          }
+          if(totalInscricoes !== null){
+            partes.push(totalInscricoes + (totalInscricoes === 1 ? ' aula inscrita' : ' aulas inscritas'));
+          }
+          item.appendChild(el('span', 'semestre-info', partes.join(' · ')));
+          semestresList.appendChild(item);
+        });
+        semestresEl.appendChild(semestresList);
+        semestresEl.hidden = false;
+      } else {
+        semestresEl.hidden = true;
+        semestresEl.innerHTML = '';
       }
     }
 
@@ -2877,6 +3149,23 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
           dataStrong.textContent = dataInscricao;
           dataItem.appendChild(dataStrong);
           meta.appendChild(dataItem);
+        }
+        var dataHoraMeta = lapbeFormatDataHora(inscricao.dataHoraAula);
+        if(dataHoraMeta){
+          var aulaItem = document.createElement('li');
+          aulaItem.appendChild(document.createTextNode('Data da aula: '));
+          var aulaStrong = document.createElement('strong');
+          aulaStrong.textContent = dataHoraMeta;
+          aulaItem.appendChild(aulaStrong);
+          meta.appendChild(aulaItem);
+        }
+        if(inscricao.semestre){
+          var semestreItemMeta = document.createElement('li');
+          semestreItemMeta.appendChild(document.createTextNode('Semestre: '));
+          var semestreStrong = document.createElement('strong');
+          semestreStrong.textContent = lapbeSemestreRotulo(inscricao.semestre);
+          semestreItemMeta.appendChild(semestreStrong);
+          meta.appendChild(semestreItemMeta);
         }
         var valorItem = document.createElement('li');
         valorItem.appendChild(document.createTextNode('Valor: '));
@@ -3598,6 +3887,10 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     alunoClearMessages();
     var list = document.getElementById('aluno-inscricoes');
     if(list) list.innerHTML = '';
+    ['aluno-frequencia', 'aluno-semestres'].forEach(function(id){
+      var box = document.getElementById(id);
+      if(box){ box.innerHTML = ''; box.hidden = true; }
+    });
     if(alunoLoginSenha) alunoLoginSenha.value = '';
     if(alunoRegisterSenha) alunoRegisterSenha.value = '';
     if(alunoRegisterConfirmar) alunoRegisterConfirmar.value = '';
@@ -3644,11 +3937,176 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
   var inscAno = document.getElementById('insc-ano');
   var inscTelefone = document.getElementById('insc-telefone');
   var inscEmail = document.getElementById('insc-email');
-  var inscAula = document.getElementById('insc-aula');
   var inscJustField = document.getElementById('insc-justificativa-field');
   var inscJustificativa = document.getElementById('insc-justificativa');
   var inscTermo = document.getElementById('insc-termo');
   var inscBusy = false;
+
+  /* ---------- calendário público de aulas ----------
+     A comissão cadastra os sábados manualmente; aqui mostramos as próximas
+     aulas em Eventos e como opções na inscrição. Cada aula aceita inscrições
+     até 12 horas antes do início (inscricoesAbertas vem do servidor). */
+  var aulasPublicas = null; /* null = ainda não carregou */
+  var aulasPublicasCarregando = false;
+  var aulaSelecionadaId = null;
+
+  function aulasAvisoBox(titulo, texto){
+    var box = el('div', 'aulas-aviso');
+    box.appendChild(el('strong', null, titulo));
+    box.appendChild(el('p', null, texto));
+    return box;
+  }
+  function aulaTitulo(aula){
+    return (aula && aula.titulo) ? String(aula.titulo) : 'Aula da LAPBE';
+  }
+  function garantirAulaSelecionada(){
+    var abertas = (aulasPublicas || []).filter(function(aula){ return lapbeAulaAberta(aula); });
+    var selecionadaOk = abertas.some(function(aula){
+      return aulaSelecionadaId !== null && String(aula.id) === String(aulaSelecionadaId);
+    });
+    if(!selecionadaOk) aulaSelecionadaId = abertas.length > 0 ? abertas[0].id : null;
+  }
+  function aulaSelecionada(){
+    garantirAulaSelecionada();
+    var encontrada = null;
+    (aulasPublicas || []).forEach(function(aula){
+      if(aulaSelecionadaId !== null && String(aula.id) === String(aulaSelecionadaId)) encontrada = aula;
+    });
+    return encontrada;
+  }
+  function renderEventosAulas(){
+    var container = document.getElementById('eventos-aulas');
+    if(!container) return;
+    container.innerHTML = '';
+    if(aulasPublicas === null){
+      container.appendChild(aulasAvisoBox(
+        'Carregando as próximas aulas…',
+        'Um instante, estamos buscando as datas cadastradas pela comissão.'));
+      return;
+    }
+    if(aulasPublicas.length === 0){
+      container.appendChild(aulasAvisoBox(
+        'As datas das próximas aulas serão divulgadas pela comissão em breve',
+        'As aulas são online, quinzenais e aos sábados. Assim que a comissão cadastrar as próximas datas, elas aparecem aqui e as inscrições abrem no site.'));
+      return;
+    }
+    var grid = el('div', 'aulas-grid');
+    aulasPublicas.forEach(function(aula){
+      var aberta = lapbeAulaAberta(aula);
+      var card = el('article', 'aula-card' + (aberta ? '' : ' encerrada'));
+      card.appendChild(el('span', 'aula-badge ' + (aberta ? 'aberta' : 'fechada'),
+        aberta ? 'Inscrições abertas' : 'Inscrições encerradas'));
+      card.appendChild(el('h4', null, aulaTitulo(aula)));
+      var quando = lapbeFormatDataHora(aula.dataHora);
+      if(quando) card.appendChild(el('p', 'aula-quando', quando));
+      var detalhes = [];
+      if(aula.semestre) detalhes.push(lapbeSemestreRotulo(aula.semestre));
+      if(aberta){
+        var encerra = lapbeAulaEncerraEm(aula);
+        if(encerra) detalhes.push('Inscrições até ' + encerra + ' (12 horas antes)');
+      } else {
+        detalhes.push('As inscrições desta aula fecharam 12 horas antes do início. Inscreva-se para a próxima aula aberta.');
+      }
+      if(detalhes.length > 0) card.appendChild(el('p', 'aula-detalhe', detalhes.join(' · ')));
+      if(aberta){
+        var btn = el('button', 'btn btn-gold', 'Inscrever-se nesta aula');
+        btn.type = 'button';
+        (function(aulaId){
+          btn.addEventListener('click', function(){
+            aulaSelecionadaId = aulaId;
+            renderInscAulaOpcoes();
+            show('inscricoes', false);
+            window.setTimeout(function(){
+              if(inscFormCard) inscFormCard.scrollIntoView({behavior:'smooth', block:'start'});
+            }, 380);
+          });
+        })(aula.id);
+        card.appendChild(btn);
+      }
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  }
+  function renderInscAulaOpcoes(){
+    var container = document.getElementById('insc-aula-opcoes');
+    if(!container) return;
+    container.innerHTML = '';
+    if(aulasPublicas === null){
+      container.appendChild(aulasAvisoBox(
+        'Carregando as próximas aulas…',
+        'Um instante, estamos buscando as datas cadastradas pela comissão.'));
+      return;
+    }
+    if(aulasPublicas.length === 0){
+      container.appendChild(aulasAvisoBox(
+        'As datas das próximas aulas serão divulgadas pela comissão em breve',
+        'Ainda não há aula aberta para inscrição. Volte em breve: assim que a comissão cadastrar a próxima data, você se inscreve aqui.'));
+      return;
+    }
+    garantirAulaSelecionada();
+    var opcoes = el('div', 'aula-opcoes');
+    aulasPublicas.forEach(function(aula){
+      var aberta = lapbeAulaAberta(aula);
+      var label = el('label', 'aula-opcao' + (aberta ? '' : ' encerrada'));
+      var radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'insc-aula-opcao';
+      radio.value = String(aula.id);
+      radio.disabled = !aberta;
+      radio.checked = aberta && aulaSelecionadaId !== null && String(aula.id) === String(aulaSelecionadaId);
+      radio.addEventListener('change', function(){
+        if(radio.checked) aulaSelecionadaId = aula.id;
+      });
+      label.appendChild(radio);
+      var texto = el('span', 'aula-opcao-texto');
+      texto.appendChild(el('strong', null, aulaTitulo(aula)));
+      var quando = lapbeFormatDataHora(aula.dataHora);
+      if(quando) texto.appendChild(el('span', 'aula-quando', quando));
+      texto.appendChild(el('span', 'aula-badge ' + (aberta ? 'aberta' : 'fechada'),
+        aberta ? 'Inscrições abertas' : 'Inscrições encerradas'));
+      var detalhes = [];
+      if(aula.semestre) detalhes.push(lapbeSemestreRotulo(aula.semestre));
+      if(aberta){
+        var encerra = lapbeAulaEncerraEm(aula);
+        if(encerra) detalhes.push('Inscrições até ' + encerra);
+      } else {
+        detalhes.push('Fechou 12 horas antes do início — escolha a próxima aula aberta');
+      }
+      if(detalhes.length > 0) texto.appendChild(el('span', 'aula-detalhe', detalhes.join(' · ')));
+      label.appendChild(texto);
+      opcoes.appendChild(label);
+    });
+    container.appendChild(opcoes);
+  }
+  function renderAulasPublicas(){
+    renderEventosAulas();
+    renderInscAulaOpcoes();
+  }
+  function carregarAulasPublicas(){
+    if(aulasPublicasCarregando) return;
+    aulasPublicasCarregando = true;
+    alunoApi({action: 'aulas_disponiveis'}).then(function(data){
+      aulasPublicasCarregando = false;
+      if(data && data.ok && Array.isArray(data.aulas)){
+        aulasPublicas = data.aulas.slice().sort(function(a, b){
+          return new Date(a && a.dataHora).getTime() - new Date(b && b.dataHora).getTime();
+        });
+      } else {
+        /* backend ainda sem calendário ou sem aulas: aviso acolhedor,
+           sem inventar datas e sem quebrar o restante do site */
+        aulasPublicas = [];
+      }
+      garantirAulaSelecionada();
+      renderAulasPublicas();
+    }, function(){
+      aulasPublicasCarregando = false;
+      if(aulasPublicas === null) aulasPublicas = [];
+      renderAulasPublicas();
+    });
+  }
+  function onAulasPublicasOpen(){
+    carregarAulasPublicas();
+  }
 
   function inscVaiFaltar(){
     var checked = document.querySelector('input[name="insc-vai-faltar"]:checked');
@@ -3792,6 +4250,8 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       inscSuccess.hidden = true;
       if(inscFormCard) inscFormCard.hidden = false;
       if(inscForm) inscForm.reset();
+      renderAulasPublicas();
+      carregarAulasPublicas();
       inscSyncJustificativa();
       inscSetError('');
       if(inscFormCard) inscFormCard.scrollIntoView({behavior:'smooth', block:'start'});
@@ -3814,7 +4274,8 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     var ano = inscAno ? inscAno.value : '';
     var telefone = inscTelefone ? inscTelefone.value.trim() : '';
     var email = inscEmail ? inscEmail.value.trim() : '';
-    var aula = inscAula ? inscAula.value.trim() : '';
+    var aulaEscolhida = aulaSelecionada();
+    var aula = aulaEscolhida ? aulaTitulo(aulaEscolhida) : '';
     var vaiFaltar = inscVaiFaltar();
     var justificativa = inscJustificativa ? inscJustificativa.value.trim() : '';
     var termo = !!(inscTermo && inscTermo.checked);
@@ -3825,14 +4286,21 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     if(!ano) return inscFail('Selecione em que ano você está.', inscAno);
     if(telefone.replace(/\D/g, '').length < 10) return inscFail('Informe um telefone/WhatsApp válido, com DDD.', inscTelefone);
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return inscFail('Informe um e-mail institucional válido.', inscEmail);
-    if(!aula) return inscFail('Informe a aula em que você quer se inscrever (data e tema).', inscAula);
+    if(!aulaEscolhida || !lapbeAulaAberta(aulaEscolhida)){
+      carregarAulasPublicas();
+      return inscFail(
+        (aulasPublicas && aulasPublicas.length > 0)
+          ? 'Escolha uma aula com inscrições abertas. Cada aula fecha 12 horas antes do início — depois disso, só a próxima.'
+          : 'As datas das próximas aulas serão divulgadas pela comissão em breve. Ainda não há aula aberta para inscrição.',
+        document.getElementById('insc-aula-opcoes'));
+    }
     if(vaiFaltar === 'Sim' && !justificativa) return inscFail('Você marcou que vai faltar: conte o motivo na justificativa.', inscJustificativa);
     if(!termo) return inscFail('É preciso aceitar o termo de ciência para se inscrever.', inscTermo);
 
     var payload = {
       action: 'registerEnrollment',
       nome: nome, ra: ra, ano: ano, telefone: telefone,
-      emailInstitucional: email, aula: aula,
+      emailInstitucional: email, aula: aula, aulaId: aulaEscolhida.id,
       termoCiencia: true, vaiFaltar: vaiFaltar,
       justificativa: vaiFaltar === 'Sim' ? justificativa : ''
     };
@@ -3843,8 +4311,10 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       if(inscSubmit){ inscSubmit.disabled = false; inscSubmit.textContent = 'Enviar inscrição'; }
       if(data && data.ok){
         inscRenderSuccess(data, payload);
+        carregarAulasPublicas();
       } else {
-        inscSetError((data && data.error) ? String(data.error) : 'Não foi possível enviar sua inscrição agora. Confira os dados e tente de novo.');
+        inscSetError(lapbeErroAmigavel(data, 'Não foi possível enviar sua inscrição agora. Confira os dados e tente de novo.'));
+        carregarAulasPublicas();
       }
     }, function(){
       inscBusy = false;
@@ -3866,6 +4336,8 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
   var comissaoBusy = false;
   var comissaoLoaded = false;
   var comissaoAulasConhecidas = [];
+  var calendarioEditandoId = null;
+  var calendarioBusy = false;
   var comissaoToken = null;
   var comissaoRefreshToken = null;
   try {
@@ -4115,6 +4587,10 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     if(contas) contas.innerHTML = '';
     var links = document.getElementById('comissao-links-lista');
     if(links) links.innerHTML = '';
+    var calendarioLista = document.getElementById('calendario-lista');
+    if(calendarioLista) calendarioLista.innerHTML = '';
+    calendarioLimparFormulario();
+    calendarioFeedback('', '');
     var linksVazio = document.getElementById('comissao-links-vazio');
     if(linksVazio) linksVazio.hidden = false;
     var avalResumo = document.getElementById('comissao-avaliacoes-resumo');
@@ -4204,6 +4680,183 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     if(vazio) vazio.hidden = links.length !== 0;
   }
 
+  /* ---------- calendário de aulas (comissão) ----------
+     Datas cadastradas manualmente, sábado a sábado: dá para pular sábados
+     quando a professora não puder, e a primeira aula é quando cadastrarem. */
+  function calendarioFeedback(message, tipo){
+    var fb = document.getElementById('calendario-feedback');
+    if(!fb) return;
+    fb.className = 'comissao-feedback' + (tipo ? ' ' + tipo : '');
+    fb.textContent = message || '';
+  }
+  function calendarioLimparFormulario(){
+    calendarioEditandoId = null;
+    var form = document.getElementById('calendario-form');
+    if(form) form.reset();
+    var salvar = document.getElementById('calendario-salvar');
+    if(salvar) salvar.textContent = 'Cadastrar aula';
+    var cancelar = document.getElementById('calendario-cancelar-edicao');
+    if(cancelar) cancelar.hidden = true;
+  }
+  function calendarioParaInputLocal(value){
+    var quando = new Date(value);
+    if(!isFinite(quando.getTime())) return '';
+    function dois(n){ return (n < 10 ? '0' : '') + n; }
+    return quando.getFullYear() + '-' + dois(quando.getMonth() + 1) + '-' + dois(quando.getDate()) +
+      'T' + dois(quando.getHours()) + ':' + dois(quando.getMinutes());
+  }
+  function calendarioEditarAula(aula){
+    calendarioEditandoId = aula.id;
+    var tituloEl = document.getElementById('calendario-titulo');
+    var dataHoraEl = document.getElementById('calendario-datahora');
+    var linkEl = document.getElementById('calendario-link');
+    if(tituloEl) tituloEl.value = aula.titulo ? String(aula.titulo) : '';
+    if(dataHoraEl) dataHoraEl.value = calendarioParaInputLocal(aula.dataHora);
+    if(linkEl) linkEl.value = aula.linkMeet ? String(aula.linkMeet) : '';
+    var salvar = document.getElementById('calendario-salvar');
+    if(salvar) salvar.textContent = 'Salvar alterações da aula';
+    var cancelar = document.getElementById('calendario-cancelar-edicao');
+    if(cancelar) cancelar.hidden = false;
+    calendarioFeedback('Editando a aula “' + aulaTitulo(aula) + '”. Ajuste o que precisar e salve.', '');
+    var box = document.getElementById('calendario-aulas');
+    if(box) box.scrollIntoView({behavior:'smooth', block:'start'});
+    if(tituloEl) tituloEl.focus({preventScroll:true});
+  }
+  function comissaoRenderCalendario(aulasTodas){
+    var lista = document.getElementById('calendario-lista');
+    var vazio = document.getElementById('calendario-vazio');
+    if(!lista) return;
+    lista.innerHTML = '';
+    if(!Array.isArray(aulasTodas)){
+      if(vazio){
+        vazio.hidden = false;
+        vazio.textContent = 'O calendário de aulas ainda está sendo ativado no servidor. Assim que ativar, as aulas cadastradas aparecem aqui.';
+      }
+      return;
+    }
+    var aulas = aulasTodas.slice().sort(function(a, b){
+      return new Date(a && a.dataHora).getTime() - new Date(b && b.dataHora).getTime();
+    });
+    aulas.forEach(function(aula){
+      aula = aula || {};
+      if(aula.titulo && comissaoAulasConhecidas.indexOf(String(aula.titulo)) < 0){
+        comissaoAulasConhecidas.push(String(aula.titulo));
+      }
+      var cancelada = aula.ativa !== undefined && aula.ativa !== null && !alunoIsTrue(aula.ativa);
+      var aberta = !cancelada && lapbeAulaAberta(aula);
+      var item = el('li', 'calendario-item' + (cancelada ? ' cancelada' : ''));
+      var topo = el('div', 'calendario-topo');
+      topo.appendChild(el('strong', null, aulaTitulo(aula)));
+      topo.appendChild(el('span',
+        'aula-badge ' + (cancelada ? 'cancelada' : (aberta ? 'aberta' : 'fechada')),
+        cancelada ? 'Cancelada' : (aberta ? 'Inscrições abertas' : 'Inscrições encerradas')));
+      item.appendChild(topo);
+      var quando = lapbeFormatDataHora(aula.dataHora);
+      if(quando) item.appendChild(el('p', null, quando));
+      var detalhes = [];
+      if(aula.semestre) detalhes.push(lapbeSemestreRotulo(aula.semestre));
+      var totalInscritos = alunoNumero(aula.totalInscritos, null);
+      if(totalInscritos !== null){
+        detalhes.push(totalInscritos + (totalInscritos === 1 ? ' inscrito' : ' inscritos'));
+      }
+      if(aberta){
+        var encerra = lapbeAulaEncerraEm(aula);
+        if(encerra) detalhes.push('inscrições até ' + encerra);
+      }
+      if(detalhes.length > 0) item.appendChild(el('p', null, detalhes.join(' · ')));
+      var link = lapbeLinkSeguro(aula.linkMeet);
+      if(link){
+        var linkP = el('p');
+        linkP.appendChild(document.createTextNode('Meet: '));
+        var a = el('a', null, link);
+        a.href = link;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        linkP.appendChild(a);
+        item.appendChild(linkP);
+      } else {
+        item.appendChild(el('p', null, 'Link do Meet ainda não cadastrado — edite a aula para adicionar.'));
+      }
+      var acoes = el('div', 'calendario-acoes');
+      var editarBtn = el('button', 'btn btn-outline', 'Editar');
+      editarBtn.type = 'button';
+      (function(aulaAtual){
+        editarBtn.addEventListener('click', function(){ calendarioEditarAula(aulaAtual); });
+      })(aula);
+      acoes.appendChild(editarBtn);
+      if(!cancelada){
+        var excluirBtn = el('button', 'btn btn-perigo', 'Excluir / cancelar');
+        excluirBtn.type = 'button';
+        (function(aulaAtual, itemEl, acoesEl){
+          excluirBtn.addEventListener('click', function(){
+            var confirmarBox = el('div', 'calendario-confirmar');
+            confirmarBox.appendChild(el('p', null,
+              'Excluir/cancelar a aula “' + aulaTitulo(aulaAtual) + '”' +
+              (lapbeFormatDataHora(aulaAtual.dataHora) ? ' de ' + lapbeFormatDataHora(aulaAtual.dataHora) : '') +
+              '? Ela sai das próximas aulas e ninguém mais consegue se inscrever nela.'));
+            var confirmarAcoes = el('div', 'calendario-acoes');
+            var confirmarBtn = el('button', 'btn btn-perigo', 'Sim, excluir/cancelar');
+            confirmarBtn.type = 'button';
+            var voltarBtn = el('button', 'btn btn-outline', 'Manter a aula');
+            voltarBtn.type = 'button';
+            voltarBtn.addEventListener('click', function(){
+              confirmarBox.remove();
+              acoesEl.hidden = false;
+            });
+            confirmarBtn.addEventListener('click', function(){
+              if(calendarioBusy) return;
+              if(!comissaoToken){ comissaoSessionExpired(); return; }
+              calendarioBusy = true;
+              confirmarBtn.disabled = true;
+              voltarBtn.disabled = true;
+              confirmarBtn.textContent = 'Excluindo...';
+              alunoApi({
+                action: 'comissao_excluir_aula', token: comissaoToken, id: aulaAtual.id
+              }).then(function(data){
+                calendarioBusy = false;
+                if(data && data.ok){
+                  if(calendarioEditandoId !== null && String(calendarioEditandoId) === String(aulaAtual.id)){
+                    calendarioLimparFormulario();
+                  }
+                  calendarioFeedback('Aula excluída/cancelada. Ela já saiu das próximas aulas.', 'ok');
+                  carregarAulasPublicas();
+                  comissaoLoadList(true);
+                } else {
+                  confirmarBtn.disabled = false;
+                  voltarBtn.disabled = false;
+                  confirmarBtn.textContent = 'Sim, excluir/cancelar';
+                  calendarioFeedback(lapbeErroAmigavel(data, 'Não foi possível excluir a aula agora. Tente de novo.'), 'erro');
+                  if(data && /sessão expirou/i.test(String(data.error || ''))) comissaoSessionExpired(String(data.error));
+                }
+              }, function(){
+                calendarioBusy = false;
+                confirmarBtn.disabled = false;
+                voltarBtn.disabled = false;
+                confirmarBtn.textContent = 'Sim, excluir/cancelar';
+                calendarioFeedback('Não foi possível conectar agora. Verifique a sua internet e tente de novo.', 'erro');
+              });
+            });
+            confirmarAcoes.appendChild(confirmarBtn);
+            confirmarAcoes.appendChild(voltarBtn);
+            confirmarBox.appendChild(confirmarAcoes);
+            acoesEl.hidden = true;
+            itemEl.appendChild(confirmarBox);
+            confirmarBtn.focus();
+          });
+        })(aula, item, acoes);
+        acoes.appendChild(excluirBtn);
+      }
+      item.appendChild(acoes);
+      lista.appendChild(item);
+    });
+    if(vazio){
+      vazio.hidden = aulas.length !== 0;
+      if(aulas.length === 0){
+        vazio.textContent = 'Nenhuma aula cadastrada ainda. Cadastre a primeira aula no formulário acima e ela aparece em Eventos e nas Inscrições.';
+      }
+    }
+  }
+
   function comissaoRenderResumoAvaliacoes(data, inscricoes){
     var elResumo = document.getElementById('comissao-avaliacoes-resumo');
     if(!elResumo) return;
@@ -4246,6 +4899,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     var contas = (data && Array.isArray(data.contas)) ? data.contas : [];
     var resumo = (data && data.resumo) || {};
     comissaoRenderAulas((data && data.aulas) || inscricoes.map(function(i){ return i && i.aula; }));
+    comissaoRenderCalendario(data && data.aulasTodas);
     comissaoRenderLinks(data && data.linksAulas);
     comissaoRenderAulas([]);
     comissaoRenderResumoAvaliacoes(data, inscricoes);
@@ -4308,6 +4962,8 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
         }
         comissaoMetaItem(meta, 'E-mail institucional', inscricao.emailInstitucional);
         comissaoMetaItem(meta, 'Aula', inscricao.aula);
+        comissaoMetaItem(meta, 'Data da aula', lapbeFormatDataHora(inscricao.dataHoraAula));
+        comissaoMetaItem(meta, 'Semestre', inscricao.semestre ? lapbeSemestreRotulo(inscricao.semestre) : '');
         comissaoMetaItem(meta, 'Origem', inscricao.origem);
         comissaoMetaItem(meta, 'Data da inscrição', alunoFormatData(inscricao.dataInscricao));
         comissaoMetaItem(meta, 'Valor', alunoFormatValor(alunoValor(inscricao)));
@@ -4611,6 +5267,83 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       comissaoExportar.disabled = false;
       comissaoExportar.textContent = 'Exportar CSV';
       comissaoSetError('Não foi possível conectar agora. Verifique a sua internet e tente de novo.');
+    });
+  });
+
+  /* calendário de aulas: cadastrar/editar os sábados manualmente */
+  var calendarioForm = document.getElementById('calendario-form');
+  var calendarioCancelarEdicao = document.getElementById('calendario-cancelar-edicao');
+  if(calendarioCancelarEdicao) calendarioCancelarEdicao.addEventListener('click', function(){
+    calendarioLimparFormulario();
+    calendarioFeedback('Edição cancelada. Nenhuma alteração foi salva.', '');
+  });
+  if(calendarioForm) calendarioForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(calendarioBusy) return;
+    if(!comissaoToken){ comissaoSessionExpired(); return; }
+    var tituloEl = document.getElementById('calendario-titulo');
+    var dataHoraEl = document.getElementById('calendario-datahora');
+    var linkEl = document.getElementById('calendario-link');
+    var salvarBtn = document.getElementById('calendario-salvar');
+    var titulo = tituloEl ? tituloEl.value.trim() : '';
+    var dataHoraValor = dataHoraEl ? dataHoraEl.value : '';
+    var quando = dataHoraValor ? new Date(dataHoraValor) : null;
+    var linkTexto = linkEl ? linkEl.value.trim() : '';
+    var linkMeet = linkTexto ? lapbeLinkSeguro(linkTexto) : '';
+    if(titulo.length < 3){
+      calendarioFeedback('Informe o título/tema da aula.', 'erro');
+      if(tituloEl) tituloEl.focus();
+      return;
+    }
+    if(!quando || !isFinite(quando.getTime())){
+      calendarioFeedback('Informe a data e a hora da aula.', 'erro');
+      if(dataHoraEl) dataHoraEl.focus();
+      return;
+    }
+    if(quando.getDay() !== 6){
+      calendarioFeedback('As aulas da LAPBE são aos sábados — confira a data escolhida. Para pular um sábado em que a professora não puder, cadastre o sábado seguinte.', 'erro');
+      if(dataHoraEl) dataHoraEl.focus();
+      return;
+    }
+    if(linkTexto && !linkMeet){
+      calendarioFeedback('Cole um link válido do Google Meet, começando com https://meet.google.com/ — ou deixe o campo em branco e preencha depois.', 'erro');
+      if(linkEl) linkEl.focus();
+      return;
+    }
+    var editando = calendarioEditandoId !== null;
+    var payload = {
+      action: 'comissao_salvar_aula', token: comissaoToken,
+      titulo: titulo, dataHora: quando.toISOString(), linkMeet: linkMeet || null
+    };
+    if(editando) payload.id = calendarioEditandoId;
+    calendarioBusy = true;
+    if(salvarBtn){
+      salvarBtn.disabled = true;
+      salvarBtn.textContent = editando ? 'Salvando alterações...' : 'Cadastrando aula...';
+    }
+    calendarioFeedback(editando ? 'Salvando as alterações da aula...' : 'Cadastrando a aula...', '');
+    alunoApi(payload).then(function(data){
+      calendarioBusy = false;
+      if(salvarBtn) salvarBtn.disabled = false;
+      if(data && data.ok){
+        calendarioLimparFormulario();
+        calendarioFeedback(editando
+          ? 'Aula atualizada! Ela já aparece com os novos dados em Eventos e nas Inscrições.'
+          : 'Aula cadastrada! Ela já aparece em Eventos e nas Inscrições, com inscrições abertas até 12 horas antes do início.', 'ok');
+        carregarAulasPublicas();
+        comissaoLoadList(true);
+      } else {
+        if(salvarBtn) salvarBtn.textContent = editando ? 'Salvar alterações da aula' : 'Cadastrar aula';
+        calendarioFeedback(lapbeErroAmigavel(data, 'Não foi possível salvar a aula agora. Confira os dados e tente de novo.'), 'erro');
+        if(data && /sessão expirou/i.test(String(data.error || ''))) comissaoSessionExpired(String(data.error));
+      }
+    }, function(){
+      calendarioBusy = false;
+      if(salvarBtn){
+        salvarBtn.disabled = false;
+        salvarBtn.textContent = editando ? 'Salvar alterações da aula' : 'Cadastrar aula';
+      }
+      calendarioFeedback('Não foi possível conectar agora. Verifique a sua internet e tente de novo.', 'erro');
     });
   });
 
