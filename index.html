@@ -368,9 +368,105 @@
     .enroll-period{padding:24px 22px}
     .fact-list{grid-template-columns:1fr;padding:6px 22px 16px}
   }
-  @media (max-width:560px){
-    .roles{grid-template-columns:1fr}
-    .role .photo,.role.pending-role .photo-placeholder{aspect-ratio:4/3.2}
+  /* ---------- celular ---------- */
+  @media (max-width:640px){
+    html,body{overflow-x:clip}
+    .wrap{width:calc(100% - 32px)}
+    img{max-width:100%}
+
+    /* cabeçalho compacto: marca + tema numa linha, abas roláveis embaixo */
+    .topbar-inner{flex-wrap:wrap;gap:6px 10px;padding:8px 0 10px}
+    .brand{gap:9px;min-height:44px}
+    .brand img{width:38px;height:38px}
+    .brand strong{font-size:1.28rem}
+    .brand>span>span{display:none}
+    .theme-toggle{margin-left:auto;min-height:44px;padding:8px 13px;font-size:.92rem}
+    nav.tabs{
+      order:3;width:100%;margin-left:0;flex-wrap:nowrap;justify-content:flex-start;
+      overflow-x:auto;overflow-y:hidden;gap:6px;padding:2px 2px 4px;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+    }
+    nav.tabs::-webkit-scrollbar{display:none}
+    nav.tabs button{flex:0 0 auto;min-height:44px;padding:9px 15px;font-size:.96rem;scroll-snap-align:start}
+
+    /* hero */
+    .hero{margin-top:16px;border-radius:22px}
+    .hero-grid{grid-template-columns:1fr;padding:30px 22px 32px;gap:26px}
+    .hero-logo{order:-1;justify-content:center}
+    .hero-logo img{width:132px}
+    .hero-logo figcaption{display:none}
+    h1{font-size:clamp(2.35rem,11vw,2.9rem);max-width:none}
+    .eyebrow{font-size:.74rem;letter-spacing:.13em}
+    .hero p.lead{font-size:1.05rem;margin:16px 0 24px}
+    .hero-actions{flex-direction:column;align-items:stretch;gap:10px}
+    .hero-actions .btn{width:100%;min-height:52px;padding:13px 18px}
+    .btn{min-height:50px}
+
+    /* seções e textos */
+    section.block{padding:38px 0 4px}
+    .section-head{margin-bottom:20px}
+    .section-head h2{font-size:2rem}
+    .section-head p{font-size:1.03rem}
+    .pillars{gap:14px;margin-top:22px}
+    .pillar{padding:22px 20px}
+    .about-grid{gap:20px}
+    .prose p{font-size:1.04rem}
+    .prose p.official-lead{font-size:1.65rem}
+    .quote-card{padding:24px 22px}
+    .quote-card p{font-size:1.38rem}
+    .prose p,.pbe-source,.fact-list p,.role .note{overflow-wrap:break-word}
+
+    /* PBE */
+    .pbe-intro p{font-size:1.06rem}
+    .pbe-intro p:first-child{font-size:1.13rem}
+    .pbe-band{padding:26px 20px;border-radius:20px;margin-top:24px}
+    .pbe-band h3{font-size:1.65rem;margin-bottom:18px}
+    .pbe-pillars{gap:12px}
+    .pbe-pillar{padding:20px}
+    .pbe-converge{font-size:1rem}
+
+    /* comissão: um cartão por linha, foto grande na proporção retrato original, sem achatar nem cortar */
+    .roles{grid-template-columns:1fr;gap:22px}
+    .role .photo,.role.pending-role .photo-placeholder{aspect-ratio:10/11}
+    .role .photo{object-position:center}
+    .role .body{padding:20px 22px 24px}
+    .role h3{max-width:100%;overflow-wrap:break-word}
+
+    /* eventos */
+    .empty{padding:42px 22px;border-radius:20px}
+    .empty img{width:96px;height:96px}
+    .empty h3{font-size:1.75rem}
+
+    /* inscrições */
+    .enroll-period{flex-direction:column;align-items:stretch;gap:18px;padding:24px 20px}
+    .enroll-period .period-dates{font-size:1.8rem}
+    .enroll-price{padding:14px 20px}
+    .fact-list{padding:4px 20px 14px}
+    .fact-list li{gap:13px;padding:16px 0}
+    .fact-icon{width:42px;height:42px}
+    .enroll-grid{gap:18px}
+    .steps{padding:24px 20px}
+    .step{gap:13px}
+    .enroll-card{padding:28px 22px}
+    .enroll-card h3{font-size:1.95rem}
+    .enroll-card .btn,.enroll-card .insta-link{width:100%;justify-content:center;min-height:52px}
+    .insta-link{min-height:48px}
+
+    /* rodapé */
+    footer{margin-top:48px}
+    .footer-inner{
+      flex-direction:column;align-items:flex-start;gap:20px;
+      padding:28px 0 calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .footer-social{width:100%}
+    .footer-social .insta-link{width:100%;justify-content:center}
+  }
+  @media (max-width:380px){
+    .brand img{width:34px;height:34px}
+    .brand strong{font-size:1.15rem;letter-spacing:.1em}
+    .theme-toggle{padding:8px 11px;font-size:.88rem;gap:6px}
+    .hero-grid{padding:26px 20px 28px}
+    .hero-logo img{width:118px}
   }
 </style>
 <noscript><style>.panel{display:block}</style></noscript>
@@ -604,7 +700,7 @@
       <div class="section-head">
         <div class="rule"></div>
         <h2 id="inscricoes-titulo">Inscrições</h2>
-        <p>Quer fazer parte da LAPBE? As inscrições ficam abertas de 1º de janeiro a 1º de março de 2027 e são feitas pelo formulário oficial da liga.</p>
+        <p>Quer fazer parte da LAPBE? A inscrição é <strong>por aula</strong>: você se inscreve em uma aula por vez, pelo formulário oficial da liga, e paga somente o valor daquela aula — sem valor fechado do semestre.</p>
       </div>
 
       <div class="enroll-details">
@@ -612,7 +708,7 @@
           <div>
             <p class="kicker">Período de inscrições</p>
             <p class="period-dates">1º de janeiro a 1º de março de 2027</p>
-            <p class="period-note">A inscrição é por semestre: a cada novo semestre, é preciso se inscrever novamente.</p>
+            <p class="period-note">A participação é renovada a cada semestre e, dentro dele, a inscrição é feita por aula: uma inscrição para cada aula em que você quiser participar.</p>
           </div>
           <div class="enroll-price">
             <strong>R$ 10,00</strong>
@@ -620,6 +716,20 @@
           </div>
         </div>
         <ul class="fact-list">
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M15 5v14" stroke-dasharray="2.5 3"/></svg></span>
+            <div>
+              <h3>Inscrição por aula</h3>
+              <p>Não há um valor fechado do semestre: você se inscreve em <strong>uma aula por vez</strong> e paga <strong>R$ 10,00 por aquela aula</strong>. Para participar da próxima, é só preencher o formulário novamente.</p>
+            </div>
+          </li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16.5c.6-1.4 1.5-2 2.7-2s2.1.6 2.7 2M14.5 9.5H18M14.5 13H18"/></svg></span>
+            <div>
+              <h3>Informe o seu RA</h3>
+              <p>No formulário, é preciso informar o <strong>RA (Registro Acadêmico)</strong>: ele é usado pela comissão para o controle interno das inscrições e dos pagamentos de cada aula.</p>
+            </div>
+          </li>
           <li>
             <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
             <div>
@@ -631,7 +741,7 @@
             <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5v-5Z"/></svg></span>
             <div>
               <h3>Gravação no Google Classroom</h3>
-              <p>Quem não conseguir assistir à aula ao vivo naquele sábado pode ver a gravação no Google Classroom, onde ela fica disponível por <strong>uma semana</strong>. O valor da aula é devido mesmo em caso de falta.</p>
+              <p>Quem não conseguir assistir à aula ao vivo naquele sábado pode ver a gravação no Google Classroom, onde ela fica disponível por <strong>uma semana</strong>. O valor daquela aula é devido mesmo em caso de falta.</p>
             </div>
           </li>
           <li>
@@ -657,22 +767,22 @@
           <div class="step">
             <div class="n">1</div>
             <div>
-              <h4>Acesse o formulário</h4>
-              <p>Clique em “Inscrever-se agora” para abrir o formulário oficial da LAPBE.</p>
+              <h4>Inscreva-se em uma aula</h4>
+              <p>Clique em “Inscrever-se agora” para abrir o formulário oficial da LAPBE e faça a inscrição para a aula em que você quer participar. Não é um valor fechado do semestre: cada inscrição vale para uma aula.</p>
             </div>
           </div>
           <div class="step">
             <div class="n">2</div>
             <div>
-              <h4>Preencha o formulário</h4>
-              <p>Informe seus dados, incluindo o seu <strong>e-mail institucional</strong> — é por ele que você será adicionado(a) à turma da LAPBE no Google Classroom — e conte um pouco sobre o seu interesse em participar da liga.</p>
+              <h4>Informe o RA e o e-mail institucional</h4>
+              <p>Preencha seus dados, incluindo o <strong>RA (Registro Acadêmico)</strong>, usado para o controle interno das inscrições e dos pagamentos, e o <strong>e-mail institucional</strong> — é por ele que você será adicionado(a) à turma da LAPBE no Google Classroom.</p>
             </div>
           </div>
           <div class="step">
             <div class="n">3</div>
             <div>
-              <h4>Acompanhe o retorno</h4>
-              <p>A comissão entra em contato com as próximas orientações e adiciona os participantes à turma no Google Classroom pelo e-mail institucional informado na inscrição.</p>
+              <h4>Pague aquela aula — e repita na próxima</h4>
+              <p>O valor é de <strong>R$ 10,00 por aula</strong>, referente somente à aula em que você se inscreveu. Quando quiser participar de outra aula, preencha o formulário novamente: assim, você paga uma aula de cada vez e a comissão mantém o controle das inscrições e dos pagamentos pelo RA.</p>
             </div>
           </div>
         </div>
@@ -680,7 +790,7 @@
         <div class="enroll-card">
           <span class="status">1º de jan. a 1º de mar. de 2027</span>
           <h3>Faça sua inscrição na LAPBE</h3>
-          <p>Preencha o formulário oficial de inscrição e a comissão da LAPBE receberá suas informações para o controle das inscrições. Tenha em mãos o seu e-mail institucional: ele é necessário para entrar na turma da liga no Google Classroom.</p>
+          <p>A inscrição é por aula: preencha o formulário oficial para a aula em que você quer participar e pague R$ 10,00 por aquela aula. Para a próxima, é só se inscrever de novo. Tenha em mãos o seu <strong>RA</strong>, usado no controle interno das inscrições e dos pagamentos, e o seu <strong>e-mail institucional</strong>, necessário para entrar na turma da liga no Google Classroom.</p>
           <a class="btn btn-gold" style="align-self:flex-start" href="https://docs.google.com/forms/d/e/1FAIpQLScbLUwnh3AWk1aKD0kU9MMSRbvE9C4iC5DZcAD-U-3sovavpg/viewform" target="_blank" rel="noopener">Inscrever-se agora</a>
           <a class="btn btn-whats" style="align-self:flex-start" href="https://chat.whatsapp.com/BNTxU0sGv2H9WAI61XBCuv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" aria-label="Entrar no grupo de WhatsApp da LAPBE (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>Entrar no grupo de WhatsApp</a>
           <a class="insta-link insta-on-dark" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Siga a LAPBE: @lapbe.unifeb</a>
@@ -713,13 +823,25 @@
   var panels = {};
   tabs.forEach(function(t){ panels[t.getAttribute('data-tab')] = document.getElementById('panel-' + t.getAttribute('data-tab')); });
 
+  var tabsNav = document.querySelector('nav.tabs');
   function show(name, focusTab){
     if(!panels[name]) name = 'inicio';
+    var activeTab = null;
     tabs.forEach(function(t){
       var on = t.getAttribute('data-tab') === name;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
-      if(on && focusTab) t.focus();
+      if(on){ activeTab = t; if(focusTab) t.focus(); }
     });
+    /* no celular as abas rolam na horizontal: mantém a aba ativa visível */
+    if(tabsNav && activeTab && tabsNav.scrollWidth > tabsNav.clientWidth){
+      var navRect = tabsNav.getBoundingClientRect();
+      var tabRect = activeTab.getBoundingClientRect();
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      tabsNav.scrollTo({
+        left: tabsNav.scrollLeft + (tabRect.left - navRect.left) - (tabsNav.clientWidth - activeTab.offsetWidth) / 2,
+        behavior: reduce ? 'auto' : 'smooth'
+      });
+    }
     Object.keys(panels).forEach(function(k){
       if(panels[k]) panels[k].classList.toggle('active', k === name);
     });
