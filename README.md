@@ -15,3 +15,10 @@ Abra o arquivo `index.html` no navegador. É uma página única, sem etapa de bu
 - Fundo claro: `#F5F7FA`
 - Dourado: `#C9A227`
 - Azul claro: `#A9C5D3`
+
+## Área do aluno e pagamento
+
+Login por RA e senha criada pelo aluno, com backend em Google Apps Script.
+O pagamento Pix automático via Mercado Pago está preparado no site e no
+backend, atrás de configuração: sem o token configurado no Apps Script, o
+fluxo continua sendo o Pix manual com comprovante pelo formulário.

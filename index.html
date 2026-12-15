@@ -533,6 +533,11 @@
   .status-badge.wait{background:var(--gold-soft);border:1px solid rgba(201,162,39,.7);color:var(--navy)}
   :root[data-theme="dark"] .status-badge.wait{color:var(--gold)}
   .inscricao-note{margin:0;color:var(--muted);overflow-wrap:break-word}
+  .pix-box{display:flex;flex-direction:column;gap:12px;width:100%}
+  .pix-box img{width:220px;height:220px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+  .pix-copia{display:flex;gap:8px;width:100%;flex-wrap:wrap}
+  .pix-copia input{flex:1 1 180px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);font-size:.9rem}
+  .pix-status{margin:0;color:var(--muted);font-weight:700}
   .inscricao-note strong{color:var(--ink)}
   .aluno-vazio{
     background:var(--card);border:1px solid var(--line);border-radius:20px;
@@ -1475,6 +1480,86 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
     var number = Number(value);
     return (value !== null && value !== undefined && value !== '' && isFinite(number)) ? number : fallback;
   }
+
+  var alunoPixPoll = null;
+  function alunoStopPixPoll(){
+    if(alunoPixPoll){ window.clearInterval(alunoPixPoll); alunoPixPoll = null; }
+  }
+  function alunoShowPix(box, inscricao, pix){
+    box.innerHTML = '';
+    if(!pix || !pix.qrCode) return;
+    if(pix.qrCodeBase64){
+      var img = document.createElement('img');
+      img.alt = 'QR Code Pix para pagar esta aula';
+      img.src = 'data:image/png;base64,' + pix.qrCodeBase64;
+      box.appendChild(img);
+    }
+    var copiaWrap = document.createElement('div');
+    copiaWrap.className = 'pix-copia';
+    var input = document.createElement('input');
+    input.type = 'text'; input.readOnly = true; input.value = pix.qrCode;
+    input.setAttribute('aria-label', 'Código Pix copia e cola');
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button'; copyBtn.className = 'btn btn-gold';
+    copyBtn.textContent = 'Copiar código Pix';
+    copyBtn.addEventListener('click', function(){
+      function done(ok){ copyBtn.textContent = ok ? 'Código copiado!' : 'Toque e segure para copiar'; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(pix.qrCode).then(function(){ done(true); }, function(){ input.select(); done(false); });
+      } else { input.select(); try { done(document.execCommand('copy')); } catch(e){ done(false); } }
+    });
+    copiaWrap.appendChild(input); copiaWrap.appendChild(copyBtn);
+    box.appendChild(copiaWrap);
+    var status = document.createElement('p');
+    status.className = 'pix-status';
+    status.textContent = 'Pague no aplicativo do seu banco. A confirmação é automática e pode levar alguns instantes.';
+    box.appendChild(status);
+    var checkBtn = document.createElement('button');
+    checkBtn.type = 'button'; checkBtn.className = 'btn';
+    checkBtn.textContent = 'Já paguei — verificar agora';
+    checkBtn.addEventListener('click', function(){ alunoCheckPix(inscricao, box, status); });
+    box.appendChild(checkBtn);
+    alunoStopPixPoll();
+    var tries = 0;
+    alunoPixPoll = window.setInterval(function(){
+      tries++;
+      if(tries > 60){ alunoStopPixPoll(); return; }
+      alunoCheckPix(inscricao, box, status, true);
+    }, 5000);
+  }
+  function alunoCheckPix(inscricao, box, statusEl, silent){
+    if(!alunoToken || !inscricao.id) return;
+    alunoApi({action: 'checkPix', token: alunoToken, enrollmentId: inscricao.id}).then(function(data){
+      if(data && data.ok){
+        var atual = (data.inscricoes || []).filter(function(i){ return i.id === inscricao.id; })[0];
+        if(atual && alunoIsTrue(atual.tudoCerto)){
+          alunoStopPixPoll();
+          alunoRender(data);
+          alunoSetSuccess('Pagamento confirmado! Sua inscrição nesta aula está tudo certo.');
+        } else if(!silent && statusEl){
+          statusEl.textContent = 'Ainda não identificamos o pagamento. Aguarde alguns instantes e verifique de novo.';
+        }
+      } else if(!silent){
+        alunoSetError((data && data.error) ? String(data.error) : 'Não foi possível verificar o pagamento agora.');
+      }
+    }, function(){ if(!silent) alunoNetworkError(); });
+  }
+  function alunoCreatePix(inscricao, box, btn){
+    if(!alunoToken || !inscricao.id) return;
+    btn.disabled = true; btn.textContent = 'Gerando Pix...';
+    alunoClearMessages();
+    alunoApi({action: 'createPix', token: alunoToken, enrollmentId: inscricao.id}).then(function(data){
+      btn.disabled = false; btn.textContent = 'Pagar com Pix';
+      if(data && data.ok && data.pix){
+        alunoShowPix(box, inscricao, data.pix);
+      } else {
+        alunoSetError((data && data.error) ? String(data.error) : 'Não foi possível gerar o Pix agora.');
+      }
+    }, function(){
+      btn.disabled = false; btn.textContent = 'Pagar com Pix';
+      alunoNetworkError();
+    });
+  }
   function alunoRender(data){
     var aluno = (data && data.aluno) || {};
     var inscricoes = (data && Array.isArray(data.inscricoes)) ? data.inscricoes : [];
@@ -1536,7 +1621,9 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
           badge.textContent = 'Tudo certo ✓ Pagamento verificado e inscrição confirmada';
         } else {
           badge.className = 'status-badge wait';
-          badge.textContent = 'Aguardando verificação da comissão';
+          badge.textContent = inscricao.pagamentoOnlineDisponivel
+            ? 'Pagamento pendente — pague com Pix para confirmar'
+            : 'Aguardando verificação da comissão';
         }
         card.appendChild(badge);
 
@@ -1548,6 +1635,20 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
           observacao.appendChild(observacaoStrong);
           observacao.appendChild(document.createTextNode(String(inscricao.observacao)));
           card.appendChild(observacao);
+        }
+
+        if(!alunoIsTrue(inscricao.tudoCerto) && inscricao.pagamentoOnlineDisponivel && inscricao.id){
+          var pixBox = document.createElement('div');
+          pixBox.className = 'pix-box';
+          var pixBtn = document.createElement('button');
+          pixBtn.type = 'button';
+          pixBtn.className = 'btn btn-gold';
+          pixBtn.textContent = 'Pagar com Pix';
+          (function(insc, box, btn){
+            btn.addEventListener('click', function(){ alunoCreatePix(insc, box, btn); });
+          })(inscricao, pixBox, pixBtn);
+          card.appendChild(pixBtn);
+          card.appendChild(pixBox);
         }
 
         if(inscricao.vaiFaltar === 'Sim' || alunoIsTrue(inscricao.vaiFaltar)){
@@ -1719,6 +1820,7 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
   });
 
   if(alunoLogout) alunoLogout.addEventListener('click', function(){
+    alunoStopPixPoll();
     alunoSaveToken(null);
     alunoRendered = false;
     alunoClearMessages();
