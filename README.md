@@ -3,7 +3,7 @@
 Site público da LAPBE, com apresentação da liga, comissão, eventos e inscrições.
 
 - Instagram: [@lapbe.unifeb](https://www.instagram.com/lapbe.unifeb/)
-- Inscrições: [formulário oficial](https://docs.google.com/forms/d/e/1FAIpQLScbLUwnh3AWk1aKD0kU9MMSRbvE9C4iC5DZcAD-U-3sovavpg/viewform)
+- Inscrições: [formulário oficial](https://forms.gle/bRfL6JSt2FQENhu7A)
 
 ## Como abrir
 
