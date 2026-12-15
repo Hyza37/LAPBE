@@ -286,6 +286,174 @@
     .tema-site,.tema-card{transition:none}
   }
 
+
+  /* ---------- frufru temático das campanhas ----------
+     Símbolo, banner com frase e enfeites sutis por tema. Tudo em SVG/CSS
+     próprio; no tema padrão nada disso aparece. */
+  :root[data-campaign="outubro-rosa"]{--campaign-pop:#E7548F;--campaign-pop2:#F9B7D0;--campaign-soft:rgba(249,183,208,.30)}
+  :root[data-campaign="autismo"]{--campaign-pop:#2E7FC2;--campaign-pop2:#35C4B5;--campaign-soft:rgba(53,196,181,.20)}
+  :root[data-campaign="setembro-amarelo"]{--campaign-pop:#E8A90C;--campaign-pop2:#FFD166;--campaign-soft:rgba(255,209,102,.34)}
+  :root[data-campaign="novembro-azul"]{--campaign-pop:#1B8FD6;--campaign-pop2:#56CCF2;--campaign-soft:rgba(86,204,242,.22)}
+  :root[data-campaign="janeiro-branco"]{--campaign-pop:#93A5B1;--campaign-pop2:#E6EAED;--campaign-soft:rgba(190,200,210,.32)}
+
+  /* pontinhos suaves no fundo da página, na cor da campanha */
+  :root[data-campaign]:not([data-campaign="padrao"]) body{
+    background-image:radial-gradient(color-mix(in srgb,var(--campaign-pop) 16%,transparent) 1.6px,transparent 1.7px),
+                     radial-gradient(color-mix(in srgb,var(--campaign-pop2) 22%,transparent) 1.3px,transparent 1.4px);
+    background-size:34px 34px,52px 52px;background-position:0 0,17px 26px;
+  }
+  :root[data-theme="dark"][data-campaign]:not([data-campaign="padrao"]) body{
+    background-image:radial-gradient(color-mix(in srgb,var(--campaign-pop2) 14%,transparent) 1.6px,transparent 1.7px),
+                     radial-gradient(color-mix(in srgb,var(--campaign-pop) 16%,transparent) 1.3px,transparent 1.4px);
+  }
+  /* logo e detalhes ganham a cor da campanha */
+  :root[data-campaign]:not([data-campaign="padrao"]) .brand img,
+  :root[data-campaign]:not([data-campaign="padrao"]) .hero-logo img{border-color:var(--campaign-pop)}
+  :root[data-campaign]:not([data-campaign="padrao"]) .rule{
+    width:88px;height:7px;
+    background:radial-gradient(circle at 4px 50%,var(--campaign-pop) 3.2px,transparent 3.6px) 0 50%/16px 7px repeat-x;
+  }
+  :root[data-campaign]:not([data-campaign="padrao"]) .pillar,
+  :root[data-campaign]:not([data-campaign="padrao"]) .quote-card,
+  :root[data-campaign]:not([data-campaign="padrao"]) .steps,
+  :root[data-campaign]:not([data-campaign="padrao"]) .event-soon{
+    border-color:color-mix(in srgb,var(--campaign-pop) 38%,var(--line));
+    box-shadow:0 14px 34px color-mix(in srgb,var(--campaign-pop) 13%,transparent);
+  }
+  :root[data-campaign]:not([data-campaign="padrao"]) .pillar .num{
+    background:var(--campaign-soft);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--campaign-pop) 45%,transparent);
+  }
+  :root[data-campaign]:not([data-campaign="padrao"]) .btn-gold{
+    box-shadow:0 10px 24px color-mix(in srgb,var(--campaign-pop) 32%,transparent);
+  }
+
+  /* banner da campanha, logo abaixo do cabeçalho, em todas as abas */
+  .campaign-banner{display:none;margin-top:22px}
+  :root[data-campaign]:not([data-campaign="padrao"]) .campaign-banner{display:block}
+  :root[data-campaign]:not([data-campaign="padrao"]) .hero{margin-top:18px}
+  .campaign-banner-item{
+    display:none;align-items:center;gap:20px;position:relative;overflow:hidden;
+    border:1.5px solid color-mix(in srgb,var(--campaign-pop) 48%,var(--line));
+    border-radius:24px;padding:22px 26px;color:var(--ink);
+    background:linear-gradient(115deg,var(--campaign-soft),color-mix(in srgb,var(--card) 88%,transparent) 58%,var(--sky-soft));
+    box-shadow:0 16px 38px color-mix(in srgb,var(--campaign-pop) 15%,transparent);
+  }
+  .campaign-banner-item::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:9px;
+    background:radial-gradient(circle at 7px 50%,var(--campaign-pop) 3px,transparent 3.5px) 0 50%/22px 9px repeat-x;
+    opacity:.75;
+  }
+  :root[data-campaign="outubro-rosa"] .item-outubro-rosa,
+  :root[data-campaign="autismo"] .item-autismo,
+  :root[data-campaign="setembro-amarelo"] .item-setembro-amarelo,
+  :root[data-campaign="novembro-azul"] .item-novembro-azul,
+  :root[data-campaign="janeiro-branco"] .item-janeiro-branco{display:flex}
+  .campaign-banner-icon{
+    flex:0 0 auto;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;
+    background:color-mix(in srgb,#FFFFFF 88%,var(--campaign-soft));
+    border:2px dashed color-mix(in srgb,var(--campaign-pop) 62%,transparent);
+    box-shadow:0 10px 24px color-mix(in srgb,var(--campaign-pop) 22%,transparent);
+  }
+  .campaign-banner-icon svg{width:56px;height:56px}
+  .campaign-banner-text{min-width:0}
+  .campaign-banner-text .campaign-banner-kicker{
+    margin:0 0 3px;font-size:.78rem;font-weight:800;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--accent-text);
+  }
+  .campaign-banner-text .campaign-banner-title{
+    margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;
+    font-size:clamp(1.55rem,3.4vw,2.15rem);line-height:1.12;color:var(--heading);
+  }
+  .campaign-banner-text p{margin:7px 0 0;color:var(--muted);font-size:1.02rem;max-width:68ch}
+  .campaign-banner-text a{font-weight:800;color:var(--accent-text);text-underline-offset:3px}
+  .campaign-chips{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0;padding:0;list-style:none}
+  .campaign-chips li{
+    border:1px solid color-mix(in srgb,var(--campaign-pop) 55%,transparent);
+    background:color-mix(in srgb,var(--card) 72%,transparent);
+    color:var(--accent-text);border-radius:999px;padding:4px 13px;
+    font-size:.88rem;font-weight:800;line-height:1.4;
+  }
+
+  /* símbolo grande e enfeites flutuando no hero */
+  .campaign-hero-decor{display:none;position:absolute;inset:0;z-index:0;pointer-events:none}
+  :root[data-campaign]:not([data-campaign="padrao"]) .campaign-hero-decor{display:block}
+  .hero-symbol{
+    display:none;position:absolute;top:20px;right:24px;width:104px;height:104px;
+    place-items:center;border-radius:50%;transform:rotate(7deg);
+    background:rgba(255,255,255,.16);border:2px dashed rgba(255,255,255,.55);
+    box-shadow:0 16px 34px rgba(0,0,0,.20);
+    animation:campaign-float 5.5s ease-in-out infinite alternate;
+  }
+  .hero-symbol svg{width:76px;height:76px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+  .hero-symbol .hero-symbol-mini{
+    position:absolute;right:-8px;bottom:-6px;width:44px;height:44px;border-radius:50%;
+    display:grid;place-items:center;background:rgba(255,255,255,.92);
+    border:2px solid var(--campaign-pop2);transform:rotate(-9deg);
+  }
+  .hero-symbol .hero-symbol-mini svg{width:32px;height:32px;filter:none}
+  :root[data-campaign="outubro-rosa"] .symbol-outubro-rosa,
+  :root[data-campaign="autismo"] .symbol-autismo,
+  :root[data-campaign="setembro-amarelo"] .symbol-setembro-amarelo,
+  :root[data-campaign="novembro-azul"] .symbol-novembro-azul,
+  :root[data-campaign="janeiro-branco"] .symbol-janeiro-branco{display:grid}
+  @keyframes campaign-float{from{transform:rotate(5deg) translateY(0)}to{transform:rotate(9deg) translateY(-8px)}}
+  .spark{position:absolute;color:var(--campaign-pop2);opacity:.85;line-height:1;font-size:1.15rem}
+  .spark::before{content:"✦"}
+  :root[data-campaign="outubro-rosa"] .spark::before{content:"♥"}
+  :root[data-campaign="autismo"] .spark::before{content:"●"}
+  :root[data-campaign="setembro-amarelo"] .spark::before{content:"❀"}
+  :root[data-campaign="novembro-azul"] .spark::before{content:"★"}
+  :root[data-campaign="janeiro-branco"] .spark::before{content:"○"}
+  :root[data-campaign="autismo"] .spark-2{color:#F2C230}
+  :root[data-campaign="autismo"] .spark-3{color:#D6455B}
+  :root[data-campaign="autismo"] .spark-4{color:#35C4B5}
+  .spark-1{top:16%;left:44%;font-size:1rem}
+  .spark-2{top:58%;left:16px;font-size:1.35rem}
+  .spark-3{bottom:12%;left:47%;font-size:.95rem}
+  .spark-4{top:12%;right:19%;font-size:.9rem}
+  .spark-5{bottom:16%;right:6%;font-size:1.25rem}
+  @media (prefers-reduced-motion: reduce){
+    .hero-symbol{animation:none}
+  }
+
+  /* cartões de tema na comissão: símbolo + frase de cada campanha */
+  .tema-card{position:relative;overflow:hidden}
+  .tema-card::after{
+    content:"";position:absolute;top:-26px;right:-26px;width:78px;height:78px;border-radius:50%;
+    background:var(--sw2);opacity:.38;pointer-events:none;
+  }
+  .tema-card>*{position:relative;z-index:1}
+  .tema-icon{
+    width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+    background:color-mix(in srgb,var(--sw3) 70%,#FFFFFF);
+    border:2px dashed color-mix(in srgb,var(--sw1) 55%,transparent);
+  }
+  .tema-icon svg{width:40px;height:40px}
+  .tema-card .tema-frase{
+    font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;
+    font-size:1.06rem;line-height:1.25;color:var(--navy);
+  }
+  :root[data-theme="dark"] .tema-card .tema-frase{color:var(--sky)}
+
+  @media (max-width:820px){
+    .hero-symbol{width:84px;height:84px;top:16px;right:16px}
+    .hero-symbol svg{width:60px;height:60px}
+    .spark-1,.spark-3{left:auto;right:34%}
+  }
+  @media (max-width:640px){
+    .campaign-banner{margin-top:16px}
+    .campaign-banner-item{gap:14px;padding:19px 18px 20px;border-radius:20px;align-items:flex-start}
+    .campaign-banner-icon{width:62px;height:62px}
+    .campaign-banner-icon svg{width:43px;height:43px}
+    .campaign-banner-text p{font-size:.98rem}
+    .hero-symbol{width:72px;height:72px;top:14px;right:14px}
+    .hero-symbol svg{width:52px;height:52px}
+    .hero-symbol .hero-symbol-mini{width:34px;height:34px;right:-5px;bottom:-4px}
+    .hero-symbol .hero-symbol-mini svg{width:24px;height:24px}
+    .spark-2{left:auto;right:8%;top:auto;bottom:9%}
+    .spark-5{display:none}
+  }
+
   body,.topbar,.pillar,.quote-card,.role,.steps,.empty,.hero,.pbe-band,.enroll-card,footer{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
   @media (prefers-reduced-motion: reduce){body,.topbar,.pillar,.quote-card,.role,.steps,.empty,.hero,.pbe-band,.enroll-card,footer{transition:none}}
   *{box-sizing:border-box}
@@ -1204,9 +1372,65 @@
 
 <main class="wrap">
 
+    <section class="campaign-banner" aria-label="Campanha do tema atual do site">
+      <div class="campaign-banner-item item-outubro-rosa">
+        <span class="campaign-banner-icon"><svg class="" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5c-7 0-12 6.5-11 15l3.2 8.5L15 55l10.5-6L32 58l6.5-9L49 55l-9.2-26.5L43 20c1-8.5-4-15-11-15Zm0 8.2c3.2 0 5.4 3.1 4.8 7.3L32 29l-4.8-8.5c-.6-4.2 1.6-7.3 4.8-7.3Z" fill="#F06FA6" stroke="#9E2A5B" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/><path d="M24.5 28.5 32 38l7.5-9.5-3.2 7L32 42l-4.3-6.5-3.2-7Z" fill="rgba(0,0,0,.15)"/><path d="M25 14c1.5-3 4-4.6 7-4.6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <div class="campaign-banner-text">
+          <p class="campaign-banner-kicker">Outubro Rosa</p>
+          <p class="campaign-banner-title">Cuidar de si também é um ato de amor</p>
+          <p>Um lembrete carinhoso para olhar para a própria saúde com atenção: prevenção, autocuidado e acolhimento, sem medo e sem pressa.</p>
+          <ul class="campaign-chips"><li>prevenção</li><li>autocuidado</li><li>acolhimento</li></ul>
+        </div>
+      </div>
+      <div class="campaign-banner-item item-autismo">
+        <span class="campaign-banner-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="inf-banner" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E7FC2"/><stop offset=".35" stop-color="#35C4B5"/><stop offset=".62" stop-color="#F2C230"/><stop offset=".82" stop-color="#F08A24"/><stop offset="1" stop-color="#D6455B"/></linearGradient></defs><path d="M32 32C26 21 18.5 15.5 12.5 19.5 6.5 23.5 6.5 40.5 12.5 44.5 18.5 48.5 26 43 32 32c6-11 13.5-16.5 19.5-12.5 6 4 6 21 0 25C45.5 48.5 38 43 32 32Z" fill="none" stroke="url(#inf-banner)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="campaign-banner-text">
+          <p class="campaign-banner-kicker">Dia do Autismo · Abril Azul</p>
+          <p class="campaign-banner-title">Respeito, inclusão e compreensão para todas as formas de ser</p>
+          <p>Cada pessoa percebe e vive o mundo do seu jeito. Escutar, acolher as diferenças e abrir espaço para todos é o que nos aproxima.</p>
+          <ul class="campaign-chips"><li>respeito</li><li>inclusão</li><li>escuta</li></ul>
+        </div>
+      </div>
+      <div class="campaign-banner-item item-setembro-amarelo">
+        <span class="campaign-banner-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(0 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(30 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(60 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(90 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(120 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(150 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(180 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(210 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(240 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(270 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(300 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(330 32 32)"/><circle cx="32" cy="32" r="12.5" fill="#8A5A12" stroke="#5E3A00" stroke-width="2"/><circle cx="27" cy="27" r="1.7" fill="#5E3A00"/><circle cx="32" cy="25" r="1.7" fill="#5E3A00"/><circle cx="37" cy="27" r="1.7" fill="#5E3A00"/><circle cx="25" cy="32" r="1.7" fill="#5E3A00"/><circle cx="32" cy="32" r="1.7" fill="#5E3A00"/><circle cx="39" cy="32" r="1.7" fill="#5E3A00"/><circle cx="27" cy="37" r="1.7" fill="#5E3A00"/><circle cx="32" cy="39" r="1.7" fill="#5E3A00"/><circle cx="37" cy="37" r="1.7" fill="#5E3A00"/></svg></span>
+        <div class="campaign-banner-text">
+          <p class="campaign-banner-kicker">Setembro Amarelo</p>
+          <p class="campaign-banner-title">Você não está sozinho(a): falar é um passo de cuidado</p>
+          <p>Conversar sobre o que sentimos e pedir apoio quando as coisas pesam faz parte do cuidado com a saúde mental. Se precisar conversar, o <a href="tel:188">CVV — 188</a> atende gratuitamente, com sigilo, 24 horas por dia.</p>
+          <ul class="campaign-chips"><li>escuta</li><li>acolhimento</li><li>apoio</li></ul>
+        </div>
+      </div>
+      <div class="campaign-banner-item item-novembro-azul">
+        <span class="campaign-banner-icon"><svg class="" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5c-7 0-12 6.5-11 15l3.2 8.5L15 55l10.5-6L32 58l6.5-9L49 55l-9.2-26.5L43 20c1-8.5-4-15-11-15Zm0 8.2c3.2 0 5.4 3.1 4.8 7.3L32 29l-4.8-8.5c-.6-4.2 1.6-7.3 4.8-7.3Z" fill="#2FA8E0" stroke="#0B3C6C" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/><path d="M24.5 28.5 32 38l7.5-9.5-3.2 7L32 42l-4.3-6.5-3.2-7Z" fill="rgba(0,0,0,.15)"/><path d="M25 14c1.5-3 4-4.6 7-4.6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <div class="campaign-banner-text">
+          <p class="campaign-banner-kicker">Novembro Azul</p>
+          <p class="campaign-banner-title">Cuidar da saúde também é coisa de homem</p>
+          <p>Prevenção e acompanhamento de rotina, sem vergonha e sem deixar para depois: cuidar de si é uma forma de estar presente para quem a gente ama.</p>
+          <ul class="campaign-chips"><li>prevenção</li><li>cuidado</li><li>presença</li></ul>
+        </div>
+      </div>
+      <div class="campaign-banner-item item-janeiro-branco">
+        <span class="campaign-banner-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#FFFFFF" stroke="#8A97A3" stroke-width="2.2"><ellipse cx="33" cy="27" rx="19" ry="15"/><circle cx="20" cy="30" r="9"/><circle cx="46" cy="30" r="9"/><circle cx="18" cy="47" r="4.5"/><circle cx="11" cy="55" r="3"/></g><path d="M33 36c-6-4.6-9-7.6-9-11 0-2.6 2-4.4 4.4-4.4 1.9 0 3.6 1.1 4.6 2.8 1-1.7 2.7-2.8 4.6-2.8C40 20.6 42 22.4 42 25c0 3.4-3 6.4-9 11Z" fill="#DCE6EC" stroke="#7C8B96" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <div class="campaign-banner-text">
+          <p class="campaign-banner-kicker">Janeiro Branco</p>
+          <p class="campaign-banner-title">Saúde mental em primeiro lugar: um ano de cuidado consigo</p>
+          <p>Um convite para respirar, reorganizar os pensamentos e começar o ano olhando para dentro com gentileza.</p>
+          <ul class="campaign-chips"><li>respirar</li><li>recomeçar</li><li>cuidar-se</li></ul>
+        </div>
+      </div>
+    </section>
+
   <!-- INÍCIO -->
   <div class="panel active" id="panel-inicio" role="tabpanel">
     <div class="hero">
+      <div class="campaign-hero-decor" aria-hidden="true">
+        <span class="hero-symbol symbol-outubro-rosa"><svg class="" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5c-7 0-12 6.5-11 15l3.2 8.5L15 55l10.5-6L32 58l6.5-9L49 55l-9.2-26.5L43 20c1-8.5-4-15-11-15Zm0 8.2c3.2 0 5.4 3.1 4.8 7.3L32 29l-4.8-8.5c-.6-4.2 1.6-7.3 4.8-7.3Z" fill="#F06FA6" stroke="#7A1E46" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/><path d="M24.5 28.5 32 38l7.5-9.5-3.2 7L32 42l-4.3-6.5-3.2-7Z" fill="rgba(0,0,0,.15)"/><path d="M25 14c1.5-3 4-4.6 7-4.6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="hero-symbol symbol-autismo"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="inf-hero" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E7FC2"/><stop offset=".35" stop-color="#35C4B5"/><stop offset=".62" stop-color="#F2C230"/><stop offset=".82" stop-color="#F08A24"/><stop offset="1" stop-color="#D6455B"/></linearGradient></defs><path d="M32 32C26 21 18.5 15.5 12.5 19.5 6.5 23.5 6.5 40.5 12.5 44.5 18.5 48.5 26 43 32 32c6-11 13.5-16.5 19.5-12.5 6 4 6 21 0 25C45.5 48.5 38 43 32 32Z" fill="none" stroke="url(#inf-hero)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="hero-symbol symbol-setembro-amarelo"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(0 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(30 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(60 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(90 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(120 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(150 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(180 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(210 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(240 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(270 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(300 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(330 32 32)"/><circle cx="32" cy="32" r="12.5" fill="#8A5A12" stroke="#5E3A00" stroke-width="2"/><circle cx="27" cy="27" r="1.7" fill="#5E3A00"/><circle cx="32" cy="25" r="1.7" fill="#5E3A00"/><circle cx="37" cy="27" r="1.7" fill="#5E3A00"/><circle cx="25" cy="32" r="1.7" fill="#5E3A00"/><circle cx="32" cy="32" r="1.7" fill="#5E3A00"/><circle cx="39" cy="32" r="1.7" fill="#5E3A00"/><circle cx="27" cy="37" r="1.7" fill="#5E3A00"/><circle cx="32" cy="39" r="1.7" fill="#5E3A00"/><circle cx="37" cy="37" r="1.7" fill="#5E3A00"/></svg><span class="hero-symbol-mini"><svg class="" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5c-7 0-12 6.5-11 15l3.2 8.5L15 55l10.5-6L32 58l6.5-9L49 55l-9.2-26.5L43 20c1-8.5-4-15-11-15Zm0 8.2c3.2 0 5.4 3.1 4.8 7.3L32 29l-4.8-8.5c-.6-4.2 1.6-7.3 4.8-7.3Z" fill="#FFD166" stroke="#7C4D00" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/><path d="M24.5 28.5 32 38l7.5-9.5-3.2 7L32 42l-4.3-6.5-3.2-7Z" fill="rgba(0,0,0,.15)"/><path d="M25 14c1.5-3 4-4.6 7-4.6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
+        <span class="hero-symbol symbol-novembro-azul"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 30c-5-8-17-11-23-5-5 5-1 14 7 15 7 1 13-3 16-7 3 4 9 8 16 7 8-1 12-10 7-15-6-6-18-3-23 5Z" fill="#0B3C6C" stroke="#56CCF2" stroke-width="2" stroke-linejoin="round"/><path d="M14 31c4-3 9-3 13 0M50 31c-4-3-9-3-13 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/></svg><span class="hero-symbol-mini"><svg class="" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5c-7 0-12 6.5-11 15l3.2 8.5L15 55l10.5-6L32 58l6.5-9L49 55l-9.2-26.5L43 20c1-8.5-4-15-11-15Zm0 8.2c3.2 0 5.4 3.1 4.8 7.3L32 29l-4.8-8.5c-.6-4.2 1.6-7.3 4.8-7.3Z" fill="#2FA8E0" stroke="#0B3C6C" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/><path d="M24.5 28.5 32 38l7.5-9.5-3.2 7L32 42l-4.3-6.5-3.2-7Z" fill="rgba(0,0,0,.15)"/><path d="M25 14c1.5-3 4-4.6 7-4.6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
+        <span class="hero-symbol symbol-janeiro-branco"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#FFFFFF" stroke="#8A97A3" stroke-width="2.2"><ellipse cx="33" cy="27" rx="19" ry="15"/><circle cx="20" cy="30" r="9"/><circle cx="46" cy="30" r="9"/><circle cx="18" cy="47" r="4.5"/><circle cx="11" cy="55" r="3"/></g><path d="M33 36c-6-4.6-9-7.6-9-11 0-2.6 2-4.4 4.4-4.4 1.9 0 3.6 1.1 4.6 2.8 1-1.7 2.7-2.8 4.6-2.8C40 20.6 42 22.4 42 25c0 3.4-3 6.4-9 11Z" fill="#DCE6EC" stroke="#7C8B96" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="hero-symbol-mini"><svg class="" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5c-7 0-12 6.5-11 15l3.2 8.5L15 55l10.5-6L32 58l6.5-9L49 55l-9.2-26.5L43 20c1-8.5-4-15-11-15Zm0 8.2c3.2 0 5.4 3.1 4.8 7.3L32 29l-4.8-8.5c-.6-4.2 1.6-7.3 4.8-7.3Z" fill="#FFFFFF" stroke="#7C8B96" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/><path d="M24.5 28.5 32 38l7.5-9.5-3.2 7L32 42l-4.3-6.5-3.2-7Z" fill="rgba(0,0,0,.15)"/><path d="M25 14c1.5-3 4-4.6 7-4.6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round"/></svg></span></span>
+        <span class="spark spark-1"></span><span class="spark spark-2"></span><span class="spark spark-3"></span><span class="spark spark-4"></span><span class="spark spark-5"></span>
+      </div>
       <div class="hero-grid">
         <div>
           <p class="eyebrow">Liga Acadêmica</p>
@@ -1868,42 +2092,54 @@
 
           <div class="tema-site">
             <h3>Tema do site</h3>
-            <p class="tema-note">Escolha um tema de campanha para todo o site: ele vale para alunos e visitantes, em todas as abas. O tema claro/escuro de cada pessoa continua funcionando junto.</p>
+            <p class="tema-note">Escolha um tema de campanha para todo o site: ele vale para alunos e visitantes, em todas as abas, com o símbolo, a frase e os enfeites de cada campanha. O tema claro/escuro de cada pessoa continua funcionando junto.</p>
             <div class="tema-grid" role="group" aria-label="Temas do site">
               <button type="button" class="tema-card" data-tema="padrao" aria-pressed="true">
+                <span class="tema-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="22" r="14" fill="none" stroke="#C9A227" stroke-width="3"/><path d="M32 36v14M32 44c-4 0-7-2-9-5M32 42c4 0 7-2 9-5M24 54h16" fill="none" stroke="#1F4E79" stroke-width="3" stroke-linecap="round"/><path d="M24 18c3-4 7-6 11-5M25 27c4 2 9 2 13-1" fill="none" stroke="#1F4E79" stroke-width="2.4" stroke-linecap="round"/></svg></span>
                 <span class="tema-swatches" aria-hidden="true"><span class="sw1"></span><span class="sw2"></span><span class="sw3"></span></span>
                 <strong>Padrão LAPBE</strong>
                 <small>Azul e dourado da liga</small>
+                <span class="tema-frase">“Ciência como raiz, prática como fruto”</span>
                 <span class="tema-ativo">Ativo agora</span>
               </button>
               <button type="button" class="tema-card" data-tema="outubro-rosa" aria-pressed="false">
+                <span class="tema-icon" aria-hidden="true"><svg class="" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5c-7 0-12 6.5-11 15l3.2 8.5L15 55l10.5-6L32 58l6.5-9L49 55l-9.2-26.5L43 20c1-8.5-4-15-11-15Zm0 8.2c3.2 0 5.4 3.1 4.8 7.3L32 29l-4.8-8.5c-.6-4.2 1.6-7.3 4.8-7.3Z" fill="#F06FA6" stroke="#9E2A5B" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/><path d="M24.5 28.5 32 38l7.5-9.5-3.2 7L32 42l-4.3-6.5-3.2-7Z" fill="rgba(0,0,0,.15)"/><path d="M25 14c1.5-3 4-4.6 7-4.6" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round"/></svg></span>
                 <span class="tema-swatches" aria-hidden="true"><span class="sw1"></span><span class="sw2"></span><span class="sw3"></span></span>
                 <strong>Outubro Rosa</strong>
                 <small>Tons de rosa</small>
+                <span class="tema-frase">“Cuidar de si também é um ato de amor”</span>
                 <span class="tema-ativo">Ativo agora</span>
               </button>
               <button type="button" class="tema-card" data-tema="autismo" aria-pressed="false">
+                <span class="tema-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="inf-card" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E7FC2"/><stop offset=".35" stop-color="#35C4B5"/><stop offset=".62" stop-color="#F2C230"/><stop offset=".82" stop-color="#F08A24"/><stop offset="1" stop-color="#D6455B"/></linearGradient></defs><path d="M32 32C26 21 18.5 15.5 12.5 19.5 6.5 23.5 6.5 40.5 12.5 44.5 18.5 48.5 26 43 32 32c6-11 13.5-16.5 19.5-12.5 6 4 6 21 0 25C45.5 48.5 38 43 32 32Z" fill="none" stroke="url(#inf-card)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="tema-swatches" aria-hidden="true"><span class="sw1"></span><span class="sw2"></span><span class="sw3"></span></span>
                 <strong>Dia do Autismo / Abril Azul</strong>
                 <small>Azul e tons do espectro</small>
+                <span class="tema-frase">“Todas as formas de ser merecem respeito”</span>
                 <span class="tema-ativo">Ativo agora</span>
               </button>
               <button type="button" class="tema-card" data-tema="setembro-amarelo" aria-pressed="false">
+                <span class="tema-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(0 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(30 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(60 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(90 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(120 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(150 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(180 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(210 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(240 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(270 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(300 32 32)"/><ellipse cx="32" cy="13" rx="6.2" ry="11" fill="#FFC93C" stroke="#D99A06" stroke-width="1.4" transform="rotate(330 32 32)"/><circle cx="32" cy="32" r="12.5" fill="#8A5A12" stroke="#5E3A00" stroke-width="2"/><circle cx="27" cy="27" r="1.7" fill="#5E3A00"/><circle cx="32" cy="25" r="1.7" fill="#5E3A00"/><circle cx="37" cy="27" r="1.7" fill="#5E3A00"/><circle cx="25" cy="32" r="1.7" fill="#5E3A00"/><circle cx="32" cy="32" r="1.7" fill="#5E3A00"/><circle cx="39" cy="32" r="1.7" fill="#5E3A00"/><circle cx="27" cy="37" r="1.7" fill="#5E3A00"/><circle cx="32" cy="39" r="1.7" fill="#5E3A00"/><circle cx="37" cy="37" r="1.7" fill="#5E3A00"/></svg></span>
                 <span class="tema-swatches" aria-hidden="true"><span class="sw1"></span><span class="sw2"></span><span class="sw3"></span></span>
                 <strong>Setembro Amarelo</strong>
                 <small>Amarelo e âmbar</small>
+                <span class="tema-frase">“Você não está sozinho(a)”</span>
                 <span class="tema-ativo">Ativo agora</span>
               </button>
               <button type="button" class="tema-card" data-tema="novembro-azul" aria-pressed="false">
+                <span class="tema-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 30c-5-8-17-11-23-5-5 5-1 14 7 15 7 1 13-3 16-7 3 4 9 8 16 7 8-1 12-10 7-15-6-6-18-3-23 5Z" fill="#0B3C6C" stroke="#56CCF2" stroke-width="2" stroke-linejoin="round"/><path d="M14 31c4-3 9-3 13 0M50 31c-4-3-9-3-13 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/></svg></span>
                 <span class="tema-swatches" aria-hidden="true"><span class="sw1"></span><span class="sw2"></span><span class="sw3"></span></span>
                 <strong>Novembro Azul</strong>
                 <small>Azul-marinho e azul claro</small>
+                <span class="tema-frase">“Cuidar da saúde também é coisa de homem”</span>
                 <span class="tema-ativo">Ativo agora</span>
               </button>
               <button type="button" class="tema-card" data-tema="janeiro-branco" aria-pressed="false">
+                <span class="tema-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#FFFFFF" stroke="#8A97A3" stroke-width="2.2"><ellipse cx="33" cy="27" rx="19" ry="15"/><circle cx="20" cy="30" r="9"/><circle cx="46" cy="30" r="9"/><circle cx="18" cy="47" r="4.5"/><circle cx="11" cy="55" r="3"/></g><path d="M33 36c-6-4.6-9-7.6-9-11 0-2.6 2-4.4 4.4-4.4 1.9 0 3.6 1.1 4.6 2.8 1-1.7 2.7-2.8 4.6-2.8C40 20.6 42 22.4 42 25c0 3.4-3 6.4-9 11Z" fill="#DCE6EC" stroke="#7C8B96" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
                 <span class="tema-swatches" aria-hidden="true"><span class="sw1"></span><span class="sw2"></span><span class="sw3"></span></span>
                 <strong>Janeiro Branco</strong>
                 <small>Saúde mental · branco e cinza suave</small>
+                <span class="tema-frase">“Um ano de cuidado consigo”</span>
                 <span class="tema-ativo">Ativo agora</span>
               </button>
             </div>
