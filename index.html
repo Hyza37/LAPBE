@@ -1034,6 +1034,142 @@
   :root[data-theme="dark"] .pix-ticket{color:var(--gold)}
 
 
+  /* ---------- link da aula, presença, frequência e avaliação ---------- */
+  .frequencia-card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:24px 26px;box-shadow:var(--shadow);margin-bottom:30px;
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .frequencia-card h3{margin:0 0 6px;font-size:1.3rem;color:var(--navy)}
+  :root[data-theme="dark"] .frequencia-card h3{color:#F5F7FA}
+  .frequencia-card p{margin:0;color:var(--muted)}
+  .frequencia-card p strong{color:var(--ink)}
+  .frequencia-bar{
+    position:relative;height:14px;border-radius:999px;margin:16px 0 8px;
+    background:var(--sky-soft);border:1px solid var(--line);overflow:visible;
+  }
+  .frequencia-fill{
+    height:100%;border-radius:999px;background:var(--gold);min-width:0;
+    transition:width .4s ease;
+  }
+  .frequencia-meta{
+    position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;
+    background:var(--navy);left:75%;
+  }
+  :root[data-theme="dark"] .frequencia-meta{background:var(--sky)}
+  .frequencia-legenda{font-size:.92rem}
+  @media (prefers-reduced-motion: reduce){.frequencia-fill{transition:none}}
+  .aula-acesso{width:100%;display:flex;flex-direction:column;gap:10px}
+  .aula-datahora{margin:0;font-weight:800;color:var(--navy)}
+  :root[data-theme="dark"] .aula-datahora{color:var(--sky)}
+  .meet-btn{width:100%;min-height:54px;border:1px solid transparent;font-size:1.05rem}
+  .aula-acesso .inscricao-note{font-size:.95rem}
+  .presenca-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%}
+  .presenca-badge{
+    display:inline-flex;align-items:center;gap:7px;border-radius:999px;
+    padding:7px 15px;font-weight:800;font-size:.93rem;line-height:1.35;
+  }
+  .presenca-badge.presente{background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-text)}
+  .presenca-badge.ausente{background:var(--error-bg);border:1px solid var(--error-border);color:var(--error-text)}
+  .presenca-badge.sem-registro{background:var(--sky-soft);border:1px solid var(--line);color:var(--muted)}
+  .avaliacao-box{
+    width:100%;border:1px solid var(--line);border-radius:16px;
+    background:var(--sky-soft);padding:18px;display:flex;flex-direction:column;gap:12px;
+  }
+  .avaliacao-box h5{margin:0;font-size:1.05rem;color:var(--navy)}
+  :root[data-theme="dark"] .avaliacao-box h5{color:#F5F7FA}
+  .avaliacao-atual{margin:0;color:var(--muted)}
+  .avaliacao-atual .estrelas-texto{color:var(--gold);font-size:1.25rem;letter-spacing:2px}
+  .estrelas{display:flex;gap:6px;flex-wrap:wrap}
+  .estrela{
+    width:48px;height:48px;min-height:48px;border-radius:50%;padding:0;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--muted);font-size:1.45rem;line-height:1;
+    transition:border-color .15s ease,background-color .15s ease,color .15s ease;
+  }
+  .estrela:hover{border-color:var(--gold)}
+  .estrela:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .estrela.ativa{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+  .avaliacao-comentario{
+    width:100%;min-height:72px;padding:12px 16px;font:inherit;
+    background:var(--input-bg);color:var(--ink);
+    border:1px solid var(--line);border-radius:14px;resize:vertical;
+  }
+  .avaliacao-comentario:focus{outline:3px solid var(--sky);outline-offset:1px;border-color:var(--gold)}
+  .avaliacao-comentario::placeholder{color:var(--muted)}
+  .avaliacao-enviar{width:100%;min-height:50px;border:1px solid transparent}
+  .avaliacao-enviar[disabled]{opacity:.55;cursor:not-allowed}
+  .avaliacao-feedback{margin:0;font-weight:700;min-height:1.4em}
+  .avaliacao-feedback.ok{color:var(--ok-text)}
+  .avaliacao-feedback.erro{color:var(--error-text)}
+
+  .comissao-tools{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:24px;box-shadow:var(--shadow);margin-bottom:22px;
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .comissao-tools h3{margin:0 0 6px;font-size:1.35rem;color:var(--navy)}
+  :root[data-theme="dark"] .comissao-tools h3{color:#F5F7FA}
+  .comissao-tools .tools-note{margin:0 0 18px;color:var(--muted);max-width:68ch}
+  .comissao-tools .aluno-form .field{margin-bottom:16px}
+  .links-aulas-list{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .link-aula-item{
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    background:var(--input-bg);overflow-wrap:break-word;
+  }
+  .link-aula-item strong{color:var(--navy)}
+  :root[data-theme="dark"] .link-aula-item strong{color:#F5F7FA}
+  .link-aula-item p{margin:3px 0 0;color:var(--muted)}
+  .link-aula-item a{font-weight:700;color:var(--navy);text-underline-offset:3px;overflow-wrap:anywhere}
+  :root[data-theme="dark"] .link-aula-item a{color:var(--sky)}
+  .import-resultado{margin-top:16px}
+  .import-resultado:empty{margin-top:0}
+  .import-resultado p{margin:0 0 8px;font-weight:700}
+  .import-resultado ul{margin:0 0 10px;padding-left:20px;color:var(--muted);overflow-wrap:break-word}
+  .presenca-controls{
+    width:100%;border:1px solid var(--line);border-radius:16px;
+    background:var(--sky-soft);padding:16px;display:flex;flex-direction:column;gap:12px;
+  }
+  .presenca-controls h5{margin:0;font-size:1.02rem;color:var(--navy)}
+  :root[data-theme="dark"] .presenca-controls h5{color:#F5F7FA}
+  .presenca-botoes{display:flex;gap:10px;flex-wrap:wrap}
+  .presenca-btn{
+    flex:1 1 120px;min-height:50px;border-radius:999px;padding:11px 18px;
+    background:var(--card);color:var(--navy);border:1px solid var(--gold);font-weight:800;
+  }
+  :root[data-theme="dark"] .presenca-btn{color:var(--gold)}
+  .presenca-btn:hover{background:var(--gold-soft)}
+  .presenca-btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .presenca-btn[aria-pressed="true"]{background:var(--navy);color:#F5F7FA;border-color:var(--navy)}
+  :root[data-theme="dark"] .presenca-btn[aria-pressed="true"]{background:var(--gold);color:var(--accent-ink);border-color:var(--gold)}
+  .presenca-btn[disabled]{opacity:.55;cursor:not-allowed}
+  .minutos-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .minutos-row label{font-weight:800}
+  .minutos-input{
+    width:120px;min-height:50px;padding:10px 14px;font:inherit;
+    background:var(--input-bg);color:var(--ink);
+    border:1px solid var(--line);border-radius:14px;
+  }
+  .minutos-input:focus{outline:3px solid var(--sky);outline-offset:1px;border-color:var(--gold)}
+  .avaliacao-aluno{
+    width:100%;border:1px solid var(--line);border-radius:16px;
+    background:var(--input-bg);padding:16px;
+  }
+  .avaliacao-aluno h5{margin:0 0 6px;font-size:1.02rem;color:var(--navy)}
+  :root[data-theme="dark"] .avaliacao-aluno h5{color:#F5F7FA}
+  .avaliacao-aluno p{margin:0;color:var(--muted);overflow-wrap:break-word}
+  .avaliacao-aluno .estrelas-texto{color:var(--gold);font-size:1.2rem;letter-spacing:2px}
+  .avaliacao-aluno .comentario{margin-top:8px;font-style:italic;color:var(--ink)}
+  @media (max-width:640px){
+    .frequencia-card{padding:22px 20px;border-radius:18px}
+    .comissao-tools{padding:22px 20px}
+    .comissao-tools .btn{width:100%;min-height:52px}
+    .avaliacao-comentario,.minutos-input{font-size:16px}
+    .estrela{width:46px;height:46px;min-height:46px}
+    .presenca-btn{flex:1 1 100%}
+    .minutos-input{flex:1 1 120px}
+  }
+
   /* ---------- inscrição pelo site + área da comissão ---------- */
   .enroll-form-card{
     background:var(--card);border:1px solid var(--line);border-radius:22px;
@@ -1903,7 +2039,7 @@
       <div class="section-head">
         <div class="rule"></div>
         <h2 id="aluno-titulo">Área do aluno</h2>
-        <p>Entre com o seu RA e a sua senha para ver as aulas em que você está inscrito e se o seu pagamento já foi verificado pela comissão.</p>
+        <p>Entre com o seu RA e a sua senha para ver as suas aulas, entrar no Google Meet das aulas pagas, acompanhar a sua presença e frequência e avaliar cada aula.</p>
       </div>
 
       <div class="aluno-shell">
@@ -1993,6 +2129,8 @@
             </div>
           </div>
 
+          <div class="frequencia-card" id="aluno-frequencia" hidden></div>
+
           <h3>Suas aulas</h3>
           <div class="inscricao-list" id="aluno-inscricoes"></div>
           <p class="aluno-vazio" id="aluno-sem-inscricoes" hidden>Você ainda não tem nenhuma aula inscrita. Quando você se inscrever em uma aula, ela vai aparecer aqui.</p>
@@ -2007,7 +2145,7 @@
       <div class="section-head">
         <div class="rule"></div>
         <h2 id="comissao-area-titulo">Área da comissão</h2>
-        <p>Espaço restrito da comissão da LAPBE para acompanhar as inscrições feitas pelo site, marcar pagamento verificado e inscrição confirmada e exportar a lista.</p>
+        <p>Espaço restrito da comissão da LAPBE para acompanhar as inscrições, liberar o link do Meet só para quem pagou, registrar presença, ver as avaliações das aulas e exportar a lista.</p>
       </div>
 
       <div class="comissao-shell">
@@ -2153,6 +2291,52 @@
             <div class="resumo-item"><strong id="comissao-resumo-pago">R$ 0,00</strong><span>Valor pago verificado</span></div>
           </div>
           <p class="comissao-section-note" id="comissao-resumo-extra"></p>
+          <p class="comissao-section-note" id="comissao-avaliacoes-resumo" hidden></p>
+
+          <div class="comissao-tools">
+            <h3>Link das aulas (Meet)</h3>
+            <p class="tools-note">Cadastre o link do Google Meet de cada aula. Só o aluno com pagamento confirmado daquela aula vê o botão de entrada na Área do aluno. No Meet, deixe a entrada com aprovação do organizador e confira o e-mail institucional de quem pedir para entrar antes de aceitar.</p>
+            <form class="aluno-form" id="comissao-link-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="comissao-link-aula">Aula</label>
+                  <input id="comissao-link-aula" type="text" autocomplete="off" list="comissao-aulas-datalist" placeholder="Exatamente como está na inscrição" required aria-describedby="comissao-link-aula-hint" />
+                  <p class="field-hint" id="comissao-link-aula-hint">Use o mesmo texto da aula da inscrição, para o link cair na aula certa.</p>
+                </div>
+                <div class="field">
+                  <label for="comissao-link-datahora">Data e hora da aula (opcional)</label>
+                  <input id="comissao-link-datahora" type="datetime-local" />
+                </div>
+                <div class="field field-wide">
+                  <label for="comissao-link-url">Link do Google Meet</label>
+                  <input id="comissao-link-url" type="url" inputmode="url" autocomplete="off" placeholder="https://meet.google.com/xxx-xxxx-xxx" required />
+                </div>
+              </div>
+              <datalist id="comissao-aulas-datalist"></datalist>
+              <button type="submit" class="btn btn-gold" id="comissao-link-salvar">Salvar link da aula</button>
+              <p class="comissao-feedback" id="comissao-link-feedback" role="status" aria-live="polite" style="margin-top:14px"></p>
+            </form>
+            <ul class="links-aulas-list" id="comissao-links-lista"></ul>
+            <p class="comissao-section-note" id="comissao-links-vazio" style="margin-top:14px">Nenhum link de aula salvo ainda. Quando você salvar, ele aparece aqui e na Área do aluno de quem pagou.</p>
+          </div>
+
+          <div class="comissao-tools">
+            <h3>Presença: importar lista da aula</h3>
+            <p class="tools-note">Depois da aula, cole os e-mails institucionais de quem entrou no Meet (um por linha ou separados por vírgula). O sistema cruza com as inscrições da aula e mostra quem ficou presente, quem ficou ausente e quais e-mails não foram encontrados. Você também pode marcar presença um a um nos cartões das inscrições, mais abaixo.</p>
+            <form class="aluno-form" id="comissao-import-form" novalidate>
+              <div class="field">
+                <label for="comissao-import-aula">Aula</label>
+                <input id="comissao-import-aula" type="text" autocomplete="off" list="comissao-aulas-datalist" placeholder="Exatamente como está na inscrição" required />
+              </div>
+              <div class="field">
+                <label for="comissao-import-emails">E-mails institucionais de quem participou</label>
+                <textarea id="comissao-import-emails" rows="6" autocomplete="off" placeholder="aluno1@sou.unifeb.edu.br&#10;aluno2@sou.unifeb.edu.br" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-gold" id="comissao-import-btn">Importar presença</button>
+              <p class="comissao-feedback" id="comissao-import-feedback" role="status" aria-live="polite" style="margin-top:14px"></p>
+              <div class="import-resultado" id="comissao-import-resultado"></div>
+            </form>
+          </div>
 
           <div class="comissao-filters">
             <form class="aluno-form" id="comissao-filter-form" novalidate>
@@ -2553,6 +2737,54 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     var number = Number(value);
     return (value !== null && value !== undefined && value !== '' && isFinite(number)) ? number : fallback;
   }
+  /* ---------- link da aula, presença e avaliação (aluno + comissão) ---------- */
+  function lapbeFormatDataHora(value){
+    if(value === null || value === undefined || value === '') return '';
+    var quando = new Date(value);
+    if(!isFinite(quando.getTime())) return String(value);
+    try {
+      var texto = new Intl.DateTimeFormat('pt-BR', {
+        weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      }).format(quando);
+      return texto.charAt(0).toUpperCase() + texto.slice(1);
+    } catch(e) {
+      return quando.toLocaleString('pt-BR');
+    }
+  }
+  function lapbeLinkSeguro(value){
+    if(!value) return '';
+    var link = String(value).trim().split(/\s+/)[0];
+    if(/^meet\.google\.com\//i.test(link)) link = 'https://' + link;
+    return /^https:\/\//i.test(link) ? link : '';
+  }
+  function lapbeEstrelasTexto(nota){
+    var n = Math.max(0, Math.min(5, Math.round(Number(nota) || 0)));
+    var texto = '';
+    for(var i = 1; i <= 5; i++) texto += (i <= n ? '★' : '☆');
+    return texto;
+  }
+  function lapbeErroAmigavel(data, fallback){
+    var erro = (data && data.error) ? String(data.error) : '';
+    if(!erro) return fallback;
+    if(/action|ação desconhecida|desconhecid|not found|404|não implementad/i.test(erro)){
+      return 'Esse recurso ainda está sendo ativado no servidor. Tente de novo em instantes — o restante do site continua funcionando normalmente.';
+    }
+    return erro;
+  }
+  function lapbePresencaTexto(presenca){
+    if(!presenca || typeof presenca !== 'object') return null;
+    var presente = alunoIsTrue(presenca.presente);
+    var minutos = alunoNumero(presenca.minutos, null);
+    return {
+      presente: presente,
+      minutos: minutos,
+      rotulo: presente ? 'Presente ✓' : 'Ausente',
+      detalhe: (presente && minutos !== null && minutos > 0)
+        ? minutos + ' min na aula'
+        : ''
+    };
+  }
   function alunoRender(data){
     alunoLastData = data || null;
     var aluno = (data && data.aluno) || {};
@@ -2576,6 +2808,49 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     if(resumoOk) resumoOk.textContent = String(alunoNumero(resumo.tudoCerto, totalOk));
     if(resumoAguardando) resumoAguardando.textContent = String(alunoNumero(resumo.aguardandoVerificacao, inscricoes.length - totalOk));
     if(resumoPago) resumoPago.textContent = alunoFormatValor(alunoNumero(resumo.totalPagoVerificado, totalPago));
+
+    /* frequência: vem do servidor; se ainda não vier, calcula das presenças
+       já registradas nas inscrições. Sem nenhum registro, o cartão some. */
+    var frequenciaEl = document.getElementById('aluno-frequencia');
+    if(frequenciaEl){
+      var freq = (data && data.frequencia && typeof data.frequencia === 'object') ? data.frequencia : null;
+      var comRegistro = inscricoes.filter(function(i){ return i && i.presenca && typeof i.presenca === 'object'; });
+      var registradas = freq ? alunoNumero(freq.aulasComPresencaRegistrada, comRegistro.length) : comRegistro.length;
+      var presencas = freq ? alunoNumero(freq.presencas, comRegistro.filter(function(i){ return alunoIsTrue(i.presenca.presente); }).length)
+                           : comRegistro.filter(function(i){ return alunoIsTrue(i.presenca.presente); }).length;
+      var percentual = freq ? alunoNumero(freq.percentual, registradas > 0 ? (presencas / registradas) * 100 : 0)
+                            : (registradas > 0 ? (presencas / registradas) * 100 : 0);
+      percentual = Math.max(0, Math.min(100, Math.round(percentual)));
+      if(freq || comRegistro.length > 0){
+        frequenciaEl.innerHTML = '';
+        frequenciaEl.appendChild(el('h3', null, 'Sua frequência'));
+        var freqTexto = el('p');
+        if(registradas > 0){
+          freqTexto.appendChild(document.createTextNode('Você esteve presente em '));
+          freqTexto.appendChild(el('strong', null, presencas + ' de ' + registradas + (registradas === 1 ? ' aula' : ' aulas')));
+          freqTexto.appendChild(document.createTextNode(' com presença registrada (' + percentual + '%).'));
+        } else {
+          freqTexto.textContent = 'Sua frequência aparece aqui depois que a comissão registrar a presença da primeira aula.';
+        }
+        frequenciaEl.appendChild(freqTexto);
+        var bar = el('div', 'frequencia-bar');
+        bar.setAttribute('role', 'img');
+        bar.setAttribute('aria-label', registradas > 0
+          ? 'Frequência de ' + percentual + ' por cento; a marca indica os 75 por cento de referência para o certificado.'
+          : 'Frequência ainda sem registro; a marca indica os 75 por cento de referência para o certificado.');
+        var fill = el('div', 'frequencia-fill');
+        fill.style.width = percentual + '%';
+        bar.appendChild(fill);
+        bar.appendChild(el('span', 'frequencia-meta'));
+        frequenciaEl.appendChild(bar);
+        frequenciaEl.appendChild(el('p', 'frequencia-legenda',
+          'A marquinha é a referência de 75% para o certificado e as horas complementares. É só um acompanhamento para você se organizar — qualquer dúvida, fale com a comissão.'));
+        frequenciaEl.hidden = false;
+      } else {
+        frequenciaEl.hidden = true;
+        frequenciaEl.innerHTML = '';
+      }
+    }
 
     var list = document.getElementById('aluno-inscricoes');
     var vazio = document.getElementById('aluno-sem-inscricoes');
@@ -2644,6 +2919,168 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
           falta.className = 'inscricao-note';
           falta.textContent = 'Você avisou que vai faltar nesta aula. A gravação fica no Google Classroom por uma semana.';
           card.appendChild(falta);
+        }
+
+        /* link da aula: só aparece para quem pagou (o servidor só manda o
+           linkMeet de inscrição paga/confirmada; aqui reforçamos a regra) */
+        var pagoConfirmado = tudoCerto || alunoIsTrue(inscricao.pagamentoVerificado);
+        var linkMeet = lapbeLinkSeguro(inscricao.linkMeet);
+        var dataHoraAula = lapbeFormatDataHora(inscricao.dataHoraAula);
+        if(pagoConfirmado && linkMeet){
+          var acesso = el('div', 'aula-acesso');
+          if(dataHoraAula) acesso.appendChild(el('p', 'aula-datahora', 'Aula em ' + dataHoraAula));
+          var meetBtn = el('a', 'btn btn-gold meet-btn', 'Entrar na aula (Google Meet)');
+          meetBtn.href = linkMeet;
+          meetBtn.target = '_blank';
+          meetBtn.rel = 'noopener';
+          meetBtn.setAttribute('aria-label', 'Entrar na aula pelo Google Meet (abre em nova aba)');
+          acesso.appendChild(meetBtn);
+          acesso.appendChild(el('p', 'inscricao-note',
+            'Entre com o seu e-mail institucional: a comissão confere o pagamento e aprova a entrada na sala.'));
+          card.appendChild(acesso);
+        } else if(pagoConfirmado){
+          var aguardandoLink = el('div', 'aula-acesso');
+          if(dataHoraAula) aguardandoLink.appendChild(el('p', 'aula-datahora', 'Aula em ' + dataHoraAula));
+          aguardandoLink.appendChild(el('p', 'inscricao-note',
+            'O link da aula aparece aqui quando a comissão liberar.'));
+          card.appendChild(aguardandoLink);
+        }
+
+        /* presença registrada pela comissão */
+        var presencaInfo = lapbePresencaTexto(inscricao.presenca);
+        if(presencaInfo){
+          var presencaLinha = el('div', 'presenca-linha');
+          presencaLinha.appendChild(el('span',
+            'presenca-badge ' + (presencaInfo.presente ? 'presente' : 'ausente'),
+            'Presença: ' + presencaInfo.rotulo + (presencaInfo.detalhe ? ' · ' + presencaInfo.detalhe : '')));
+          card.appendChild(presencaLinha);
+          if(!presencaInfo.presente){
+            card.appendChild(el('p', 'inscricao-note',
+              'Se você participou da aula e acha que houve algum engano, fale com a comissão. A gravação fica no Google Classroom por uma semana.'));
+          }
+        }
+
+        /* avaliação da aula: abre depois que a presença é registrada, quando
+           a data/hora já passou ou se o aluno já avaliou (para corrigir) */
+        var avaliacao = (inscricao.avaliacao && typeof inscricao.avaliacao === 'object') ? inscricao.avaliacao : null;
+        var aulaJaPassou = false;
+        if(inscricao.dataHoraAula){
+          var quandoAula = new Date(inscricao.dataHoraAula);
+          aulaJaPassou = isFinite(quandoAula.getTime()) && quandoAula.getTime() <= Date.now();
+        }
+        if(temId && (presencaInfo || avaliacao || aulaJaPassou)){
+          var avalBox = el('div', 'avaliacao-box');
+          var avalTitulo = el('h5', null, avaliacao ? 'Sua avaliação desta aula' : 'Avalie esta aula');
+          avalBox.appendChild(avalTitulo);
+          var avalAtual = el('p', 'avaliacao-atual');
+          if(avaliacao){
+            avalAtual.appendChild(el('span', 'estrelas-texto', lapbeEstrelasTexto(avaliacao.nota)));
+            avalAtual.appendChild(document.createTextNode(
+              ' ' + Math.round(Number(avaliacao.nota) || 0) + ' de 5 — você pode corrigir abaixo, se quiser.'));
+          } else {
+            avalAtual.textContent = 'Sua opinião ajuda a comissão a melhorar as próximas aulas.';
+          }
+          avalBox.appendChild(avalAtual);
+
+          var notaEscolhida = avaliacao ? Math.max(0, Math.min(5, Math.round(Number(avaliacao.nota) || 0))) : 0;
+          var estrelas = el('div', 'estrelas');
+          estrelas.setAttribute('role', 'group');
+          estrelas.setAttribute('aria-label', 'Nota da aula, de 1 a 5 estrelas');
+          var estrelaBtns = [];
+          function pintarEstrelas(){
+            estrelaBtns.forEach(function(btn, idx){
+              var ativa = (idx + 1) <= notaEscolhida;
+              btn.className = 'estrela' + (ativa ? ' ativa' : '');
+              btn.textContent = ativa ? '★' : '☆';
+              btn.setAttribute('aria-pressed', (idx + 1) === notaEscolhida ? 'true' : 'false');
+            });
+          }
+          for(var s = 1; s <= 5; s++){
+            (function(nota){
+              var estrela = el('button', 'estrela', '☆');
+              estrela.type = 'button';
+              estrela.setAttribute('aria-label', nota + (nota === 1 ? ' estrela' : ' estrelas'));
+              estrela.setAttribute('aria-pressed', 'false');
+              estrela.addEventListener('click', function(){
+                notaEscolhida = nota;
+                pintarEstrelas();
+              });
+              estrelaBtns.push(estrela);
+              estrelas.appendChild(estrela);
+            })(s);
+          }
+          pintarEstrelas();
+          avalBox.appendChild(estrelas);
+
+          var comentarioId = 'avaliacao-comentario-' + String(inscricao.id).replace(/[^A-Za-z0-9_-]/g, '-');
+          var comentarioLabel = el('label', null, 'Comentário (opcional)');
+          comentarioLabel.setAttribute('for', comentarioId);
+          comentarioLabel.style.fontWeight = '800';
+          avalBox.appendChild(comentarioLabel);
+          var comentario = document.createElement('textarea');
+          comentario.className = 'avaliacao-comentario';
+          comentario.id = comentarioId;
+          comentario.rows = 3;
+          comentario.maxLength = 1000;
+          comentario.placeholder = 'O que você achou da aula? O que pode melhorar?';
+          comentario.value = (avaliacao && avaliacao.comentario) ? String(avaliacao.comentario) : '';
+          avalBox.appendChild(comentario);
+
+          var avalFeedback = el('p', 'avaliacao-feedback');
+          avalFeedback.setAttribute('role', 'status');
+          avalFeedback.setAttribute('aria-live', 'polite');
+
+          var avalBtn = el('button', 'btn btn-gold avaliacao-enviar',
+            avaliacao ? 'Atualizar avaliação' : 'Enviar avaliação');
+          avalBtn.type = 'button';
+          (function(inscricaoId, btn, fb, tituloEl, atualEl){
+            btn.addEventListener('click', function(){
+              if(!alunoToken){
+                fb.className = 'avaliacao-feedback erro';
+                fb.textContent = 'Sua sessão expirou. Entre de novo para avaliar a aula.';
+                return;
+              }
+              if(notaEscolhida < 1){
+                fb.className = 'avaliacao-feedback erro';
+                fb.textContent = 'Escolha de 1 a 5 estrelas para avaliar a aula.';
+                return;
+              }
+              var textoBotao = btn.textContent;
+              btn.disabled = true;
+              btn.textContent = 'Enviando...';
+              fb.className = 'avaliacao-feedback';
+              fb.textContent = '';
+              alunoApi({
+                action: 'aluno_avaliar_aula', token: alunoToken,
+                inscricaoId: inscricaoId, nota: notaEscolhida,
+                comentario: comentario.value.trim()
+              }).then(function(data){
+                btn.disabled = false;
+                if(data && data.ok){
+                  btn.textContent = 'Atualizar avaliação';
+                  tituloEl.textContent = 'Sua avaliação desta aula';
+                  atualEl.innerHTML = '';
+                  atualEl.appendChild(el('span', 'estrelas-texto', lapbeEstrelasTexto(notaEscolhida)));
+                  atualEl.appendChild(document.createTextNode(
+                    ' ' + notaEscolhida + ' de 5 — você pode corrigir abaixo, se quiser.'));
+                  fb.className = 'avaliacao-feedback ok';
+                  fb.textContent = 'Obrigado! Sua avaliação foi registrada.';
+                } else {
+                  btn.textContent = textoBotao;
+                  fb.className = 'avaliacao-feedback erro';
+                  fb.textContent = lapbeErroAmigavel(data, 'Não foi possível enviar sua avaliação agora. Tente de novo.');
+                }
+              }, function(){
+                btn.disabled = false;
+                btn.textContent = textoBotao;
+                fb.className = 'avaliacao-feedback erro';
+                fb.textContent = 'Não foi possível conectar agora. Verifique a sua internet e tente de novo.';
+              });
+            });
+          })(inscricao.id, avalBtn, avalFeedback, avalTitulo, avalAtual);
+          avalBox.appendChild(avalBtn);
+          avalBox.appendChild(avalFeedback);
+          card.appendChild(avalBox);
         }
 
         if(podePagarPix){
@@ -3674,6 +4111,18 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     if(lista) lista.innerHTML = '';
     var contas = document.getElementById('comissao-contas');
     if(contas) contas.innerHTML = '';
+    var links = document.getElementById('comissao-links-lista');
+    if(links) links.innerHTML = '';
+    var linksVazio = document.getElementById('comissao-links-vazio');
+    if(linksVazio) linksVazio.hidden = false;
+    var avalResumo = document.getElementById('comissao-avaliacoes-resumo');
+    if(avalResumo){ avalResumo.hidden = true; avalResumo.textContent = ''; }
+    ['comissao-link-feedback', 'comissao-import-feedback'].forEach(function(id){
+      var fb = document.getElementById(id);
+      if(fb){ fb.textContent = ''; fb.className = 'comissao-feedback'; }
+    });
+    var importResultado = document.getElementById('comissao-import-resultado');
+    if(importResultado) importResultado.innerHTML = '';
     comissaoShowForm('login');
     comissaoShowView('auth');
   });
@@ -3707,6 +4156,78 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       select.appendChild(opt);
     });
     select.value = comissaoAulasConhecidas.indexOf(atual) >= 0 ? atual : '';
+    var datalist = document.getElementById('comissao-aulas-datalist');
+    if(datalist){
+      datalist.innerHTML = '';
+      comissaoAulasConhecidas.forEach(function(aula){
+        var opt = document.createElement('option');
+        opt.value = aula;
+        datalist.appendChild(opt);
+      });
+    }
+  }
+
+  function comissaoRenderLinks(linksAulas){
+    var lista = document.getElementById('comissao-links-lista');
+    var vazio = document.getElementById('comissao-links-vazio');
+    var links = Array.isArray(linksAulas) ? linksAulas : [];
+    links.forEach(function(item){
+      if(item && item.aula && comissaoAulasConhecidas.indexOf(item.aula) < 0){
+        comissaoAulasConhecidas.push(item.aula);
+      }
+    });
+    if(lista){
+      lista.innerHTML = '';
+      links.forEach(function(item){
+        item = item || {};
+        var li = el('li', 'link-aula-item');
+        li.appendChild(el('strong', null, item.aula || 'Aula sem nome'));
+        var quando = lapbeFormatDataHora(item.dataHora);
+        if(quando) li.appendChild(el('p', null, quando));
+        var link = lapbeLinkSeguro(item.linkMeet);
+        if(link){
+          var p = el('p');
+          var a = el('a', null, link);
+          a.href = link;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          p.appendChild(a);
+          li.appendChild(p);
+        } else if(item.linkMeet){
+          li.appendChild(el('p', null, String(item.linkMeet)));
+        }
+        lista.appendChild(li);
+      });
+    }
+    if(vazio) vazio.hidden = links.length !== 0;
+  }
+
+  function comissaoRenderResumoAvaliacoes(data, inscricoes){
+    var elResumo = document.getElementById('comissao-avaliacoes-resumo');
+    if(!elResumo) return;
+    var resumo = (data && data.resumoAvaliacoes && typeof data.resumoAvaliacoes === 'object')
+      ? data.resumoAvaliacoes : null;
+    var avaliadas = inscricoes.filter(function(i){
+      return i && i.avaliacao && typeof i.avaliacao === 'object' && Number(i.avaliacao.nota) > 0;
+    });
+    var total = resumo ? alunoNumero(resumo.total, avaliadas.length) : avaliadas.length;
+    var media = resumo ? alunoNumero(resumo.media, null) : null;
+    if(media === null && avaliadas.length > 0){
+      media = avaliadas.reduce(function(s, i){ return s + Number(i.avaliacao.nota); }, 0) / avaliadas.length;
+    }
+    if(!resumo && avaliadas.length === 0){
+      elResumo.hidden = true;
+      elResumo.textContent = '';
+      return;
+    }
+    elResumo.hidden = false;
+    if(total > 0 && media !== null){
+      elResumo.textContent = 'Avaliações das aulas: média ' +
+        media.toFixed(1).replace('.', ',') + ' de 5 ' + lapbeEstrelasTexto(media) +
+        ' (' + total + (total === 1 ? ' avaliação' : ' avaliações') + ').';
+    } else {
+      elResumo.textContent = 'Avaliações das aulas: nenhuma avaliação registrada ainda.';
+    }
   }
 
   function comissaoMetaItem(meta, rotulo, valor){
@@ -3723,6 +4244,9 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     var contas = (data && Array.isArray(data.contas)) ? data.contas : [];
     var resumo = (data && data.resumo) || {};
     comissaoRenderAulas((data && data.aulas) || inscricoes.map(function(i){ return i && i.aula; }));
+    comissaoRenderLinks(data && data.linksAulas);
+    comissaoRenderAulas([]);
+    comissaoRenderResumoAvaliacoes(data, inscricoes);
 
     var total = alunoNumero(resumo.total, inscricoes.length);
     var tudoCerto = alunoNumero(resumo.tudoCerto, inscricoes.filter(function(i){ return alunoIsTrue(i && i.tudoCerto); }).length);
@@ -3799,6 +4323,123 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
           meta.appendChild(compLi);
         }
         card.appendChild(meta);
+
+        /* presença desta inscrição */
+        var presencaAtual = lapbePresencaTexto(inscricao.presenca);
+        var presencaBox = el('div', 'presenca-controls');
+        presencaBox.appendChild(el('h5', null, 'Presença nesta aula'));
+        var presencaStatus = el('div', 'presenca-linha');
+        var presencaBadge = el('span',
+          'presenca-badge ' + (presencaAtual ? (presencaAtual.presente ? 'presente' : 'ausente') : 'sem-registro'),
+          presencaAtual
+            ? presencaAtual.rotulo + (presencaAtual.detalhe ? ' · ' + presencaAtual.detalhe : '')
+            : 'Ainda não registrada');
+        presencaStatus.appendChild(presencaBadge);
+        presencaBox.appendChild(presencaStatus);
+        var minutosRow = el('div', 'minutos-row');
+        var minutosId = 'comissao-minutos-' + String(inscricao.id || '').replace(/[^A-Za-z0-9_-]/g, '-');
+        var minutosLabel = el('label', null, 'Minutos na aula (opcional)');
+        minutosLabel.setAttribute('for', minutosId);
+        var minutosInput = document.createElement('input');
+        minutosInput.className = 'minutos-input';
+        minutosInput.id = minutosId;
+        minutosInput.type = 'number';
+        minutosInput.min = '0';
+        minutosInput.step = '1';
+        minutosInput.inputMode = 'numeric';
+        minutosInput.placeholder = 'Ex.: 55';
+        if(presencaAtual && presencaAtual.minutos !== null) minutosInput.value = String(presencaAtual.minutos);
+        minutosRow.appendChild(minutosLabel);
+        minutosRow.appendChild(minutosInput);
+        presencaBox.appendChild(minutosRow);
+        var presencaFeedback = el('p', 'comissao-feedback');
+        presencaFeedback.setAttribute('role', 'status');
+        presencaFeedback.setAttribute('aria-live', 'polite');
+        var presencaBotoes = el('div', 'presenca-botoes');
+        var btnPresente = el('button', 'presenca-btn', 'Presente');
+        btnPresente.type = 'button';
+        btnPresente.setAttribute('aria-pressed', presencaAtual && presencaAtual.presente ? 'true' : 'false');
+        var btnAusente = el('button', 'presenca-btn', 'Ausente');
+        btnAusente.type = 'button';
+        btnAusente.setAttribute('aria-pressed', presencaAtual && !presencaAtual.presente ? 'true' : 'false');
+        (function(inscricaoId, minutosEl, badgeEl, fb, bPresente, bAusente){
+          function marcar(presente){
+            if(!comissaoToken){ comissaoSessionExpired(); return; }
+            var minutos = null;
+            if(minutosEl.value.trim() !== ''){
+              minutos = Number(minutosEl.value);
+              if(!isFinite(minutos) || minutos < 0){
+                fb.className = 'comissao-feedback erro';
+                fb.textContent = 'Informe os minutos como um número igual ou maior que zero, ou deixe em branco.';
+                minutosEl.focus();
+                return;
+              }
+              minutos = Math.round(minutos);
+            }
+            bPresente.disabled = true;
+            bAusente.disabled = true;
+            fb.className = 'comissao-feedback';
+            fb.textContent = 'Registrando presença...';
+            alunoApi({
+              action: 'comissao_marcar_presenca', token: comissaoToken,
+              inscricaoId: inscricaoId, presente: presente, minutos: minutos
+            }).then(function(data){
+              bPresente.disabled = false;
+              bAusente.disabled = false;
+              if(data && data.ok){
+                var info = lapbePresencaTexto(
+                  (data.presenca && typeof data.presenca === 'object')
+                    ? data.presenca
+                    : {presente: presente, minutos: minutos});
+                badgeEl.className = 'presenca-badge ' + (info.presente ? 'presente' : 'ausente');
+                badgeEl.textContent = info.rotulo + (info.detalhe ? ' · ' + info.detalhe : '');
+                bPresente.setAttribute('aria-pressed', info.presente ? 'true' : 'false');
+                bAusente.setAttribute('aria-pressed', info.presente ? 'false' : 'true');
+                fb.className = 'comissao-feedback ok';
+                fb.textContent = info.presente
+                  ? 'Presença registrada. O aluno já vê na Área do aluno.'
+                  : 'Ausência registrada. O aluno já vê na Área do aluno.';
+              } else {
+                fb.className = 'comissao-feedback erro';
+                fb.textContent = lapbeErroAmigavel(data, 'Não foi possível registrar a presença agora. Tente de novo.');
+                if(data && /sessão expirou/i.test(String(data.error || ''))) comissaoSessionExpired(String(data.error));
+              }
+            }, function(){
+              bPresente.disabled = false;
+              bAusente.disabled = false;
+              fb.className = 'comissao-feedback erro';
+              fb.textContent = 'Não foi possível conectar agora. Tente de novo.';
+            });
+          }
+          bPresente.addEventListener('click', function(){ marcar(true); });
+          bAusente.addEventListener('click', function(){ marcar(false); });
+        })(inscricao.id, minutosInput, presencaBadge, presencaFeedback, btnPresente, btnAusente);
+        presencaBotoes.appendChild(btnPresente);
+        presencaBotoes.appendChild(btnAusente);
+        presencaBox.appendChild(presencaBotoes);
+        presencaBox.appendChild(presencaFeedback);
+        card.appendChild(presencaBox);
+
+        /* avaliação que o aluno fez desta aula */
+        if('avaliacao' in inscricao){
+          var avalAluno = (inscricao.avaliacao && typeof inscricao.avaliacao === 'object')
+            ? inscricao.avaliacao : null;
+          var avalBoxComissao = el('div', 'avaliacao-aluno');
+          avalBoxComissao.appendChild(el('h5', null, 'Avaliação do aluno'));
+          if(avalAluno && Number(avalAluno.nota) > 0){
+            var notaP = el('p');
+            notaP.appendChild(el('span', 'estrelas-texto', lapbeEstrelasTexto(avalAluno.nota)));
+            notaP.appendChild(document.createTextNode(
+              ' ' + Math.round(Number(avalAluno.nota)) + ' de 5'));
+            avalBoxComissao.appendChild(notaP);
+            if(avalAluno.comentario){
+              avalBoxComissao.appendChild(el('p', 'comentario', '“' + String(avalAluno.comentario) + '”'));
+            }
+          } else {
+            avalBoxComissao.appendChild(el('p', null, 'Ainda não avaliou esta aula.'));
+          }
+          card.appendChild(avalBoxComissao);
+        }
 
         var toggles = el('div', 'comissao-toggles');
         function toggleRow(texto, checked){
@@ -3968,6 +4609,146 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       comissaoExportar.disabled = false;
       comissaoExportar.textContent = 'Exportar CSV';
       comissaoSetError('Não foi possível conectar agora. Verifique a sua internet e tente de novo.');
+    });
+  });
+
+  /* link do Meet por aula: só aluno com pagamento confirmado vê o botão */
+  var comissaoLinkForm = document.getElementById('comissao-link-form');
+  if(comissaoLinkForm) comissaoLinkForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var aulaEl = document.getElementById('comissao-link-aula');
+    var urlEl = document.getElementById('comissao-link-url');
+    var dataHoraEl = document.getElementById('comissao-link-datahora');
+    var btn = document.getElementById('comissao-link-salvar');
+    var fb = document.getElementById('comissao-link-feedback');
+    function feedback(msg, tipo){
+      if(!fb) return;
+      fb.className = 'comissao-feedback' + (tipo ? ' ' + tipo : '');
+      fb.textContent = msg;
+    }
+    if(!comissaoToken){ comissaoSessionExpired(); return; }
+    var aula = aulaEl ? aulaEl.value.trim() : '';
+    var linkMeet = lapbeLinkSeguro(urlEl ? urlEl.value : '');
+    var dataHora = (dataHoraEl && dataHoraEl.value) ? dataHoraEl.value : null;
+    if(!aula){
+      feedback('Informe a aula, com o mesmo texto usado na inscrição.', 'erro');
+      if(aulaEl) aulaEl.focus();
+      return;
+    }
+    if(!linkMeet){
+      feedback('Cole um link válido do Google Meet, começando com https://meet.google.com/', 'erro');
+      if(urlEl) urlEl.focus();
+      return;
+    }
+    if(btn){ btn.disabled = true; btn.textContent = 'Salvando link...'; }
+    feedback('Salvando o link da aula...', '');
+    alunoApi({
+      action: 'comissao_salvar_link_aula', token: comissaoToken,
+      aula: aula, linkMeet: linkMeet, dataHora: dataHora
+    }).then(function(data){
+      if(btn){ btn.disabled = false; btn.textContent = 'Salvar link da aula'; }
+      if(data && data.ok){
+        feedback('Link salvo! Só alunos com pagamento confirmado desta aula veem o botão “Entrar na aula” na Área do aluno.', 'ok');
+        comissaoLoadList(true);
+      } else {
+        feedback(lapbeErroAmigavel(data, 'Não foi possível salvar o link agora. Tente de novo.'), 'erro');
+        if(data && /sessão expirou/i.test(String(data.error || ''))) comissaoSessionExpired(String(data.error));
+      }
+    }, function(){
+      if(btn){ btn.disabled = false; btn.textContent = 'Salvar link da aula'; }
+      feedback('Não foi possível conectar agora. Verifique a sua internet e tente de novo.', 'erro');
+    });
+  });
+
+  /* importar presença a partir dos e-mails de quem entrou no Meet */
+  var comissaoImportForm = document.getElementById('comissao-import-form');
+  if(comissaoImportForm) comissaoImportForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var aulaEl = document.getElementById('comissao-import-aula');
+    var emailsEl = document.getElementById('comissao-import-emails');
+    var btn = document.getElementById('comissao-import-btn');
+    var fb = document.getElementById('comissao-import-feedback');
+    var resultadoEl = document.getElementById('comissao-import-resultado');
+    function feedback(msg, tipo){
+      if(!fb) return;
+      fb.className = 'comissao-feedback' + (tipo ? ' ' + tipo : '');
+      fb.textContent = msg;
+    }
+    if(!comissaoToken){ comissaoSessionExpired(); return; }
+    var aula = aulaEl ? aulaEl.value.trim() : '';
+    var vistos = {};
+    var emails = (emailsEl ? emailsEl.value : '')
+      .split(/[\s,;]+/)
+      .map(function(email){ return email.trim().toLowerCase(); })
+      .filter(function(email){
+        if(!email || email.indexOf('@') < 1 || vistos[email]) return false;
+        vistos[email] = true;
+        return true;
+      });
+    if(!aula){
+      feedback('Informe a aula, com o mesmo texto usado na inscrição.', 'erro');
+      if(aulaEl) aulaEl.focus();
+      return;
+    }
+    if(emails.length === 0){
+      feedback('Cole pelo menos um e-mail institucional de quem participou da aula.', 'erro');
+      if(emailsEl) emailsEl.focus();
+      return;
+    }
+    if(btn){ btn.disabled = true; btn.textContent = 'Importando presença...'; }
+    feedback('Cruzando os e-mails com as inscrições da aula...', '');
+    if(resultadoEl) resultadoEl.innerHTML = '';
+    alunoApi({
+      action: 'comissao_importar_presenca', token: comissaoToken,
+      aula: aula, emails: emails
+    }).then(function(data){
+      if(btn){ btn.disabled = false; btn.textContent = 'Importar presença'; }
+      if(data && data.ok){
+        var r = (data.resultado && typeof data.resultado === 'object') ? data.resultado : data;
+        function grupo(chaves){
+          for(var i = 0; i < chaves.length; i++){
+            if(r[chaves[i]] !== null && r[chaves[i]] !== undefined) return r[chaves[i]];
+          }
+          return null;
+        }
+        var presentes = grupo(['presentes', 'presencas', 'marcadosPresentes', 'marcados']);
+        var ausentes = grupo(['ausentes', 'faltas', 'marcadosAusentes']);
+        var naoEncontrados = grupo(['naoEncontrados', 'nao_encontrados', 'desconhecidos', 'semInscricao']);
+        function contagem(valor){
+          if(Array.isArray(valor)) return valor.length;
+          var n = Number(valor);
+          return isFinite(n) ? n : 0;
+        }
+        feedback('Presença importada para a aula “' + aula + '”.', 'ok');
+        if(resultadoEl){
+          resultadoEl.innerHTML = '';
+          resultadoEl.appendChild(el('p', null,
+            'Resultado: ' + contagem(presentes) + ' presente(s), ' +
+            contagem(ausentes) + ' ausente(s) e ' +
+            contagem(naoEncontrados) + ' e-mail(s) não encontrado(s) nas inscrições desta aula.'));
+          [['Presentes', presentes], ['Ausentes', ausentes], ['Não encontrados', naoEncontrados]]
+            .forEach(function(par){
+              if(Array.isArray(par[1]) && par[1].length > 0){
+                resultadoEl.appendChild(el('p', null, par[0] + ':'));
+                var ul = el('ul');
+                par[1].forEach(function(item){
+                  var texto = (item && typeof item === 'object')
+                    ? (item.emailInstitucional || item.email || item.nome || JSON.stringify(item))
+                    : String(item);
+                  ul.appendChild(el('li', null, texto));
+                });
+                resultadoEl.appendChild(ul);
+              }
+            });
+        }
+        comissaoLoadList(true);
+      } else {
+        feedback(lapbeErroAmigavel(data, 'Não foi possível importar a presença agora. Confira a aula e os e-mails e tente de novo.'), 'erro');
+        if(data && /sessão expirou/i.test(String(data.error || ''))) comissaoSessionExpired(String(data.error));
+      }
+    }, function(){
+      if(btn){ btn.disabled = false; btn.textContent = 'Importar presença'; }
+      feedback('Não foi possível conectar agora. Verifique a sua internet e tente de novo.', 'erro');
     });
   });
 
