@@ -3,7 +3,7 @@
 Site público da LAPBE, com apresentação da liga, comissão, eventos e inscrições.
 
 - Instagram: [@lapbe.unifeb](https://www.instagram.com/lapbe.unifeb/)
-- Inscrições: [formulário oficial](https://docs.google.com/forms/d/e/1FAIpQLSeb2gFJ7ceRE0PizFjBKAZ5uibQbXVUipfJLGjsPKjUpCbA9g/viewform)
+- Inscrições: direto no site, na aba **Inscrições** (o Google Forms ficou só como reserva)
 
 ## Como abrir
 
@@ -18,7 +18,9 @@ Abra o arquivo `index.html` no navegador. É uma página única, sem etapa de bu
 
 ## Área do aluno e pagamento
 
-Login por RA e senha criada pelo aluno, com backend em Google Apps Script.
-O pagamento Pix automático via Mercado Pago está preparado no site e no
-backend, atrás de configuração: sem o token configurado no Apps Script, o
-fluxo continua sendo o Pix manual com comprovante pelo formulário.
+Inscrição por aula direto no site, área do aluno com login por RA e senha
+criada pelo aluno e área da comissão com login próprio, tudo com backend em
+Google Apps Script e dados na planilha privada de controle. O pagamento Pix
+automático via Mercado Pago está preparado atrás de configuração: sem o token
+configurado no Apps Script, vale o Pix manual e a comissão marca pagamento
+verificado/inscrição confirmada na área da comissão.

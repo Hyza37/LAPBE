@@ -465,14 +465,15 @@
   .aluno-intro{margin:0 0 22px;color:var(--muted)}
   .aluno-form .field{margin-bottom:18px}
   .aluno-form label{display:block;font-weight:800;margin-bottom:7px;color:var(--ink)}
-  .aluno-form input{
+  .aluno-form input,.aluno-form select,.aluno-form textarea{
     width:100%;min-height:52px;padding:12px 16px;font:inherit;font-size:1rem;
     background:var(--input-bg);color:var(--ink);
     border:1px solid var(--line);border-radius:14px;
     transition:border-color .2s ease,background-color .25s ease,color .25s ease;
   }
-  .aluno-form input::placeholder{color:var(--muted)}
-  .aluno-form input:focus{outline:3px solid var(--sky);outline-offset:1px;border-color:var(--gold)}
+  .aluno-form input::placeholder,.aluno-form textarea::placeholder{color:var(--muted)}
+  .aluno-form input:focus,.aluno-form select:focus,.aluno-form textarea:focus{outline:3px solid var(--sky);outline-offset:1px;border-color:var(--gold)}
+  .aluno-form textarea{min-height:96px;resize:vertical}
   .field-hint{margin:7px 0 0;font-size:.93rem;color:var(--muted)}
   .aluno-submit{width:100%;min-height:54px;border:1px solid transparent}
   .aluno-submit[disabled],.aluno-link[disabled],.aluno-logout[disabled]{opacity:.55;cursor:not-allowed}
@@ -533,16 +534,150 @@
   .status-badge.wait{background:var(--gold-soft);border:1px solid rgba(201,162,39,.7);color:var(--navy)}
   :root[data-theme="dark"] .status-badge.wait{color:var(--gold)}
   .inscricao-note{margin:0;color:var(--muted);overflow-wrap:break-word}
-  .pix-box{display:flex;flex-direction:column;gap:12px;width:100%}
-  .pix-box img{width:220px;height:220px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
-  .pix-copia{display:flex;gap:8px;width:100%;flex-wrap:wrap}
-  .pix-copia input{flex:1 1 180px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink);font-size:.9rem}
-  .pix-status{margin:0;color:var(--muted);font-weight:700}
   .inscricao-note strong{color:var(--ink)}
   .aluno-vazio{
     background:var(--card);border:1px solid var(--line);border-radius:20px;
     padding:34px 28px;text-align:center;color:var(--muted);box-shadow:var(--shadow);
   }
+  .pix-area{width:100%}
+  .pix-pay-btn{width:100%;min-height:52px;border:1px solid transparent}
+  .pix-pay-btn[disabled],.pix-copy-btn[disabled],.pix-verify-btn[disabled]{opacity:.55;cursor:not-allowed}
+  .pix-box{
+    width:100%;border:1px solid var(--line);border-radius:16px;
+    background:var(--sky-soft);padding:20px;text-align:center;
+  }
+  .pix-box h5{margin:0 0 6px;font-size:1.08rem;color:var(--navy)}
+  :root[data-theme="dark"] .pix-box h5{color:#F5F7FA}
+  .pix-note{margin:0 0 16px;color:var(--muted);font-size:.97rem}
+  .pix-qr{
+    display:block;width:min(240px,100%);height:auto;margin:0 auto 16px;
+    background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:10px;
+  }
+  .pix-code-label{display:block;text-align:left;font-weight:800;margin-bottom:7px;color:var(--ink)}
+  .pix-code{
+    width:100%;min-height:76px;padding:12px 14px;font:inherit;font-size:.92rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:var(--input-bg);color:var(--ink);
+    border:1px solid var(--line);border-radius:12px;resize:vertical;
+    overflow-wrap:anywhere;word-break:break-all;
+  }
+  .pix-code:focus{outline:3px solid var(--sky);outline-offset:1px;border-color:var(--gold)}
+  .pix-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .pix-copy-btn{
+    width:100%;min-height:50px;background:var(--card);color:var(--navy);
+    border:1px solid var(--gold);border-radius:999px;padding:11px 20px;font-weight:800;
+  }
+  :root[data-theme="dark"] .pix-copy-btn{color:var(--gold)}
+  .pix-copy-btn:hover{background:var(--gold-soft)}
+  .pix-copy-btn:focus-visible,.pix-verify-btn:focus-visible,.pix-pay-btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .pix-verify-btn{width:100%;min-height:52px;border:1px solid transparent}
+  .pix-status{margin:14px 0 0;font-weight:700;color:var(--navy)}
+  :root[data-theme="dark"] .pix-status{color:var(--sky)}
+  .pix-expira{margin:8px 0 0;color:var(--muted);font-size:.93rem}
+  .pix-ticket{display:inline-block;margin-top:12px;font-weight:800;color:var(--navy);text-underline-offset:3px}
+  :root[data-theme="dark"] .pix-ticket{color:var(--gold)}
+
+
+  /* ---------- inscrição pelo site + área da comissão ---------- */
+  .enroll-form-card{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:32px;box-shadow:var(--shadow);margin-bottom:24px;
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .enroll-form-card h3{margin:0 0 8px;font-size:1.45rem;color:var(--navy)}
+  :root[data-theme="dark"] .enroll-form-card h3{color:#F5F7FA}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  .form-grid .field-wide{grid-column:1 / -1}
+  .radio-row{display:flex;gap:12px;flex-wrap:wrap}
+  .radio-option{
+    display:inline-flex;align-items:center;gap:10px;min-height:52px;
+    border:1px solid var(--line);border-radius:14px;padding:10px 18px;
+    font-weight:700;cursor:pointer;background:var(--input-bg);
+  }
+  .radio-option input{width:20px;height:20px;min-height:0;accent-color:var(--navy)}
+  .termo-box{
+    border:1px solid var(--line);border-radius:16px;background:var(--sky-soft);
+    padding:20px 22px;margin-bottom:20px;
+  }
+  .termo-box h4{margin:0 0 10px;font-size:1.05rem;color:var(--navy)}
+  :root[data-theme="dark"] .termo-box h4{color:#F5F7FA}
+  .termo-box ul{margin:0 0 16px;padding-left:20px;color:var(--ink)}
+  .termo-box li{margin:5px 0}
+  .checkbox-row{display:flex;gap:12px;align-items:flex-start;font-weight:800;cursor:pointer}
+  .checkbox-row input{width:22px;height:22px;min-height:0;margin-top:2px;flex:0 0 auto;accent-color:var(--navy)}
+  .insc-success{
+    border:1px solid var(--ok-border);background:var(--ok-bg);color:var(--ok-text);
+    border-radius:18px;padding:26px;margin-bottom:24px;
+  }
+  .insc-success h3{margin:0 0 10px;font-size:1.4rem;color:inherit}
+  .insc-success p{margin:0 0 12px;color:var(--ink)}
+  .insc-success .pix-box{margin-top:16px;text-align:center}
+  .insc-manual-pix{margin-top:16px}
+  .insc-success-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .reserve-link{margin-top:22px;font-size:.93rem;color:var(--muted);text-align:center}
+  .reserve-link a{font-weight:700;color:var(--navy);text-underline-offset:3px}
+  :root[data-theme="dark"] .reserve-link a{color:var(--sky)}
+  .footer-comissao{
+    background:none;border:0;padding:8px 4px;min-height:44px;
+    font-weight:700;color:#C9DCEA;text-decoration:underline;text-underline-offset:3px;
+  }
+  .footer-comissao:hover{color:var(--gold)}
+  .footer-comissao:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+  .comissao-shell{max-width:980px}
+  .comissao-filters{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:24px;box-shadow:var(--shadow);margin-bottom:22px;
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .comissao-filters .form-grid{margin-bottom:6px}
+  .comissao-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .btn-outline{
+    background:var(--card);color:var(--navy);border:1px solid var(--gold);
+  }
+  :root[data-theme="dark"] .btn-outline{color:var(--gold)}
+  .btn-outline:hover{background:var(--gold-soft)}
+  .btn-outline[disabled],.btn-gold[disabled]{opacity:.55;cursor:not-allowed}
+  .comissao-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .comissao-card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;
+    display:flex;flex-direction:column;gap:12px;
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .comissao-card h4{margin:0;font-size:1.2rem;line-height:1.3;color:var(--navy);overflow-wrap:break-word}
+  :root[data-theme="dark"] .comissao-card h4{color:#F5F7FA}
+  .comissao-meta{margin:0;padding:0;list-style:none;color:var(--muted);overflow-wrap:break-word}
+  .comissao-meta li{margin:4px 0}
+  .comissao-meta strong{color:var(--ink)}
+  .comissao-meta a{font-weight:700;color:var(--navy);text-underline-offset:3px}
+  :root[data-theme="dark"] .comissao-meta a{color:var(--sky)}
+  .comissao-toggles{display:flex;flex-direction:column;gap:10px}
+  .toggle-row{
+    display:flex;align-items:center;gap:12px;min-height:52px;cursor:pointer;
+    border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-weight:800;
+    background:var(--input-bg);
+  }
+  .toggle-row input{width:22px;height:22px;min-height:0;flex:0 0 auto;accent-color:#0B6B4F}
+  .comissao-obs-label{font-weight:800;display:block;margin-bottom:7px}
+  .comissao-obs{
+    width:100%;min-height:52px;padding:12px 16px;font:inherit;
+    background:var(--input-bg);color:var(--ink);
+    border:1px solid var(--line);border-radius:14px;resize:vertical;
+  }
+  .comissao-obs:focus{outline:3px solid var(--sky);outline-offset:1px;border-color:var(--gold)}
+  .comissao-feedback{margin:0;font-weight:700;min-height:1.4em}
+  .comissao-feedback.ok{color:var(--ok-text)}
+  .comissao-feedback.erro{color:var(--error-text)}
+  .contas-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .conta-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .conta-card p{margin:3px 0;color:var(--muted);overflow-wrap:break-word}
+  .conta-card p strong{color:var(--ink)}
+  .comissao-section-title{font-size:1.5rem;margin:34px 0 6px;color:var(--navy)}
+  :root[data-theme="dark"] .comissao-section-title{color:#F5F7FA}
+  .comissao-section-note{margin:0;color:var(--muted)}
 
   .insta-link{
     display:inline-flex;align-items:center;gap:9px;font-weight:800;text-decoration:none;
@@ -680,7 +815,19 @@
     .aluno-aviso img{width:88px;height:88px}
     .aluno-aviso .btn{width:100%;min-height:52px}
     .aluno-card{padding:26px 22px;border-radius:20px}
-    .aluno-form input{min-height:54px;font-size:16px}
+    .aluno-form input,.aluno-form select,.aluno-form textarea{min-height:54px;font-size:16px}
+    .form-grid{grid-template-columns:1fr}
+    .enroll-form-card{padding:26px 22px;border-radius:20px}
+    .radio-row{flex-direction:column}
+    .radio-option{width:100%}
+    .insc-success-actions{flex-direction:column}
+    .insc-success-actions .btn{width:100%;min-height:52px}
+    .comissao-list,.contas-list{grid-template-columns:1fr}
+    .comissao-filters{padding:22px 20px}
+    .comissao-actions{flex-direction:column}
+    .comissao-actions .btn{width:100%;min-height:52px}
+    .comissao-card{padding:22px 20px}
+    .comissao-obs{font-size:16px}
     .aluno-submit{min-height:56px}
     .aluno-switch .aluno-link{display:block;width:100%;min-height:50px;font-size:1rem}
     .aluno-panel-head{padding:24px 22px;border-radius:20px}
@@ -747,6 +894,7 @@
     <button type="button" data-tab="eventos">Eventos</button>
     <button type="button" data-tab="inscricoes" class="cta-tab">Inscrições</button>
     <button type="button" data-tab="aluno">Área do aluno</button>
+    <button type="button" data-tab="comissao-area">Área da comissão</button>
   </nav>
   <div class="sidebar-foot">
     <button type="button" class="theme-toggle" id="theme-toggle-sidebar" aria-pressed="false" aria-label="Alternar para tema escuro"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="theme-toggle-label">Tema escuro</span></button>
@@ -764,7 +912,7 @@
           <h1>Psicologia baseada em <em>evidências</em></h1>
           <p class="lead">A LAPBE é um espaço de estudo e troca para quem quer compreender a psicologia a partir da ciência: ler, questionar e discutir o que as evidências realmente dizem sobre a prática psicológica.</p>
           <div class="hero-actions">
-            <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSeb2gFJ7ceRE0PizFjBKAZ5uibQbXVUipfJLGjsPKjUpCbA9g/viewform" target="_blank" rel="noopener" aria-label="Quero me inscrever: abrir o formulário oficial de inscrição da LAPBE (abre em nova aba)">Quero me inscrever</a>
+            <button type="button" class="btn btn-gold" data-goto="inscricoes">Quero me inscrever</button>
             <a class="btn btn-whats" href="https://chat.whatsapp.com/BNTxU0sGv2H9WAI61XBCuv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" aria-label="Entrar no grupo de WhatsApp da LAPBE (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>Entrar no grupo de WhatsApp</a>
             <button class="btn btn-ghost" data-goto="liga">Conhecer a liga</button>
             <a class="btn btn-ghost" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><span style="display:inline-flex;width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>@lapbe.unifeb</a>
@@ -962,7 +1110,7 @@
       <div class="section-head">
         <div class="rule"></div>
         <h2 id="inscricoes-titulo">Inscrições</h2>
-        <p>Quer fazer parte da LAPBE? A inscrição é <strong>por aula</strong>: você se inscreve em uma aula por vez, pelo formulário oficial da liga, e paga somente o valor daquela aula — sem valor fechado do semestre.</p>
+        <p>Quer fazer parte da LAPBE? A inscrição é <strong>por aula</strong>: você se inscreve em uma aula por vez, direto aqui no site, e paga somente o valor daquela aula — sem valor fechado do semestre.</p>
       </div>
 
       <div class="enroll-details">
@@ -982,14 +1130,14 @@
             <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><path d="M15 5v14" stroke-dasharray="2.5 3"/></svg></span>
             <div>
               <h3>Inscrição por aula</h3>
-              <p>Não há um valor fechado do semestre: você se inscreve em <strong>uma aula por vez</strong> e paga <strong>R$ 10,00 por aquela aula</strong>. Para participar da próxima, é só preencher o formulário novamente.</p>
+              <p>Não há um valor fechado do semestre: você se inscreve em <strong>uma aula por vez</strong> e paga <strong>R$ 10,00 por aquela aula</strong>. Para participar da próxima, é só se inscrever de novo aqui no site.</p>
             </div>
           </li>
           <li>
             <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16.5c.6-1.4 1.5-2 2.7-2s2.1.6 2.7 2M14.5 9.5H18M14.5 13H18"/></svg></span>
             <div>
               <h3>Informe o seu RA</h3>
-              <p>No formulário, é preciso informar o <strong>RA (Registro Acadêmico)</strong>: ele é usado pela comissão para o controle interno das inscrições e dos pagamentos de cada aula.</p>
+              <p>Na inscrição aqui no site, é preciso informar o <strong>RA (Registro Acadêmico)</strong>: ele é usado pela comissão para o controle interno das inscrições e dos pagamentos de cada aula.</p>
             </div>
           </li>
           <li>
@@ -1024,18 +1172,94 @@
             <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.4h.01"/></svg></span>
             <div>
               <h3>Faltas e justificativa</h3>
-              <p><strong>Três faltas consecutivas sem justificativa</strong> resultam em <strong>desligamento da liga</strong>. Se você já souber que vai faltar a uma aula, justifique no próprio formulário de inscrição.</p>
+              <p><strong>Três faltas consecutivas sem justificativa</strong> resultam em <strong>desligamento da liga</strong>. Se você já souber que vai faltar a uma aula, justifique na própria inscrição aqui no site.</p>
             </div>
           </li>
           <li>
             <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>
             <div>
-              <h3>Pagamento por Pix, com comprovante</h3>
-              <p>O pagamento de cada aula é feito por <strong>Pix</strong> e o <strong>comprovante é enviado no formulário</strong>, junto com a inscrição daquela aula.</p>
+              <h3>Pagamento por Pix</h3>
+              <p>O pagamento de cada aula é feito por <strong>Pix de R$ 10,00</strong> logo depois da inscrição aqui no site, sem precisar enviar comprovante. Você acompanha a confirmação na <strong>Área do aluno</strong>.</p>
             </div>
           </li>
         </ul>
       </div>
+
+      <div class="enroll-form-card" id="insc-form-card">
+        <h3>Inscreva-se aqui no site</h3>
+        <p class="aluno-intro">Preencha seus dados e a aula desejada. Depois de enviar, você paga o Pix de <strong>R$ 10,00</strong> daquela aula e acompanha a confirmação na Área do aluno — sem formulário externo e sem enviar comprovante.</p>
+        <p class="aluno-error" id="insc-error" role="alert" hidden></p>
+        <form class="aluno-form" id="insc-form" novalidate>
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="insc-nome">Nome completo</label>
+              <input id="insc-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo" required />
+            </div>
+            <div class="field">
+              <label for="insc-ra">RA (Registro Acadêmico)</label>
+              <input id="insc-ra" name="ra" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Somente os números do seu RA" required aria-describedby="insc-ra-hint" />
+              <p class="field-hint" id="insc-ra-hint">Somente números, sem pontos ou traços.</p>
+            </div>
+            <div class="field">
+              <label for="insc-ano">Em que ano você está?</label>
+              <select id="insc-ano" name="ano" required>
+                <option value="">Selecione o seu ano</option>
+                <option value="1º ano">1º ano</option>
+                <option value="2º ano">2º ano</option>
+                <option value="3º ano">3º ano</option>
+                <option value="4º ano">4º ano</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="insc-telefone">Telefone / WhatsApp</label>
+              <input id="insc-telefone" name="telefone" type="tel" autocomplete="tel" placeholder="(17) 99999-9999" required aria-describedby="insc-telefone-hint" />
+              <p class="field-hint" id="insc-telefone-hint">Com DDD, para a comissão falar com você se precisar.</p>
+            </div>
+            <div class="field">
+              <label for="insc-email">E-mail institucional</label>
+              <input id="insc-email" name="emailInstitucional" type="email" autocomplete="email" placeholder="seu.nome@sou.unifeb.edu.br" required aria-describedby="insc-email-hint" />
+              <p class="field-hint" id="insc-email-hint">É por ele que você entra na turma da LAPBE no Google Classroom.</p>
+            </div>
+            <div class="field field-wide">
+              <label for="insc-aula">Aula em que você quer se inscrever</label>
+              <input id="insc-aula" name="aula" type="text" autocomplete="off" placeholder="Ex.: 20/02 — tema da aula" required aria-describedby="insc-aula-hint" />
+              <p class="field-hint" id="insc-aula-hint">Informe a data e o tema da aula, do jeito que a comissão divulgou.</p>
+            </div>
+            <div class="field field-wide">
+              <label id="insc-vai-faltar-label">Você já sabe que vai faltar nesta aula?</label>
+              <div class="radio-row" role="radiogroup" aria-labelledby="insc-vai-faltar-label">
+                <label class="radio-option"><input type="radio" name="insc-vai-faltar" value="Não" checked /> Não, vou participar</label>
+                <label class="radio-option"><input type="radio" name="insc-vai-faltar" value="Sim" /> Sim, vou faltar</label>
+              </div>
+            </div>
+            <div class="field field-wide" id="insc-justificativa-field" hidden>
+              <label for="insc-justificativa">Justificativa da ausência</label>
+              <textarea id="insc-justificativa" name="justificativa" placeholder="Conte o motivo da sua ausência nesta aula" aria-describedby="insc-justificativa-hint"></textarea>
+              <p class="field-hint" id="insc-justificativa-hint">Obrigatória para a sua falta ser justificada. A gravação fica no Google Classroom por uma semana.</p>
+            </div>
+          </div>
+
+          <div class="termo-box">
+            <h4>Termo de ciência</h4>
+            <ul>
+              <li>A inscrição e o pagamento são <strong>por aula</strong>: <strong>R$ 10,00 por aula</strong>, sem valor fechado do semestre.</li>
+              <li>O valor da aula é devido <strong>mesmo em caso de falta</strong>.</li>
+              <li>Ausência sem justificativa conta como falta.</li>
+              <li>Horas complementares e certificado exigem <strong>frequência mínima de 75%</strong>.</li>
+              <li><strong>Três faltas consecutivas sem justificativa</strong> resultam em desligamento da liga.</li>
+              <li>A gravação da aula fica disponível no Google Classroom por <strong>uma semana</strong>.</li>
+            </ul>
+            <label class="checkbox-row" for="insc-termo">
+              <input type="checkbox" id="insc-termo" name="termoCiencia" required />
+              <span>Li e concordo com o termo de ciência acima.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-gold aluno-submit" id="insc-submit">Enviar inscrição</button>
+        </form>
+      </div>
+
+      <div class="insc-success" id="insc-success" role="status" hidden></div>
 
       <div class="enroll-grid">
         <div class="steps">
@@ -1043,29 +1267,29 @@
           <div class="step">
             <div class="n" aria-hidden="true">1</div>
             <div>
-              <h4>Passo 1 — Preencha seus dados</h4>
-              <p>Abra o formulário oficial da LAPBE e informe seu <strong>nome</strong>, <strong>RA (Registro Acadêmico)</strong>, <strong>ano</strong>, <strong>telefone/WhatsApp</strong> e <strong>e-mail institucional</strong>. O e-mail institucional é o que usamos para colocar você na turma da LAPBE no Google Classroom, e o RA ajuda a comissão no controle interno das inscrições e dos pagamentos.</p>
+              <h4>Passo 1 — Preencha o formulário aqui do site</h4>
+              <p>Informe seu <strong>nome</strong>, <strong>RA</strong>, <strong>ano</strong>, <strong>telefone/WhatsApp</strong>, <strong>e-mail institucional</strong> e a <strong>aula</strong> desejada. Se já souber que vai faltar, marque e justifique. Depois aceite o <strong>termo de ciência</strong> e envie.</p>
             </div>
           </div>
           <div class="step">
             <div class="n" aria-hidden="true">2</div>
             <div>
-              <h4>Passo 2 — Escolha a aula e pague o Pix</h4>
-              <p>Informe a <strong>aula em que você quer se inscrever</strong> e faça o Pix de <strong>R$ 10,00</strong> daquela aula para a chave abaixo. Depois, <strong>envie o comprovante do Pix no próprio formulário</strong>.</p>
-              <p style="margin-top:12px"><strong>Chave Pix</strong> (favorecida: Priscila A. O. Silva):</p>
+              <h4>Passo 2 — Pague o Pix da aula</h4>
+              <p>Logo depois de enviar, pague o Pix de <strong>R$ 10,00</strong> daquela aula: pelo QR Code que aparece aqui no site ou, enquanto o pagamento automático não estiver ativo, pela chave manual abaixo. <strong>Não precisa enviar comprovante.</strong></p>
+              <p style="margin-top:12px"><strong>Chave Pix manual</strong> (favorecida: Priscila A. O. Silva):</p>
               <div class="pix-key">
                 <code id="pix-key">priscila.aosilva@sou.unifeb.edu.br</code>
                 <button type="button" class="copy-pix" id="copy-pix">Copiar chave Pix</button>
                 <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
               </div>
-              <p style="margin-top:12px">Confira o nome da favorecida antes de confirmar o pagamento. Não há valor fechado do semestre: para outra aula, é só preencher o formulário de novo e pagar os R$ 10,00 daquela aula.</p>
+              <p style="margin-top:12px">Confira o nome da favorecida antes de confirmar o pagamento. Para outra aula, é só se inscrever de novo aqui no site e pagar os R$ 10,00 daquela aula.</p>
             </div>
           </div>
           <div class="step">
             <div class="n" aria-hidden="true">3</div>
             <div>
-              <h4>Passo 3 — Aceite o termo e envie</h4>
-              <p>Leia e aceite o <strong>termo de ciência</strong> no formulário. Se você já souber que vai faltar a essa aula, <strong>justifique a ausência no próprio formulário</strong>. Depois é só enviar: sua inscrição vale para aquela aula, e a participação é renovada a cada semestre.</p>
+              <h4>Passo 3 — Acompanhe na Área do aluno</h4>
+              <p>Crie sua senha na <strong>Área do aluno</strong> com o seu RA e e-mail institucional para ver suas aulas e se está <strong>tudo certo</strong> com o pagamento e a inscrição.</p>
             </div>
           </div>
         </div>
@@ -1073,8 +1297,8 @@
         <div class="enroll-card">
           <span class="status">1º de jan. a 1º de mar. de 2027</span>
           <h3>Faça sua inscrição na LAPBE</h3>
-          <p>É simples: abra o formulário oficial, preencha seus dados (nome, RA, ano, telefone/WhatsApp e e-mail institucional), informe a aula desejada, faça o Pix de <strong>R$ 10,00</strong> daquela aula, envie o comprovante no formulário e aceite o termo de ciência. Para a próxima aula, é só se inscrever de novo.</p>
-          <a class="btn btn-gold" style="align-self:flex-start" href="https://docs.google.com/forms/d/e/1FAIpQLSeb2gFJ7ceRE0PizFjBKAZ5uibQbXVUipfJLGjsPKjUpCbA9g/viewform" target="_blank" rel="noopener" aria-label="Abrir o formulário oficial de inscrição da LAPBE (abre em nova aba)">Abrir formulário de inscrição</a>
+          <p>É simples: preencha o formulário aqui do site, pague o Pix de <strong>R$ 10,00</strong> da aula escolhida e acompanhe a confirmação na Área do aluno. Para a próxima aula, é só se inscrever de novo.</p>
+          <button type="button" class="btn btn-gold" style="align-self:flex-start" id="insc-goto-form">Preencher inscrição agora</button>
           <a class="btn btn-whats" style="align-self:flex-start" href="https://chat.whatsapp.com/BNTxU0sGv2H9WAI61XBCuv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" aria-label="Entrar no grupo de WhatsApp da LAPBE (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>Entrar no grupo de WhatsApp</a>
           <a class="insta-link insta-on-dark" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Siga a LAPBE: @lapbe.unifeb</a>
         </div>
@@ -1088,6 +1312,7 @@
           <a class="btn btn-whats" href="https://wa.me/5517992245443" target="_blank" rel="noopener" aria-label="Falar com a LAPBE no WhatsApp pelo número (17) 99224-5443 (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>WhatsApp (17) 99224-5443</a>
         </div>
       </div>
+      <p class="reserve-link">A inscrição oficial é aqui pelo site. Se algo não funcionar, fale com a comissão nos números acima ou use o <a href="https://docs.google.com/forms/d/e/1FAIpQLSeb2gFJ7ceRE0PizFjBKAZ5uibQbXVUipfJLGjsPKjUpCbA9g/viewform" target="_blank" rel="noopener">formulário reserva</a>.</p>
     </section>
   </div>
 
@@ -1195,6 +1420,151 @@
     </section>
   </div>
 
+  <!-- ÁREA DA COMISSÃO -->
+  <div class="panel" id="panel-comissao-area" role="tabpanel">
+    <section class="block" aria-labelledby="comissao-area-titulo">
+      <div class="section-head">
+        <div class="rule"></div>
+        <h2 id="comissao-area-titulo">Área da comissão</h2>
+        <p>Espaço restrito da comissão da LAPBE para acompanhar as inscrições feitas pelo site, marcar pagamento verificado e inscrição confirmada e exportar a lista.</p>
+      </div>
+
+      <div class="comissao-shell">
+        <p class="aluno-error" id="comissao-error" role="alert" hidden></p>
+        <p class="aluno-success" id="comissao-success" role="status" hidden></p>
+        <p class="aluno-loading" id="comissao-loading" role="status" aria-live="polite" hidden></p>
+
+        <div class="aluno-card" id="comissao-auth">
+          <form class="aluno-form" id="comissao-login-form" novalidate>
+            <h3>Entrar</h3>
+            <p class="aluno-intro">Use o usuário ou e-mail e a senha da sua conta da comissão.</p>
+            <div class="field">
+              <label for="comissao-login-usuario">Usuário ou e-mail</label>
+              <input id="comissao-login-usuario" name="usuarioOuEmail" type="text" autocomplete="username" required />
+            </div>
+            <div class="field">
+              <label for="comissao-login-senha">Senha</label>
+              <input id="comissao-login-senha" name="password" type="password" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn btn-gold aluno-submit" id="comissao-login-btn">Entrar</button>
+            <p class="aluno-switch">Ainda não tem conta da comissão?
+              <button type="button" class="aluno-link" id="comissao-show-setup">Primeiro acesso: criar conta</button>
+            </p>
+          </form>
+
+          <form class="aluno-form" id="comissao-setup-form" novalidate hidden>
+            <h3>Primeiro acesso: criar conta da comissão</h3>
+            <p class="aluno-intro">Para criar sua conta, informe o código de ativação da comissão. Ele não fica guardado no site.</p>
+            <div class="field">
+              <label for="comissao-setup-nome">Nome</label>
+              <input id="comissao-setup-nome" name="nome" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="comissao-setup-cargo">Cargo</label>
+              <select id="comissao-setup-cargo" name="cargo" required>
+                <option value="">Selecione o seu cargo</option>
+                <option value="Presidência">Presidência</option>
+                <option value="Vice-Presidência">Vice-Presidência</option>
+                <option value="Secretaria">Secretaria</option>
+                <option value="Diretoria Financeira">Diretoria Financeira</option>
+                <option value="Diretoria de Comunicação e Marketing">Diretoria de Comunicação e Marketing</option>
+                <option value="Professora Coordenadora">Professora Coordenadora</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="comissao-setup-email">E-mail</label>
+              <input id="comissao-setup-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="comissao-setup-usuario">Usuário</label>
+              <input id="comissao-setup-usuario" name="usuario" type="text" autocomplete="username" placeholder="Ex.: isadora" required aria-describedby="comissao-setup-usuario-hint" />
+              <p class="field-hint" id="comissao-setup-usuario-hint">De 3 a 30 caracteres: letras, números, ponto, traço ou sublinhado.</p>
+            </div>
+            <div class="field">
+              <label for="comissao-setup-codigo">Código de ativação da comissão</label>
+              <input id="comissao-setup-codigo" name="setupCode" type="password" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="comissao-setup-senha">Criar senha</label>
+              <input id="comissao-setup-senha" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="comissao-setup-senha-hint" />
+              <p class="field-hint" id="comissao-setup-senha-hint">A senha precisa ter pelo menos 8 caracteres.</p>
+            </div>
+            <div class="field">
+              <label for="comissao-setup-confirmar">Confirmar senha</label>
+              <input id="comissao-setup-confirmar" name="password-confirm" type="password" autocomplete="new-password" minlength="8" required />
+            </div>
+            <button type="submit" class="btn btn-gold aluno-submit" id="comissao-setup-btn">Criar conta</button>
+            <p class="aluno-switch">Já tem conta?
+              <button type="button" class="aluno-link" id="comissao-show-login">Voltar para entrar</button>
+            </p>
+          </form>
+        </div>
+
+        <div id="comissao-dashboard" hidden>
+          <div class="aluno-panel-head">
+            <div>
+              <h3 id="comissao-saudacao">Olá!</h3>
+              <p id="comissao-cargo-text"></p>
+            </div>
+            <button type="button" class="aluno-logout" id="comissao-logout">Sair</button>
+          </div>
+
+          <div class="aluno-resumo" aria-label="Resumo das inscrições">
+            <div class="resumo-item"><strong id="comissao-resumo-total">0</strong><span>Inscrições</span></div>
+            <div class="resumo-item"><strong id="comissao-resumo-ok">0</strong><span>Tudo certo</span></div>
+            <div class="resumo-item"><strong id="comissao-resumo-pendentes">0</strong><span>Pendentes</span></div>
+            <div class="resumo-item"><strong id="comissao-resumo-pago">R$ 0,00</strong><span>Valor pago verificado</span></div>
+          </div>
+          <p class="comissao-section-note" id="comissao-resumo-extra"></p>
+
+          <div class="comissao-filters">
+            <form class="aluno-form" id="comissao-filter-form" novalidate>
+              <div class="form-grid">
+                <div class="field field-wide">
+                  <label for="comissao-busca">Buscar por nome, RA ou aula</label>
+                  <input id="comissao-busca" type="search" autocomplete="off" placeholder="Digite para buscar" />
+                </div>
+                <div class="field">
+                  <label for="comissao-filtro-aula">Aula</label>
+                  <select id="comissao-filtro-aula">
+                    <option value="">Todas as aulas</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="comissao-filtro-status">Status</label>
+                  <select id="comissao-filtro-status">
+                    <option value="todos">Todos</option>
+                    <option value="tudoCerto">Tudo certo</option>
+                    <option value="pendentes">Pendentes</option>
+                    <option value="pagos">Pagamento verificado</option>
+                    <option value="naoPagos">Pagamento não verificado</option>
+                    <option value="confirmadas">Inscrição confirmada</option>
+                    <option value="naoConfirmadas">Inscrição não confirmada</option>
+                    <option value="vaiFaltar">Vai faltar</option>
+                  </select>
+                </div>
+              </div>
+              <div class="comissao-actions">
+                <button type="submit" class="btn btn-gold" id="comissao-atualizar">Atualizar lista</button>
+                <button type="button" class="btn btn-outline" id="comissao-exportar">Exportar CSV</button>
+              </div>
+            </form>
+          </div>
+
+          <h3 class="comissao-section-title">Inscrições</h3>
+          <p class="comissao-section-note" id="comissao-lista-note"></p>
+          <div class="comissao-list" id="comissao-lista" style="margin-top:16px"></div>
+          <p class="aluno-vazio" id="comissao-sem-inscricoes" hidden>Nenhuma inscrição encontrada com esses filtros.</p>
+
+          <h3 class="comissao-section-title">Contas de alunos</h3>
+          <p class="comissao-section-note">Alunos que já criaram senha na Área do aluno.</p>
+          <div class="contas-list" id="comissao-contas"></div>
+          <p class="aluno-vazio" id="comissao-sem-contas" hidden>Nenhum aluno criou senha ainda.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
 </main>
 
 <footer>
@@ -1209,6 +1579,7 @@
     <div class="footer-social">
       <p>Estudo, discussão e prática fundamentados na melhor evidência científica disponível.</p>
       <a class="insta-link" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram&nbsp;@lapbe.unifeb</a>
+      <button type="button" class="footer-comissao" data-goto="comissao-area">Área da comissão</button>
     </div>
   </div>
 </footer>
@@ -1220,6 +1591,8 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
   var sidebarTabs = Array.prototype.slice.call(document.querySelectorAll('.sidebar-nav button[data-tab]'));
   var panels = {};
   tabs.forEach(function(t){ panels[t.getAttribute('data-tab')] = document.getElementById('panel-' + t.getAttribute('data-tab')); });
+  /* painel sem aba no desktop: acesso pelo rodapé e pela sidebar do celular */
+  panels['comissao-area'] = document.getElementById('panel-comissao-area');
 
   var tabsNav = document.querySelector('nav.tabs');
   function show(name, focusTab){
@@ -1250,6 +1623,7 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
       if(panels[k]) panels[k].classList.toggle('active', k === name);
     });
     if(name === 'aluno' && typeof onAlunoOpen === 'function') onAlunoOpen();
+    if(name === 'comissao-area' && typeof onComissaoOpen === 'function') onComissaoOpen();
     if(history.replaceState) history.replaceState(null, '', '#' + name);
     window.scrollTo({top:0, behavior:'smooth'});
   }
@@ -1394,6 +1768,9 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
   var alunoLogout = document.getElementById('aluno-logout');
   var alunoBusy = false;
   var alunoRendered = false;
+  var alunoLastData = null;
+  var alunoPixCache = {};
+  var alunoPixTimers = {};
   var alunoToken = null;
   try { alunoToken = window.sessionStorage.getItem('lapbe-aluno-token'); } catch(e) {}
 
@@ -1480,87 +1857,8 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
     var number = Number(value);
     return (value !== null && value !== undefined && value !== '' && isFinite(number)) ? number : fallback;
   }
-
-  var alunoPixPoll = null;
-  function alunoStopPixPoll(){
-    if(alunoPixPoll){ window.clearInterval(alunoPixPoll); alunoPixPoll = null; }
-  }
-  function alunoShowPix(box, inscricao, pix){
-    box.innerHTML = '';
-    if(!pix || !pix.qrCode) return;
-    if(pix.qrCodeBase64){
-      var img = document.createElement('img');
-      img.alt = 'QR Code Pix para pagar esta aula';
-      img.src = 'data:image/png;base64,' + pix.qrCodeBase64;
-      box.appendChild(img);
-    }
-    var copiaWrap = document.createElement('div');
-    copiaWrap.className = 'pix-copia';
-    var input = document.createElement('input');
-    input.type = 'text'; input.readOnly = true; input.value = pix.qrCode;
-    input.setAttribute('aria-label', 'Código Pix copia e cola');
-    var copyBtn = document.createElement('button');
-    copyBtn.type = 'button'; copyBtn.className = 'btn btn-gold';
-    copyBtn.textContent = 'Copiar código Pix';
-    copyBtn.addEventListener('click', function(){
-      function done(ok){ copyBtn.textContent = ok ? 'Código copiado!' : 'Toque e segure para copiar'; }
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(pix.qrCode).then(function(){ done(true); }, function(){ input.select(); done(false); });
-      } else { input.select(); try { done(document.execCommand('copy')); } catch(e){ done(false); } }
-    });
-    copiaWrap.appendChild(input); copiaWrap.appendChild(copyBtn);
-    box.appendChild(copiaWrap);
-    var status = document.createElement('p');
-    status.className = 'pix-status';
-    status.textContent = 'Pague no aplicativo do seu banco. A confirmação é automática e pode levar alguns instantes.';
-    box.appendChild(status);
-    var checkBtn = document.createElement('button');
-    checkBtn.type = 'button'; checkBtn.className = 'btn';
-    checkBtn.textContent = 'Já paguei — verificar agora';
-    checkBtn.addEventListener('click', function(){ alunoCheckPix(inscricao, box, status); });
-    box.appendChild(checkBtn);
-    alunoStopPixPoll();
-    var tries = 0;
-    alunoPixPoll = window.setInterval(function(){
-      tries++;
-      if(tries > 60){ alunoStopPixPoll(); return; }
-      alunoCheckPix(inscricao, box, status, true);
-    }, 5000);
-  }
-  function alunoCheckPix(inscricao, box, statusEl, silent){
-    if(!alunoToken || !inscricao.id) return;
-    alunoApi({action: 'checkPix', token: alunoToken, enrollmentId: inscricao.id}).then(function(data){
-      if(data && data.ok){
-        var atual = (data.inscricoes || []).filter(function(i){ return i.id === inscricao.id; })[0];
-        if(atual && alunoIsTrue(atual.tudoCerto)){
-          alunoStopPixPoll();
-          alunoRender(data);
-          alunoSetSuccess('Pagamento confirmado! Sua inscrição nesta aula está tudo certo.');
-        } else if(!silent && statusEl){
-          statusEl.textContent = 'Ainda não identificamos o pagamento. Aguarde alguns instantes e verifique de novo.';
-        }
-      } else if(!silent){
-        alunoSetError((data && data.error) ? String(data.error) : 'Não foi possível verificar o pagamento agora.');
-      }
-    }, function(){ if(!silent) alunoNetworkError(); });
-  }
-  function alunoCreatePix(inscricao, box, btn){
-    if(!alunoToken || !inscricao.id) return;
-    btn.disabled = true; btn.textContent = 'Gerando Pix...';
-    alunoClearMessages();
-    alunoApi({action: 'createPix', token: alunoToken, enrollmentId: inscricao.id}).then(function(data){
-      btn.disabled = false; btn.textContent = 'Pagar com Pix';
-      if(data && data.ok && data.pix){
-        alunoShowPix(box, inscricao, data.pix);
-      } else {
-        alunoSetError((data && data.error) ? String(data.error) : 'Não foi possível gerar o Pix agora.');
-      }
-    }, function(){
-      btn.disabled = false; btn.textContent = 'Pagar com Pix';
-      alunoNetworkError();
-    });
-  }
   function alunoRender(data){
+    alunoLastData = data || null;
     var aluno = (data && data.aluno) || {};
     var inscricoes = (data && Array.isArray(data.inscricoes)) ? data.inscricoes : [];
     var resumo = (data && data.resumo) || {};
@@ -1615,15 +1913,23 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
         meta.appendChild(valorItem);
         card.appendChild(meta);
 
+        var tudoCerto = alunoIsTrue(inscricao.tudoCerto);
+        var temId = inscricao.id !== null && inscricao.id !== undefined && inscricao.id !== '';
+        var podePagarPix = !tudoCerto && temId && alunoIsTrue(inscricao.pagamentoOnlineDisponivel);
+        if(tudoCerto && temId){
+          alunoStopPixPolling(inscricao.id);
+          delete alunoPixCache[String(inscricao.id)];
+        }
         var badge = document.createElement('span');
-        if(alunoIsTrue(inscricao.tudoCerto)){
+        if(tudoCerto){
           badge.className = 'status-badge ok';
           badge.textContent = 'Tudo certo ✓ Pagamento verificado e inscrição confirmada';
+        } else if(podePagarPix){
+          badge.className = 'status-badge wait';
+          badge.textContent = 'Pagamento pendente — pague com Pix para confirmar';
         } else {
           badge.className = 'status-badge wait';
-          badge.textContent = inscricao.pagamentoOnlineDisponivel
-            ? 'Pagamento pendente — pague com Pix para confirmar'
-            : 'Aguardando verificação da comissão';
+          badge.textContent = 'Aguardando verificação da comissão';
         }
         card.appendChild(badge);
 
@@ -1637,20 +1943,6 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
           card.appendChild(observacao);
         }
 
-        if(!alunoIsTrue(inscricao.tudoCerto) && inscricao.pagamentoOnlineDisponivel && inscricao.id){
-          var pixBox = document.createElement('div');
-          pixBox.className = 'pix-box';
-          var pixBtn = document.createElement('button');
-          pixBtn.type = 'button';
-          pixBtn.className = 'btn btn-gold';
-          pixBtn.textContent = 'Pagar com Pix';
-          (function(insc, box, btn){
-            btn.addEventListener('click', function(){ alunoCreatePix(insc, box, btn); });
-          })(inscricao, pixBox, pixBtn);
-          card.appendChild(pixBtn);
-          card.appendChild(pixBox);
-        }
-
         if(inscricao.vaiFaltar === 'Sim' || alunoIsTrue(inscricao.vaiFaltar)){
           var falta = document.createElement('p');
           falta.className = 'inscricao-note';
@@ -1658,11 +1950,352 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
           card.appendChild(falta);
         }
 
+        if(podePagarPix){
+          var pixArea = document.createElement('div');
+          pixArea.className = 'pix-area';
+          var cachedPix = alunoPixCache[String(inscricao.id)];
+          if(cachedPix && cachedPix.pix && !alunoPixExpirado(cachedPix.pix)){
+            alunoRenderPixBox(pixArea, inscricao.id, cachedPix.pix);
+          } else {
+            if(cachedPix) delete alunoPixCache[String(inscricao.id)];
+            var payBtn = document.createElement('button');
+            payBtn.type = 'button';
+            payBtn.className = 'btn btn-gold pix-pay-btn';
+            payBtn.textContent = 'Pagar com Pix';
+            (function(enrollmentId, area, button){
+              button.addEventListener('click', function(){
+                alunoCreatePix(enrollmentId, area, button);
+              });
+            })(inscricao.id, pixArea, payBtn);
+            pixArea.appendChild(payBtn);
+          }
+          card.appendChild(pixArea);
+        }
+
         list.appendChild(card);
       });
     }
     if(vazio) vazio.hidden = inscricoes.length !== 0;
     alunoRendered = true;
+  }
+  /* ---------- pagamento Pix automático (Mercado Pago) ---------- */
+  function alunoPixExpirado(pix){
+    if(!pix || !pix.expiraEm) return false;
+    var quando = new Date(pix.expiraEm);
+    return isFinite(quando.getTime()) && quando.getTime() <= Date.now();
+  }
+  function alunoPixScrollTo(el){
+    if(!el || !el.scrollIntoView) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  }
+  function alunoPixShowError(message, scroll){
+    alunoSetSuccess('');
+    alunoSetError(message);
+    if(scroll) alunoPixScrollTo(alunoError);
+  }
+  function alunoStopPixPolling(enrollmentId){
+    var key = String(enrollmentId);
+    if(alunoPixTimers[key]){
+      window.clearInterval(alunoPixTimers[key].intervalId);
+      delete alunoPixTimers[key];
+    }
+  }
+  function alunoStopAllPixPolling(){
+    Object.keys(alunoPixTimers).forEach(function(key){
+      window.clearInterval(alunoPixTimers[key].intervalId);
+    });
+    alunoPixTimers = {};
+  }
+  function alunoStartPixPolling(enrollmentId){
+    var key = String(enrollmentId);
+    if(alunoPixTimers[key] || !alunoToken) return;
+    var entry = alunoPixCache[key];
+    if(entry && entry.pollStopped) return;
+    var timer = {intervalId: null, attempts: 0};
+    timer.intervalId = window.setInterval(function(){
+      timer.attempts += 1;
+      if(timer.attempts > 60){
+        alunoStopPixPolling(enrollmentId);
+        var cached = alunoPixCache[key];
+        if(cached){
+          cached.pollStopped = true;
+          if(cached.statusEl) cached.statusEl.textContent = 'A verificação automática parou por agora. Se você já pagou, toque em “Já paguei — verificar agora”.';
+        }
+        return;
+      }
+      alunoCheckPix(enrollmentId, true);
+    }, 5000);
+    alunoPixTimers[key] = timer;
+  }
+  function alunoFormatExpira(value){
+    if(value === null || value === undefined || value === '') return '';
+    var quando = new Date(value);
+    if(!isFinite(quando.getTime())) return String(value);
+    try {
+      return new Intl.DateTimeFormat('pt-BR', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'}).format(quando);
+    } catch(e) {
+      return quando.toLocaleString('pt-BR');
+    }
+  }
+  function alunoRenderPixBox(area, enrollmentId, pix){
+    var key = String(enrollmentId);
+    var entry = alunoPixCache[key] || {};
+    entry.pix = pix;
+    alunoPixCache[key] = entry;
+    area.innerHTML = '';
+
+    var box = document.createElement('div');
+    box.className = 'pix-box';
+
+    var titulo = document.createElement('h5');
+    titulo.textContent = 'Pague com Pix para confirmar esta aula';
+    box.appendChild(titulo);
+
+    var nota = document.createElement('p');
+    nota.className = 'pix-note';
+    nota.textContent = 'Escaneie o QR Code ou use o código copia-e-cola no aplicativo do seu banco. A confirmação é automática: assim que o pagamento cair, esta inscrição aparece como “tudo certo” aqui, sem precisar enviar comprovante.';
+    box.appendChild(nota);
+
+    if(pix.qrCodeBase64){
+      var qr = document.createElement('img');
+      qr.className = 'pix-qr';
+      var base64 = String(pix.qrCodeBase64);
+      qr.src = base64.indexOf('data:') === 0 ? base64 : 'data:image/png;base64,' + base64;
+      qr.alt = 'QR Code Pix para pagar esta aula da LAPBE';
+      box.appendChild(qr);
+    }
+
+    var codeId = 'pix-code-' + key.replace(/[^A-Za-z0-9_-]/g, '-');
+    var label = document.createElement('label');
+    label.className = 'pix-code-label';
+    label.setAttribute('for', codeId);
+    label.textContent = 'Código Pix copia-e-cola';
+    box.appendChild(label);
+
+    var code = document.createElement('textarea');
+    code.className = 'pix-code';
+    code.id = codeId;
+    code.readOnly = true;
+    code.rows = 3;
+    code.value = pix.qrCode ? String(pix.qrCode) : '';
+    code.setAttribute('aria-label', 'Código Pix copia-e-cola desta aula');
+    box.appendChild(code);
+
+    var actions = document.createElement('div');
+    actions.className = 'pix-actions';
+
+    var copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'pix-copy-btn';
+    copyBtn.textContent = 'Copiar código Pix';
+    actions.appendChild(copyBtn);
+
+    var verifyBtn = document.createElement('button');
+    verifyBtn.type = 'button';
+    verifyBtn.className = 'btn btn-gold pix-verify-btn';
+    verifyBtn.textContent = 'Já paguei — verificar agora';
+    actions.appendChild(verifyBtn);
+    box.appendChild(actions);
+
+    if(pix.ticketUrl && /^https:\/\//i.test(String(pix.ticketUrl))){
+      var ticket = document.createElement('a');
+      ticket.className = 'pix-ticket';
+      ticket.href = String(pix.ticketUrl);
+      ticket.target = '_blank';
+      ticket.rel = 'noopener';
+      ticket.textContent = 'Abrir página do pagamento';
+      box.appendChild(ticket);
+    }
+
+    var status = document.createElement('p');
+    status.className = 'pix-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.textContent = 'Aguardando pagamento… verificamos automaticamente a cada poucos segundos.';
+    box.appendChild(status);
+
+    if(pix.expiraEm){
+      var expira = document.createElement('p');
+      expira.className = 'pix-expira';
+      expira.textContent = 'Este QR Code expira em ' + alunoFormatExpira(pix.expiraEm) + '.';
+      box.appendChild(expira);
+    }
+
+    entry.statusEl = status;
+    entry.verifyBtn = verifyBtn;
+    entry.codeEl = code;
+
+    copyBtn.addEventListener('click', function(){
+      var text = code.value;
+      function done(ok){
+        copyBtn.textContent = ok ? 'Código copiado!' : 'Copiar código Pix';
+        status.textContent = ok
+          ? 'Código Pix copiado! Cole no aplicativo do seu banco para pagar. A confirmação é automática.'
+          : 'Não foi possível copiar automaticamente. Toque no código, selecione tudo e copie.';
+        if(!ok){ code.focus(); code.select(); }
+        window.setTimeout(function(){ copyBtn.textContent = 'Copiar código Pix'; }, 3500);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){
+          code.focus();
+          code.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch(e) {}
+          done(ok);
+        });
+      } else {
+        code.focus();
+        code.select();
+        var copied = false;
+        try { copied = document.execCommand('copy'); } catch(e) {}
+        done(copied);
+      }
+    });
+
+    verifyBtn.addEventListener('click', function(){
+      var cached = alunoPixCache[key];
+      if(cached) cached.pollStopped = false;
+      alunoCheckPix(enrollmentId, false);
+      alunoStartPixPolling(enrollmentId);
+    });
+
+    area.appendChild(box);
+    alunoStartPixPolling(enrollmentId);
+  }
+  function alunoCreatePix(enrollmentId, area, button){
+    if(!alunoToken){
+      alunoPixShowError('Sua sessão expirou. Entre de novo com o seu RA e a sua senha.', true);
+      return;
+    }
+    alunoClearMessages();
+    button.disabled = true;
+    button.textContent = 'Gerando Pix…';
+    alunoApi({action: 'createPix', token: alunoToken, enrollmentId: enrollmentId}).then(function(data){
+      var pix = data && (data.pix || ((data.qrCode || data.qrCodeBase64) ? data : null));
+      if(data && data.ok && pix && (pix.qrCode || pix.qrCodeBase64)){
+        var key = String(enrollmentId);
+        alunoPixCache[key] = {pix: pix, pollStopped: false};
+        alunoRenderPixBox(area, enrollmentId, pix);
+      } else {
+        button.disabled = false;
+        button.textContent = 'Pagar com Pix';
+        alunoPixShowError((data && data.error) ? String(data.error) : 'Não foi possível gerar o Pix agora. Tente de novo em alguns instantes.', true);
+      }
+    }, function(){
+      button.disabled = false;
+      button.textContent = 'Pagar com Pix';
+      alunoNetworkError();
+      alunoPixScrollTo(alunoError);
+    });
+  }
+  function alunoPixInscricaoDaResposta(data, enrollmentId){
+    if(!data) return null;
+    if(data.inscricao) return data.inscricao;
+    if(data.enrollment) return data.enrollment;
+    if(Array.isArray(data.inscricoes)){
+      for(var i = 0; i < data.inscricoes.length; i++){
+        var item = data.inscricoes[i];
+        if(item && String(item.id) === String(enrollmentId)) return item;
+      }
+      return null;
+    }
+    if(data.tudoCerto !== undefined) return data;
+    return null;
+  }
+  function alunoPixConfirmado(enrollmentId, data, inscricaoResposta){
+    alunoStopPixPolling(enrollmentId);
+    delete alunoPixCache[String(enrollmentId)];
+    var merged = null;
+    if(data && Array.isArray(data.inscricoes)){
+      merged = {};
+      Object.keys(alunoLastData || {}).forEach(function(k){ merged[k] = alunoLastData[k]; });
+      Object.keys(data).forEach(function(k){ merged[k] = data[k]; });
+      if(!data.aluno && alunoLastData && alunoLastData.aluno) merged.aluno = alunoLastData.aluno;
+      if(!data.resumo) delete merged.resumo;
+    } else if(alunoLastData && Array.isArray(alunoLastData.inscricoes)){
+      merged = {};
+      Object.keys(alunoLastData).forEach(function(k){ merged[k] = alunoLastData[k]; });
+      merged.inscricoes = alunoLastData.inscricoes.map(function(item){
+        if(item && String(item.id) === String(enrollmentId)){
+          var atualizado = {};
+          Object.keys(item).forEach(function(k){ atualizado[k] = item[k]; });
+          if(inscricaoResposta && inscricaoResposta !== data){
+            Object.keys(inscricaoResposta).forEach(function(k){ atualizado[k] = inscricaoResposta[k]; });
+          }
+          atualizado.tudoCerto = true;
+          atualizado.pagamentoVerificado = true;
+          atualizado.pagamentoOnlineDisponivel = false;
+          if(data && data.mpStatus) atualizado.mpStatus = data.mpStatus;
+          else if(inscricaoResposta && inscricaoResposta.mpStatus) atualizado.mpStatus = inscricaoResposta.mpStatus;
+          return atualizado;
+        }
+        return item;
+      });
+      delete merged.resumo;
+    }
+    alunoSetError('');
+    if(merged) alunoRender(merged);
+    alunoShowView('panel');
+    alunoSetSuccess('Pagamento confirmado!');
+    alunoPixScrollTo(alunoSuccess);
+  }
+  function alunoCheckPix(enrollmentId, fromPolling){
+    var key = String(enrollmentId);
+    var entry = alunoPixCache[key];
+    if(!alunoToken){
+      alunoStopPixPolling(enrollmentId);
+      if(!fromPolling) alunoPixShowError('Sua sessão expirou. Entre de novo com o seu RA e a sua senha.', true);
+      return;
+    }
+    if(entry && entry.checking) return;
+    if(entry){
+      entry.checking = true;
+      if(entry.verifyBtn && !fromPolling){
+        entry.verifyBtn.disabled = true;
+        entry.verifyBtn.textContent = 'Verificando…';
+      }
+    }
+    alunoApi({action: 'checkPix', token: alunoToken, enrollmentId: enrollmentId}).then(function(data){
+      var cached = alunoPixCache[key];
+      if(cached){
+        cached.checking = false;
+        if(cached.verifyBtn){
+          cached.verifyBtn.disabled = false;
+          cached.verifyBtn.textContent = 'Já paguei — verificar agora';
+        }
+      }
+      if(!data || !data.ok){
+        alunoStopPixPolling(enrollmentId);
+        if(cached) cached.pollStopped = true;
+        alunoPixShowError((data && data.error) ? String(data.error) : 'Não foi possível verificar o pagamento agora. Tente de novo em alguns instantes.', !fromPolling);
+        return;
+      }
+      var inscricao = alunoPixInscricaoDaResposta(data, enrollmentId);
+      var confirmado = (inscricao && alunoIsTrue(inscricao.tudoCerto)) || alunoIsTrue(data.tudoCerto);
+      if(confirmado){
+        alunoPixConfirmado(enrollmentId, data, inscricao);
+        return;
+      }
+      if(cached && cached.statusEl){
+        cached.statusEl.textContent = fromPolling
+          ? 'Aguardando pagamento… verificamos automaticamente a cada poucos segundos.'
+          : 'Ainda não confirmamos o pagamento. Se você acabou de pagar, aguarde alguns segundos: a confirmação é automática.';
+      }
+    }, function(){
+      var cached = alunoPixCache[key];
+      if(cached){
+        cached.checking = false;
+        if(cached.verifyBtn){
+          cached.verifyBtn.disabled = false;
+          cached.verifyBtn.textContent = 'Já paguei — verificar agora';
+        }
+      }
+      if(!fromPolling){
+        alunoNetworkError();
+        alunoPixScrollTo(alunoError);
+      }
+    });
   }
   function alunoHandleAuthSuccess(data, ra){
     if(data && data.token) alunoSaveToken(data.token);
@@ -1696,6 +2329,8 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
         alunoRender(data);
         alunoShowView('panel');
       } else {
+        alunoStopAllPixPolling();
+        alunoPixCache = {};
         alunoSaveToken(null);
         alunoRendered = false;
         alunoShowForm('login');
@@ -1820,7 +2455,9 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
   });
 
   if(alunoLogout) alunoLogout.addEventListener('click', function(){
-    alunoStopPixPoll();
+    alunoStopAllPixPolling();
+    alunoPixCache = {};
+    alunoLastData = null;
     alunoSaveToken(null);
     alunoRendered = false;
     alunoClearMessages();
@@ -1836,6 +2473,732 @@ const LAPBE_API_URL = "https://script.google.com/macros/s/AKfycbzXxiBFYDRg9unMNR
 
   if(!LAPBE_API_URL) alunoShowView('aviso');
   else alunoShowView(alunoToken ? 'panel' : 'auth');
+
+  /* ---------- inscrição direto no site ---------- */
+  function el(tag, className, text){
+    var node = document.createElement(tag);
+    if(className) node.className = className;
+    if(text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+  function copyText(text, done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  }
+
+  var inscForm = document.getElementById('insc-form');
+  var inscFormCard = document.getElementById('insc-form-card');
+  var inscError = document.getElementById('insc-error');
+  var inscSuccess = document.getElementById('insc-success');
+  var inscSubmit = document.getElementById('insc-submit');
+  var inscNome = document.getElementById('insc-nome');
+  var inscRa = document.getElementById('insc-ra');
+  var inscAno = document.getElementById('insc-ano');
+  var inscTelefone = document.getElementById('insc-telefone');
+  var inscEmail = document.getElementById('insc-email');
+  var inscAula = document.getElementById('insc-aula');
+  var inscJustField = document.getElementById('insc-justificativa-field');
+  var inscJustificativa = document.getElementById('insc-justificativa');
+  var inscTermo = document.getElementById('insc-termo');
+  var inscBusy = false;
+
+  function inscVaiFaltar(){
+    var checked = document.querySelector('input[name="insc-vai-faltar"]:checked');
+    return checked ? checked.value : 'Não';
+  }
+  function inscSyncJustificativa(){
+    var sim = inscVaiFaltar() === 'Sim';
+    if(inscJustField) inscJustField.hidden = !sim;
+    if(inscJustificativa) inscJustificativa.required = sim;
+  }
+  Array.prototype.slice.call(document.querySelectorAll('input[name="insc-vai-faltar"]')).forEach(function(radio){
+    radio.addEventListener('change', inscSyncJustificativa);
+  });
+  inscSyncJustificativa();
+  if(inscRa) inscRa.addEventListener('input', function(){
+    inscRa.value = inscRa.value.replace(/\D/g, '');
+  });
+  var inscGotoForm = document.getElementById('insc-goto-form');
+  if(inscGotoForm) inscGotoForm.addEventListener('click', function(){
+    if(inscFormCard) inscFormCard.scrollIntoView({behavior:'smooth', block:'start'});
+    if(inscNome) inscNome.focus({preventScroll:true});
+  });
+
+  function inscSetError(message){
+    if(!inscError) return;
+    inscError.textContent = message || '';
+    inscError.hidden = !message;
+    if(message) inscError.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function inscFail(message, field){
+    inscSetError(message);
+    if(field) field.focus({preventScroll:true});
+  }
+
+  function inscRenderSuccess(data, enviado){
+    if(!inscSuccess) return;
+    inscSuccess.innerHTML = '';
+    var inscricao = (data && data.inscricao) || {};
+    var nome = inscricao.nome || enviado.nome;
+    var aula = inscricao.aula || enviado.aula;
+    var valor = alunoValor({valor: inscricao.valor});
+    inscSuccess.appendChild(el('h3', null, 'Inscrição recebida!'));
+    var resumo = el('p');
+    resumo.appendChild(document.createTextNode('Obrigado, '));
+    resumo.appendChild(el('strong', null, nome));
+    resumo.appendChild(document.createTextNode('! Sua inscrição para a aula '));
+    resumo.appendChild(el('strong', null, aula));
+    resumo.appendChild(document.createTextNode(' foi registrada aqui no site. Valor da aula: '));
+    resumo.appendChild(el('strong', null, alunoFormatValor(valor)));
+    resumo.appendChild(document.createTextNode('.'));
+    inscSuccess.appendChild(resumo);
+    if(data && data.proximoPasso) inscSuccess.appendChild(el('p', null, data.proximoPasso));
+
+    var pix = data && data.pix;
+    if(pix && (pix.qrCode || pix.qrCodeBase64)){
+      var box = el('div', 'pix-box');
+      box.appendChild(el('h5', null, 'Pague com Pix para confirmar esta aula'));
+      box.appendChild(el('p', 'pix-note', 'Escaneie o QR Code ou use o código copia-e-cola no aplicativo do seu banco. A confirmação é automática: assim que o pagamento cair, sua inscrição aparece como “tudo certo” na Área do aluno, sem precisar enviar comprovante.'));
+      if(pix.qrCodeBase64){
+        var qr = document.createElement('img');
+        qr.className = 'pix-qr';
+        var base64 = String(pix.qrCodeBase64);
+        qr.src = base64.indexOf('data:') === 0 ? base64 : 'data:image/png;base64,' + base64;
+        qr.alt = 'QR Code Pix para pagar esta aula da LAPBE';
+        box.appendChild(qr);
+      }
+      var label = el('label', 'pix-code-label', 'Código Pix copia-e-cola');
+      label.setAttribute('for', 'insc-pix-code');
+      box.appendChild(label);
+      var code = document.createElement('textarea');
+      code.className = 'pix-code';
+      code.id = 'insc-pix-code';
+      code.readOnly = true;
+      code.rows = 3;
+      code.value = pix.qrCode ? String(pix.qrCode) : '';
+      code.setAttribute('aria-label', 'Código Pix copia-e-cola desta aula');
+      box.appendChild(code);
+      var actions = el('div', 'pix-actions');
+      var copyBtn = el('button', 'pix-copy-btn', 'Copiar código Pix');
+      copyBtn.type = 'button';
+      copyBtn.addEventListener('click', function(){
+        copyText(code.value, function(ok){
+          copyBtn.textContent = ok ? 'Código copiado!' : 'Copiar código Pix';
+          if(!ok){ code.focus(); code.select(); }
+          window.setTimeout(function(){ copyBtn.textContent = 'Copiar código Pix'; }, 3500);
+        });
+      });
+      actions.appendChild(copyBtn);
+      box.appendChild(actions);
+      if(pix.ticketUrl && /^https:\/\//i.test(String(pix.ticketUrl))){
+        var ticket = el('a', 'pix-ticket', 'Abrir página do pagamento');
+        ticket.href = String(pix.ticketUrl);
+        ticket.target = '_blank';
+        ticket.rel = 'noopener';
+        box.appendChild(ticket);
+      }
+      if(pix.expiraEm){
+        box.appendChild(el('p', 'pix-expira', 'Este QR Code expira em ' + alunoFormatExpira(pix.expiraEm) + '.'));
+      }
+      inscSuccess.appendChild(box);
+    } else {
+      var manual = el('div', 'insc-manual-pix');
+      var statusP = el('p');
+      statusP.appendChild(el('strong', null, 'Status: aguardando verificação da comissão. '));
+      statusP.appendChild(document.createTextNode('Faça o Pix manual de ' + alunoFormatValor(valor) + ' para a chave abaixo (favorecida: Priscila A. O. Silva), confira o nome antes de confirmar e não precisa enviar comprovante: a comissão verifica e marca “tudo certo” para você.'));
+      manual.appendChild(statusP);
+      var keyRow = el('div', 'pix-key');
+      var keyCode = el('code', null, 'priscila.aosilva@sou.unifeb.edu.br');
+      keyRow.appendChild(keyCode);
+      var keyBtn = el('button', 'copy-pix', 'Copiar chave Pix');
+      keyBtn.type = 'button';
+      var keyFeedback = el('span', 'copy-feedback');
+      keyFeedback.setAttribute('role', 'status');
+      keyFeedback.setAttribute('aria-live', 'polite');
+      keyBtn.addEventListener('click', function(){
+        copyText('priscila.aosilva@sou.unifeb.edu.br', function(ok){
+          keyFeedback.textContent = ok ? 'Chave copiada!' : 'Não foi possível copiar. Toque e segure na chave para copiar.';
+          keyBtn.textContent = ok ? 'Chave copiada' : 'Copiar chave Pix';
+          window.setTimeout(function(){
+            keyFeedback.textContent = '';
+            keyBtn.textContent = 'Copiar chave Pix';
+          }, 3500);
+        });
+      });
+      keyRow.appendChild(keyBtn);
+      keyRow.appendChild(keyFeedback);
+      manual.appendChild(keyRow);
+      inscSuccess.appendChild(manual);
+    }
+
+    inscSuccess.appendChild(el('p', null, 'Para acompanhar: crie sua senha na Área do aluno com o seu RA e e-mail institucional e veja suas aulas e se o pagamento já foi verificado.'));
+
+    var botoes = el('div', 'insc-success-actions');
+    var alunoBtn = el('button', 'btn btn-gold', 'Ir para a Área do aluno');
+    alunoBtn.type = 'button';
+    alunoBtn.addEventListener('click', function(){ show('aluno', false); });
+    botoes.appendChild(alunoBtn);
+    var outraBtn = el('button', 'btn btn-outline', 'Fazer outra inscrição');
+    outraBtn.type = 'button';
+    outraBtn.addEventListener('click', function(){
+      inscSuccess.hidden = true;
+      if(inscFormCard) inscFormCard.hidden = false;
+      if(inscForm) inscForm.reset();
+      inscSyncJustificativa();
+      inscSetError('');
+      if(inscFormCard) inscFormCard.scrollIntoView({behavior:'smooth', block:'start'});
+      if(inscNome) inscNome.focus({preventScroll:true});
+    });
+    botoes.appendChild(outraBtn);
+    inscSuccess.appendChild(botoes);
+
+    if(inscFormCard) inscFormCard.hidden = true;
+    inscSuccess.hidden = false;
+    inscSuccess.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  if(inscForm) inscForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(inscBusy) return;
+    var nome = inscNome ? inscNome.value.trim() : '';
+    var ra = inscRa ? inscRa.value.replace(/\D/g, '') : '';
+    if(inscRa) inscRa.value = ra;
+    var ano = inscAno ? inscAno.value : '';
+    var telefone = inscTelefone ? inscTelefone.value.trim() : '';
+    var email = inscEmail ? inscEmail.value.trim() : '';
+    var aula = inscAula ? inscAula.value.trim() : '';
+    var vaiFaltar = inscVaiFaltar();
+    var justificativa = inscJustificativa ? inscJustificativa.value.trim() : '';
+    var termo = !!(inscTermo && inscTermo.checked);
+    inscSetError('');
+
+    if(nome.length < 3) return inscFail('Informe seu nome completo.', inscNome);
+    if(!ra) return inscFail('Informe seu RA, somente com números.', inscRa);
+    if(!ano) return inscFail('Selecione em que ano você está.', inscAno);
+    if(telefone.replace(/\D/g, '').length < 10) return inscFail('Informe um telefone/WhatsApp válido, com DDD.', inscTelefone);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return inscFail('Informe um e-mail institucional válido.', inscEmail);
+    if(!aula) return inscFail('Informe a aula em que você quer se inscrever (data e tema).', inscAula);
+    if(vaiFaltar === 'Sim' && !justificativa) return inscFail('Você marcou que vai faltar: conte o motivo na justificativa.', inscJustificativa);
+    if(!termo) return inscFail('É preciso aceitar o termo de ciência para se inscrever.', inscTermo);
+
+    var payload = {
+      action: 'registerEnrollment',
+      nome: nome, ra: ra, ano: ano, telefone: telefone,
+      emailInstitucional: email, aula: aula,
+      termoCiencia: true, vaiFaltar: vaiFaltar,
+      justificativa: vaiFaltar === 'Sim' ? justificativa : ''
+    };
+    inscBusy = true;
+    if(inscSubmit){ inscSubmit.disabled = true; inscSubmit.textContent = 'Enviando inscrição...'; }
+    alunoApi(payload).then(function(data){
+      inscBusy = false;
+      if(inscSubmit){ inscSubmit.disabled = false; inscSubmit.textContent = 'Enviar inscrição'; }
+      if(data && data.ok){
+        inscRenderSuccess(data, payload);
+      } else {
+        inscSetError((data && data.error) ? String(data.error) : 'Não foi possível enviar sua inscrição agora. Confira os dados e tente de novo.');
+      }
+    }, function(){
+      inscBusy = false;
+      if(inscSubmit){ inscSubmit.disabled = false; inscSubmit.textContent = 'Enviar inscrição'; }
+      inscSetError('Não foi possível conectar agora. Verifique a sua internet e tente de novo — seus dados continuam preenchidos.');
+    });
+  });
+
+  /* ---------- área da comissão ---------- */
+  var comissaoAuth = document.getElementById('comissao-auth');
+  var comissaoDashboard = document.getElementById('comissao-dashboard');
+  var comissaoError = document.getElementById('comissao-error');
+  var comissaoSuccess = document.getElementById('comissao-success');
+  var comissaoLoading = document.getElementById('comissao-loading');
+  var comissaoLoginForm = document.getElementById('comissao-login-form');
+  var comissaoSetupForm = document.getElementById('comissao-setup-form');
+  var comissaoLoginBtn = document.getElementById('comissao-login-btn');
+  var comissaoSetupBtn = document.getElementById('comissao-setup-btn');
+  var comissaoBusy = false;
+  var comissaoLoaded = false;
+  var comissaoAulasConhecidas = [];
+  var comissaoToken = null;
+  try { comissaoToken = window.sessionStorage.getItem('lapbe-comissao-token'); } catch(e) {}
+
+  function comissaoSetError(message){
+    if(!comissaoError) return;
+    comissaoError.textContent = message || '';
+    comissaoError.hidden = !message;
+  }
+  function comissaoSetSuccess(message){
+    if(!comissaoSuccess) return;
+    comissaoSuccess.textContent = message || '';
+    comissaoSuccess.hidden = !message;
+  }
+  function comissaoClearMessages(){ comissaoSetError(''); comissaoSetSuccess(''); }
+  function comissaoSetLoading(loading, message){
+    if(comissaoLoading){
+      comissaoLoading.textContent = loading ? (message || 'Carregando...') : '';
+      comissaoLoading.hidden = !loading;
+    }
+  }
+  function comissaoSaveToken(token){
+    comissaoToken = token || null;
+    try {
+      if(comissaoToken) window.sessionStorage.setItem('lapbe-comissao-token', comissaoToken);
+      else window.sessionStorage.removeItem('lapbe-comissao-token');
+    } catch(e) {}
+  }
+  function comissaoShowView(view){
+    if(comissaoAuth) comissaoAuth.hidden = view !== 'auth';
+    if(comissaoDashboard) comissaoDashboard.hidden = view !== 'dashboard';
+  }
+  function comissaoShowForm(form){
+    if(comissaoLoginForm) comissaoLoginForm.hidden = form !== 'login';
+    if(comissaoSetupForm) comissaoSetupForm.hidden = form !== 'setup';
+  }
+  function comissaoSessionExpired(message){
+    comissaoSaveToken(null);
+    comissaoLoaded = false;
+    comissaoShowForm('login');
+    comissaoShowView('auth');
+    comissaoSetSuccess('');
+    comissaoSetError(message || 'Sua sessão expirou. Entre de novo na área da comissão.');
+  }
+  function comissaoHandleError(data, fallback){
+    var message = (data && data.error) ? String(data.error) : fallback;
+    if(/sessão expirou/i.test(message)) comissaoSessionExpired(message);
+    else comissaoSetError(message);
+  }
+
+  var comissaoShowSetup = document.getElementById('comissao-show-setup');
+  var comissaoShowLogin = document.getElementById('comissao-show-login');
+  if(comissaoShowSetup) comissaoShowSetup.addEventListener('click', function(){
+    comissaoClearMessages();
+    comissaoShowForm('setup');
+    var nome = document.getElementById('comissao-setup-nome');
+    if(nome) nome.focus();
+  });
+  if(comissaoShowLogin) comissaoShowLogin.addEventListener('click', function(){
+    comissaoClearMessages();
+    comissaoShowForm('login');
+    var usuario = document.getElementById('comissao-login-usuario');
+    if(usuario) usuario.focus();
+  });
+
+  function comissaoAfterAuth(data){
+    if(data && data.token) comissaoSaveToken(data.token);
+    var pessoa = (data && data.comissao) || {};
+    var saudacao = document.getElementById('comissao-saudacao');
+    if(saudacao) saudacao.textContent = pessoa.nome ? ('Olá, ' + pessoa.nome + '!') : 'Área da comissão';
+    var cargoText = document.getElementById('comissao-cargo-text');
+    if(cargoText) cargoText.textContent = pessoa.cargo || '';
+    comissaoClearMessages();
+    comissaoShowView('dashboard');
+    comissaoLoadList();
+  }
+
+  if(comissaoLoginForm) comissaoLoginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(comissaoBusy) return;
+    var usuarioEl = document.getElementById('comissao-login-usuario');
+    var senhaEl = document.getElementById('comissao-login-senha');
+    var usuario = usuarioEl ? usuarioEl.value.trim() : '';
+    var password = senhaEl ? senhaEl.value : '';
+    comissaoClearMessages();
+    if(!usuario){ comissaoSetError('Informe seu usuário ou e-mail.'); if(usuarioEl) usuarioEl.focus(); return; }
+    if(!password){ comissaoSetError('Informe sua senha.'); if(senhaEl) senhaEl.focus(); return; }
+    comissaoBusy = true;
+    if(comissaoLoginBtn){ comissaoLoginBtn.disabled = true; comissaoLoginBtn.textContent = 'Entrando...'; }
+    comissaoSetLoading(true, 'Entrando...');
+    alunoApi({action:'commissionLogin', usuarioOuEmail: usuario, password: password}).then(function(data){
+      comissaoBusy = false;
+      comissaoSetLoading(false);
+      if(comissaoLoginBtn){ comissaoLoginBtn.disabled = false; comissaoLoginBtn.textContent = 'Entrar'; }
+      if(senhaEl) senhaEl.value = '';
+      if(data && data.ok) comissaoAfterAuth(data);
+      else comissaoSetError((data && data.error) ? String(data.error) : 'Não foi possível entrar. Confira usuário/e-mail e senha.');
+    }, function(){
+      comissaoBusy = false;
+      comissaoSetLoading(false);
+      if(comissaoLoginBtn){ comissaoLoginBtn.disabled = false; comissaoLoginBtn.textContent = 'Entrar'; }
+      if(senhaEl) senhaEl.value = '';
+      comissaoSetError('Não foi possível conectar agora. Verifique a sua internet e tente de novo.');
+    });
+  });
+
+  if(comissaoSetupForm) comissaoSetupForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(comissaoBusy) return;
+    function val(id){ var n = document.getElementById(id); return n ? n.value.trim() : ''; }
+    var nome = val('comissao-setup-nome');
+    var cargo = val('comissao-setup-cargo');
+    var email = val('comissao-setup-email');
+    var usuario = val('comissao-setup-usuario').toLowerCase();
+    var codigoEl = document.getElementById('comissao-setup-codigo');
+    var senhaEl = document.getElementById('comissao-setup-senha');
+    var confirmarEl = document.getElementById('comissao-setup-confirmar');
+    var setupCode = codigoEl ? codigoEl.value : '';
+    var password = senhaEl ? senhaEl.value : '';
+    var confirm = confirmarEl ? confirmarEl.value : '';
+    comissaoClearMessages();
+    if(nome.length < 3){ comissaoSetError('Informe seu nome.'); return; }
+    if(!cargo){ comissaoSetError('Selecione o seu cargo na comissão.'); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ comissaoSetError('Informe um e-mail válido.'); return; }
+    if(!/^[a-z0-9._-]{3,30}$/.test(usuario)){ comissaoSetError('O usuário deve ter de 3 a 30 caracteres: letras, números, ponto, traço ou sublinhado.'); return; }
+    if(!setupCode){ comissaoSetError('Informe o código de ativação da comissão.'); if(codigoEl) codigoEl.focus(); return; }
+    if(password.length < 8){ comissaoSetError('A senha precisa ter pelo menos 8 caracteres.'); if(senhaEl) senhaEl.focus(); return; }
+    if(password !== confirm){ comissaoSetError('As senhas não são iguais. Confira e tente de novo.'); if(confirmarEl) confirmarEl.focus(); return; }
+    comissaoBusy = true;
+    if(comissaoSetupBtn){ comissaoSetupBtn.disabled = true; comissaoSetupBtn.textContent = 'Criando conta...'; }
+    comissaoSetLoading(true, 'Criando sua conta...');
+    alunoApi({
+      action:'commissionSetup', setupCode: setupCode, nome: nome, cargo: cargo,
+      email: email, usuario: usuario, password: password
+    }).then(function(data){
+      comissaoBusy = false;
+      comissaoSetLoading(false);
+      if(comissaoSetupBtn){ comissaoSetupBtn.disabled = false; comissaoSetupBtn.textContent = 'Criar conta'; }
+      if(codigoEl) codigoEl.value = '';
+      if(senhaEl) senhaEl.value = '';
+      if(confirmarEl) confirmarEl.value = '';
+      if(data && data.ok) comissaoAfterAuth(data);
+      else comissaoSetError((data && data.error) ? String(data.error) : 'Não foi possível criar sua conta. Confira os dados e tente de novo.');
+    }, function(){
+      comissaoBusy = false;
+      comissaoSetLoading(false);
+      if(comissaoSetupBtn){ comissaoSetupBtn.disabled = false; comissaoSetupBtn.textContent = 'Criar conta'; }
+      if(codigoEl) codigoEl.value = '';
+      if(senhaEl) senhaEl.value = '';
+      if(confirmarEl) confirmarEl.value = '';
+      comissaoSetError('Não foi possível conectar agora. Verifique a sua internet e tente de novo.');
+    });
+  });
+
+  var comissaoLogout = document.getElementById('comissao-logout');
+  if(comissaoLogout) comissaoLogout.addEventListener('click', function(){
+    comissaoSaveToken(null);
+    comissaoLoaded = false;
+    comissaoClearMessages();
+    var lista = document.getElementById('comissao-lista');
+    if(lista) lista.innerHTML = '';
+    var contas = document.getElementById('comissao-contas');
+    if(contas) contas.innerHTML = '';
+    comissaoShowForm('login');
+    comissaoShowView('auth');
+  });
+
+  function comissaoFilters(){
+    var busca = document.getElementById('comissao-busca');
+    var aula = document.getElementById('comissao-filtro-aula');
+    var status = document.getElementById('comissao-filtro-status');
+    return {
+      busca: busca ? busca.value.trim() : '',
+      aula: aula ? aula.value : '',
+      status: status ? status.value : 'todos'
+    };
+  }
+
+  function comissaoRenderAulas(aulas){
+    (aulas || []).forEach(function(aula){
+      if(aula && comissaoAulasConhecidas.indexOf(aula) < 0) comissaoAulasConhecidas.push(aula);
+    });
+    comissaoAulasConhecidas.sort();
+    var select = document.getElementById('comissao-filtro-aula');
+    if(!select) return;
+    var atual = select.value;
+    select.innerHTML = '';
+    var todas = el('option', null, 'Todas as aulas');
+    todas.value = '';
+    select.appendChild(todas);
+    comissaoAulasConhecidas.forEach(function(aula){
+      var opt = el('option', null, aula);
+      opt.value = aula;
+      select.appendChild(opt);
+    });
+    select.value = comissaoAulasConhecidas.indexOf(atual) >= 0 ? atual : '';
+  }
+
+  function comissaoMetaItem(meta, rotulo, valor){
+    if(valor === null || valor === undefined || valor === '') return;
+    var li = el('li');
+    li.appendChild(document.createTextNode(rotulo + ': '));
+    li.appendChild(el('strong', null, valor));
+    meta.appendChild(li);
+  }
+
+  function comissaoRender(data){
+    var inscricoes = (data && Array.isArray(data.inscricoes)) ? data.inscricoes : [];
+    var contas = (data && Array.isArray(data.contas)) ? data.contas : [];
+    var resumo = (data && data.resumo) || {};
+    comissaoRenderAulas((data && data.aulas) || inscricoes.map(function(i){ return i && i.aula; }));
+
+    var total = alunoNumero(resumo.total, inscricoes.length);
+    var tudoCerto = alunoNumero(resumo.tudoCerto, inscricoes.filter(function(i){ return alunoIsTrue(i && i.tudoCerto); }).length);
+    var pendentes = alunoNumero(resumo.pendentes, total - tudoCerto);
+    var pagos = alunoNumero(resumo.pagos, inscricoes.filter(function(i){ return alunoIsTrue(i && i.pagamentoVerificado); }).length);
+    var valorTotal = alunoNumero(resumo.valorTotal, inscricoes.reduce(function(s,i){ return s + alunoValor(i); }, 0));
+    var valorPago = alunoNumero(resumo.valorPago, inscricoes.reduce(function(s,i){
+      return s + (alunoIsTrue(i && i.pagamentoVerificado) ? alunoValor(i) : 0);
+    }, 0));
+
+    var rTotal = document.getElementById('comissao-resumo-total');
+    var rOk = document.getElementById('comissao-resumo-ok');
+    var rPend = document.getElementById('comissao-resumo-pendentes');
+    var rPago = document.getElementById('comissao-resumo-pago');
+    var rExtra = document.getElementById('comissao-resumo-extra');
+    if(rTotal) rTotal.textContent = String(total);
+    if(rOk) rOk.textContent = String(tudoCerto);
+    if(rPend) rPend.textContent = String(pendentes);
+    if(rPago) rPago.textContent = alunoFormatValor(valorPago);
+    if(rExtra) rExtra.textContent = pagos + ' pagamento(s) verificado(s) · valor total das inscrições listadas: ' + alunoFormatValor(valorTotal) + '.';
+
+    var note = document.getElementById('comissao-lista-note');
+    if(note) note.textContent = inscricoes.length === 1
+      ? '1 inscrição encontrada.'
+      : inscricoes.length + ' inscrições encontradas.';
+
+    var lista = document.getElementById('comissao-lista');
+    var vazio = document.getElementById('comissao-sem-inscricoes');
+    if(lista){
+      lista.innerHTML = '';
+      inscricoes.forEach(function(inscricao){
+        inscricao = inscricao || {};
+        var card = el('article', 'comissao-card');
+        card.appendChild(el('h4', null, inscricao.nome || 'Sem nome'));
+
+        var badge = el('span', 'status-badge ' + (alunoIsTrue(inscricao.tudoCerto) ? 'ok' : 'wait'),
+          alunoIsTrue(inscricao.tudoCerto) ? 'Tudo certo ✓' : 'Pendente');
+        card.appendChild(badge);
+
+        var meta = el('ul', 'comissao-meta');
+        comissaoMetaItem(meta, 'RA', inscricao.ra);
+        comissaoMetaItem(meta, 'Ano', inscricao.ano);
+        if(inscricao.telefone){
+          var telLi = el('li');
+          telLi.appendChild(document.createTextNode('Telefone/WhatsApp: '));
+          var digits = String(inscricao.telefone).replace(/\D/g, '');
+          if(digits.length >= 10){
+            var wa = el('a', null, inscricao.telefone);
+            wa.href = 'https://wa.me/' + (digits.length <= 11 ? '55' + digits : digits);
+            wa.target = '_blank';
+            wa.rel = 'noopener';
+            telLi.appendChild(wa);
+          } else {
+            telLi.appendChild(el('strong', null, inscricao.telefone));
+          }
+          meta.appendChild(telLi);
+        }
+        comissaoMetaItem(meta, 'E-mail institucional', inscricao.emailInstitucional);
+        comissaoMetaItem(meta, 'Aula', inscricao.aula);
+        comissaoMetaItem(meta, 'Origem', inscricao.origem);
+        comissaoMetaItem(meta, 'Data da inscrição', alunoFormatData(inscricao.dataInscricao));
+        comissaoMetaItem(meta, 'Valor', alunoFormatValor(alunoValor(inscricao)));
+        comissaoMetaItem(meta, 'Vai faltar', inscricao.vaiFaltar);
+        comissaoMetaItem(meta, 'Justificativa', inscricao.justificativa);
+        comissaoMetaItem(meta, 'Status Mercado Pago', inscricao.mpStatus);
+        if(inscricao.comprovanteUrl && /^https:\/\//i.test(String(inscricao.comprovanteUrl))){
+          var compLi = el('li');
+          compLi.appendChild(document.createTextNode('Comprovante: '));
+          var comp = el('a', null, 'abrir comprovante');
+          comp.href = String(inscricao.comprovanteUrl).split(' ')[0];
+          comp.target = '_blank';
+          comp.rel = 'noopener';
+          compLi.appendChild(comp);
+          meta.appendChild(compLi);
+        }
+        card.appendChild(meta);
+
+        var toggles = el('div', 'comissao-toggles');
+        function toggleRow(texto, checked){
+          var label = el('label', 'toggle-row');
+          var input = document.createElement('input');
+          input.type = 'checkbox';
+          input.checked = !!checked;
+          label.appendChild(input);
+          label.appendChild(el('span', null, texto));
+          toggles.appendChild(label);
+          return input;
+        }
+        var pagInput = toggleRow('Pagamento verificado', alunoIsTrue(inscricao.pagamentoVerificado));
+        var confInput = toggleRow('Inscrição confirmada', alunoIsTrue(inscricao.inscricaoConfirmada));
+        card.appendChild(toggles);
+
+        var obsId = 'comissao-obs-' + String(inscricao.id || '').replace(/[^A-Za-z0-9_-]/g, '-');
+        var obsLabel = el('label', 'comissao-obs-label', 'Observação para o aluno');
+        obsLabel.setAttribute('for', obsId);
+        card.appendChild(obsLabel);
+        var obs = document.createElement('textarea');
+        obs.className = 'comissao-obs';
+        obs.id = obsId;
+        obs.rows = 2;
+        obs.value = inscricao.observacao ? String(inscricao.observacao) : '';
+        obs.placeholder = 'Ex.: aguardando o Pix cair';
+        card.appendChild(obs);
+
+        var feedback = el('p', 'comissao-feedback');
+        feedback.setAttribute('role', 'status');
+        feedback.setAttribute('aria-live', 'polite');
+
+        var saveBtn = el('button', 'btn btn-gold', 'Salvar alterações');
+        saveBtn.type = 'button';
+        (function(enrollmentId, pag, conf, obsEl, btn, fb){
+          btn.addEventListener('click', function(){
+            if(!comissaoToken){ comissaoSessionExpired(); return; }
+            btn.disabled = true;
+            btn.textContent = 'Salvando...';
+            fb.className = 'comissao-feedback';
+            fb.textContent = '';
+            alunoApi({
+              action: 'commissionUpdate', token: comissaoToken,
+              enrollmentId: enrollmentId,
+              pagamentoVerificado: !!pag.checked,
+              inscricaoConfirmada: !!conf.checked,
+              observacao: obsEl.value.trim()
+            }).then(function(data){
+              btn.disabled = false;
+              btn.textContent = 'Salvar alterações';
+              if(data && data.ok){
+                fb.className = 'comissao-feedback ok';
+                fb.textContent = 'Salvo! Atualizando a lista...';
+                comissaoSetSuccess('Inscrição atualizada. O aluno já vê o novo status na Área do aluno.');
+                comissaoLoadList(true);
+              } else {
+                fb.className = 'comissao-feedback erro';
+                fb.textContent = (data && data.error) ? String(data.error) : 'Não foi possível salvar. Tente de novo.';
+                if(data && /sessão expirou/i.test(String(data.error || ''))) comissaoSessionExpired(String(data.error));
+              }
+            }, function(){
+              btn.disabled = false;
+              btn.textContent = 'Salvar alterações';
+              fb.className = 'comissao-feedback erro';
+              fb.textContent = 'Não foi possível conectar agora. Tente de novo.';
+            });
+          });
+        })(inscricao.id, pagInput, confInput, obs, saveBtn, feedback);
+        card.appendChild(saveBtn);
+        card.appendChild(feedback);
+        lista.appendChild(card);
+      });
+    }
+    if(vazio) vazio.hidden = inscricoes.length !== 0;
+
+    var contasEl = document.getElementById('comissao-contas');
+    var semContas = document.getElementById('comissao-sem-contas');
+    if(contasEl){
+      contasEl.innerHTML = '';
+      contas.forEach(function(conta){
+        conta = conta || {};
+        var card = el('article', 'conta-card');
+        var raP = el('p');
+        raP.appendChild(document.createTextNode('RA: '));
+        raP.appendChild(el('strong', null, conta.ra || '—'));
+        card.appendChild(raP);
+        var emailP = el('p');
+        emailP.appendChild(document.createTextNode('E-mail: '));
+        emailP.appendChild(el('strong', null, conta.email || '—'));
+        card.appendChild(emailP);
+        card.appendChild(el('p', null, 'Conta criada em: ' + (alunoFormatData(conta.criadoEm) || '—')));
+        card.appendChild(el('p', null, 'Último login: ' + (alunoFormatData(conta.ultimoLogin) || '—')));
+        card.appendChild(el('p', null, 'Ativa: ' + (alunoIsTrue(conta.ativo) ? 'Sim' : 'Não')));
+        contasEl.appendChild(card);
+      });
+    }
+    if(semContas) semContas.hidden = contas.length !== 0;
+    comissaoLoaded = true;
+  }
+
+  function comissaoLoadList(keepMessages){
+    if(!comissaoToken){ comissaoShowView('auth'); return; }
+    if(!keepMessages) comissaoClearMessages();
+    comissaoSetLoading(true, 'Carregando inscrições...');
+    var filtros = comissaoFilters();
+    alunoApi({
+      action: 'commissionList', token: comissaoToken,
+      busca: filtros.busca, aula: filtros.aula, status: filtros.status
+    }).then(function(data){
+      comissaoSetLoading(false);
+      if(data && data.ok){
+        comissaoShowView('dashboard');
+        comissaoRender(data);
+      } else {
+        comissaoHandleError(data, 'Não foi possível carregar as inscrições. Tente de novo.');
+      }
+    }, function(){
+      comissaoSetLoading(false);
+      comissaoSetError('Não foi possível conectar agora. Verifique a sua internet e tente de novo.');
+    });
+  }
+
+  var comissaoFilterForm = document.getElementById('comissao-filter-form');
+  if(comissaoFilterForm) comissaoFilterForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    comissaoLoadList();
+  });
+  var comissaoBusca = document.getElementById('comissao-busca');
+  var comissaoBuscaTimer = null;
+  if(comissaoBusca) comissaoBusca.addEventListener('input', function(){
+    window.clearTimeout(comissaoBuscaTimer);
+    comissaoBuscaTimer = window.setTimeout(function(){ comissaoLoadList(); }, 450);
+  });
+  ['comissao-filtro-aula', 'comissao-filtro-status'].forEach(function(id){
+    var select = document.getElementById(id);
+    if(select) select.addEventListener('change', function(){ comissaoLoadList(); });
+  });
+
+  var comissaoExportar = document.getElementById('comissao-exportar');
+  if(comissaoExportar) comissaoExportar.addEventListener('click', function(){
+    if(!comissaoToken){ comissaoSessionExpired(); return; }
+    comissaoClearMessages();
+    comissaoExportar.disabled = true;
+    comissaoExportar.textContent = 'Gerando CSV...';
+    var filtros = comissaoFilters();
+    alunoApi({
+      action: 'commissionExport', token: comissaoToken,
+      busca: filtros.busca, aula: filtros.aula, status: filtros.status
+    }).then(function(data){
+      comissaoExportar.disabled = false;
+      comissaoExportar.textContent = 'Exportar CSV';
+      if(data && data.ok && typeof data.csv === 'string'){
+        var blob = new Blob([data.csv], {type: 'text/csv;charset=utf-8'});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = data.filename ? String(data.filename) : 'lapbe-inscricoes.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+        comissaoSetSuccess('CSV gerado com as inscrições dos filtros atuais.');
+      } else {
+        comissaoHandleError(data, 'Não foi possível exportar agora. Tente de novo.');
+      }
+    }, function(){
+      comissaoExportar.disabled = false;
+      comissaoExportar.textContent = 'Exportar CSV';
+      comissaoSetError('Não foi possível conectar agora. Verifique a sua internet e tente de novo.');
+    });
+  });
+
+  function onComissaoOpen(){
+    if(comissaoToken){
+      comissaoShowView('dashboard');
+      if(!comissaoLoaded) comissaoLoadList();
+    } else {
+      comissaoShowForm('login');
+      comissaoShowView('auth');
+    }
+  }
+  comissaoShowView(comissaoToken ? 'dashboard' : 'auth');
 
   var start = (location.hash || '').replace('#','');
   if(panels[start] && start !== 'inicio') show(start, false);
