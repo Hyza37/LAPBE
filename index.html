@@ -166,7 +166,7 @@
   :root[data-campaign]:not([data-campaign="padrao"]) .btn-gold:hover{background:var(--gold);filter:brightness(1.06)}
   :root[data-campaign]:not([data-campaign="padrao"]) .hero p.lead,
   :root[data-campaign]:not([data-campaign="padrao"]) .event-main p,
-  :root[data-campaign]:not([data-campaign="padrao"]) .social-side p,
+  :root[data-campaign]:not([data-campaign="padrao"]) .ambulatorio-side p,
   :root[data-campaign]:not([data-campaign="padrao"]) .enroll-card p,
   :root[data-campaign]:not([data-campaign="padrao"]) .enroll-period .period-note,
   :root[data-campaign]:not([data-campaign="padrao"]) .enroll-price span,
@@ -194,18 +194,18 @@
   :root[data-campaign]:not([data-campaign="padrao"]) .pbe-converge{border-top-color:color-mix(in srgb,var(--sky) 45%,transparent)}
   :root[data-campaign]:not([data-campaign="padrao"]) .pbe-pillar .icon,
   :root[data-campaign]:not([data-campaign="padrao"]) .event-badge,
-  :root[data-campaign]:not([data-campaign="padrao"]) .social-badge,
+  :root[data-campaign]:not([data-campaign="padrao"]) .ambulatorio-badge,
   :root[data-campaign]:not([data-campaign="padrao"]) .donation-chips li,
   :root[data-campaign]:not([data-campaign="padrao"]) .enroll-price,
   :root[data-campaign]:not([data-campaign="padrao"]) .footer-comissao,
-  :root[data-campaign]:not([data-campaign="padrao"]) .footer-social .insta-link{border-color:color-mix(in srgb,var(--gold) 80%,transparent)}
+  :root[data-campaign]:not([data-campaign="padrao"]) .footer-rede .rede-link{border-color:color-mix(in srgb,var(--gold) 80%,transparent)}
   :root[data-campaign]:not([data-campaign="padrao"]) .event-badge,
   :root[data-campaign]:not([data-campaign="padrao"]) .donation-chips li,
   :root[data-campaign]:not([data-campaign="padrao"]) .enroll-price,
   :root[data-campaign]:not([data-campaign="padrao"]) .footer-comissao{background:color-mix(in srgb,var(--gold) 14%,transparent)}
   :root[data-campaign]:not([data-campaign="padrao"]) .footer-comissao:hover,
-  :root[data-campaign]:not([data-campaign="padrao"]) .footer-social .insta-link:hover{background:color-mix(in srgb,var(--gold) 22%,transparent)}
-  :root[data-campaign]:not([data-campaign="padrao"]) .social-action{border-color:color-mix(in srgb,var(--gold) 65%,transparent)}
+  :root[data-campaign]:not([data-campaign="padrao"]) .footer-rede .rede-link:hover{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+  :root[data-campaign]:not([data-campaign="padrao"]) .ambulatorio-card{border-color:color-mix(in srgb,var(--gold) 65%,transparent)}
   :root[data-campaign]:not([data-campaign="padrao"]) .role.pending-role h3{border-color:color-mix(in srgb,var(--gold) 80%,transparent)}
   :root[data-campaign]:not([data-campaign="padrao"]) .role.pending-role .photo-placeholder{background:color-mix(in srgb,var(--sky) 14%,transparent)}
   :root[data-campaign]:not([data-campaign="padrao"]) .status-badge.wait{border-color:color-mix(in srgb,var(--gold) 75%,transparent)}
@@ -786,29 +786,31 @@
   .event-soon h3{font-family:"Cormorant Garamond",serif;font-size:1.65rem;font-weight:600;line-height:1.15;margin:0 0 5px;color:var(--navy)}
   :root[data-theme="dark"] .event-soon h3{color:#F5F7FA}
   .event-soon p{margin:0;color:var(--muted)}
-  .social-action{
+  /* cartão da ação social: classes sem a palavra "social" de propósito,
+     porque bloqueadores de anúncios escondem elementos com esse nome */
+  .ambulatorio-card{
     display:grid;grid-template-columns:1.08fr .92fr;overflow:hidden;margin-top:20px;
     background:var(--card);border:1px solid rgba(201,162,39,.65);border-radius:24px;box-shadow:var(--shadow);
     transition:background-color .25s ease,color .25s ease,border-color .25s ease;
   }
-  .social-main{padding:38px}
-  .social-badge{
+  .ambulatorio-main{padding:38px}
+  .ambulatorio-badge{
     display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,162,39,.8);
     background:var(--gold-soft);color:var(--navy);border-radius:999px;
     padding:7px 15px;font-size:.82rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
   }
-  :root[data-theme="dark"] .social-badge{color:var(--gold)}
-  .social-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
-  .social-main h3{font-family:"Cormorant Garamond",serif;font-size:clamp(1.9rem,3.6vw,2.5rem);font-weight:600;line-height:1.12;margin:20px 0 14px;color:var(--navy)}
-  :root[data-theme="dark"] .social-main h3{color:#F5F7FA}
-  .social-main p{color:var(--muted);font-size:1.07rem;margin:0 0 16px;max-width:54ch}
-  .social-main p:last-child{margin-bottom:0}
-  .social-main p strong{color:var(--ink)}
-  .social-side{
+  :root[data-theme="dark"] .ambulatorio-badge{color:var(--gold)}
+  .ambulatorio-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .ambulatorio-main h3{font-family:"Cormorant Garamond",serif;font-size:clamp(1.9rem,3.6vw,2.5rem);font-weight:600;line-height:1.12;margin:20px 0 14px;color:var(--navy)}
+  :root[data-theme="dark"] .ambulatorio-main h3{color:#F5F7FA}
+  .ambulatorio-main p{color:var(--muted);font-size:1.07rem;margin:0 0 16px;max-width:54ch}
+  .ambulatorio-main p:last-child{margin-bottom:0}
+  .ambulatorio-main p strong{color:var(--ink)}
+  .ambulatorio-side{
     background:var(--band);color:#F5F7FA;padding:34px 36px;
     display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
   }
-  .social-side h4{margin:0 0 14px;font-size:1.25rem}
+  .ambulatorio-side h4{margin:0 0 14px;font-size:1.25rem}
   .donation-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;list-style:none}
   .donation-chips li{
     display:inline-flex;align-items:center;gap:9px;
@@ -816,8 +818,8 @@
     color:#F5F7FA;border-radius:999px;padding:10px 18px;font-weight:800;font-size:1.02rem;
   }
   .donation-chips svg{width:20px;height:20px;color:var(--gold);flex:0 0 auto}
-  .social-side p{color:#DCE8F1;margin:0 0 24px;font-size:1.05rem}
-  .social-side .btn svg{width:19px;height:19px;flex:0 0 auto}
+  .ambulatorio-side p{color:#DCE8F1;margin:0 0 24px;font-size:1.05rem}
+  .ambulatorio-side .btn svg{width:19px;height:19px;flex:0 0 auto}
 
   /* ---------- enroll ---------- */
   .enroll-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
@@ -1273,16 +1275,16 @@
   :root[data-theme="dark"] .comissao-section-title{color:#F5F7FA}
   .comissao-section-note{margin:0;color:var(--muted)}
 
-  .insta-link{
+  .rede-link{
     display:inline-flex;align-items:center;gap:9px;font-weight:800;text-decoration:none;
     border-radius:999px;padding:11px 20px;min-height:44px;
   }
-  .insta-link svg{width:19px;height:19px;flex:0 0 auto}
+  .rede-link svg{width:19px;height:19px;flex:0 0 auto}
   .insta-on-dark{color:#F5F7FA;border:1px solid rgba(169,197,211,.7);margin-top:14px;align-self:flex-start}
   .insta-on-dark:hover{background:rgba(169,197,211,.16);color:var(--gold)}
-  .footer-social{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-  .footer-social .insta-link{border:1px solid rgba(201,162,39,.75);color:#F5F7FA}
-  .footer-social .insta-link:hover{background:rgba(201,162,39,.16);color:var(--gold)}
+  .footer-rede{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .footer-rede .rede-link{border:1px solid rgba(201,162,39,.75);color:#F5F7FA}
+  .footer-rede .rede-link:hover{background:rgba(201,162,39,.16);color:var(--gold)}
 
   footer{margin-top:64px;background:var(--band);color:#C9DCEA;border-top:1px solid var(--band-line)}
   .footer-inner{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;padding:30px 0;flex-wrap:wrap}
@@ -1388,10 +1390,10 @@
     .event-details{padding:26px 24px}
     .event-soon{align-items:flex-start;padding:22px}
     .event-soon img{width:58px;height:58px}
-    .social-action{grid-template-columns:1fr;border-radius:20px}
-    .social-main{padding:30px 24px}
-    .social-side{padding:28px 24px}
-    .social-side .btn{width:100%;min-height:52px}
+    .ambulatorio-card{grid-template-columns:1fr;border-radius:20px}
+    .ambulatorio-main{padding:30px 24px}
+    .ambulatorio-side{padding:28px 24px}
+    .ambulatorio-side .btn{width:100%;min-height:52px}
 
     /* inscrições */
     .enroll-period{flex-direction:column;align-items:stretch;gap:18px;padding:24px 20px}
@@ -1405,7 +1407,7 @@
     .step{gap:13px}
     .enroll-card{padding:28px 22px}
     .enroll-card h3{font-size:1.95rem}
-    .enroll-card .btn,.enroll-card .insta-link{width:100%;justify-content:center;min-height:52px}
+    .enroll-card .btn,.enroll-card .rede-link{width:100%;justify-content:center;min-height:52px}
     .pix-key{flex-direction:column;align-items:stretch}
     .pix-key code{text-align:center;font-size:.92rem}
     .copy-pix{width:100%;min-height:50px}
@@ -1413,7 +1415,7 @@
     .contact-help{padding:24px 20px}
     .contact-actions{flex-direction:column}
     .contact-actions .btn{width:100%;min-height:54px}
-    .insta-link{min-height:48px}
+    .rede-link{min-height:48px}
 
     /* área do aluno */
     .aluno-aviso{padding:38px 22px;border-radius:20px}
@@ -1450,8 +1452,8 @@
       flex-direction:column;align-items:flex-start;gap:20px;
       padding:28px 0 calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     }
-    .footer-social{width:100%}
-    .footer-social .insta-link{width:100%;justify-content:center}
+    .footer-rede{width:100%}
+    .footer-rede .rede-link{width:100%;justify-content:center}
     .footer-comissao{width:100%;min-height:52px;padding:12px 4px}
   }
   @media (max-width:380px){
@@ -1792,14 +1794,14 @@
         </div>
       </article>
 
-      <article class="social-action" aria-labelledby="acao-social-titulo">
-        <div class="social-main">
-          <span class="social-badge">Ação social</span>
-          <h3 id="acao-social-titulo">Ação Social: LAPBE e Ambulatório de Saúde Mental</h3>
+      <article class="ambulatorio-card" aria-labelledby="acao-ambulatorio-titulo">
+        <div class="ambulatorio-main">
+          <span class="ambulatorio-badge">Ação social</span>
+          <h3 id="acao-ambulatorio-titulo">Ação Social: LAPBE e Ambulatório de Saúde Mental</h3>
           <p>Em parceria com o <strong>Ambulatório de Saúde Mental de Barretos</strong>, estamos promovendo uma arrecadação voluntária de <strong>água e absorventes</strong> para contribuir com uma iniciativa de acolhimento e assistência a pessoas em situação de vulnerabilidade.</p>
           <p>Cada doação faz a diferença e ajuda a fortalecer essa rede de cuidado. 🤝</p>
         </div>
-        <div class="social-side">
+        <div class="ambulatorio-side">
           <h4>O que doar</h4>
           <ul class="donation-chips">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5s6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 6-11 6-11Z"/></svg>Água</li>
@@ -2017,7 +2019,7 @@
           <p>É simples: preencha o formulário aqui do site, pague o Pix de <strong>R$ 10,00</strong> da aula online escolhida e acompanhe a confirmação na Área do aluno. Para a próxima aula, é só se inscrever de novo.</p>
           <button type="button" class="btn btn-gold" style="align-self:flex-start" id="insc-goto-form">Preencher inscrição agora</button>
           <a class="btn btn-whats" style="align-self:flex-start" href="https://chat.whatsapp.com/BNTxU0sGv2H9WAI61XBCuv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" aria-label="Entrar no grupo de WhatsApp da LAPBE (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>Entrar no grupo de WhatsApp</a>
-          <a class="insta-link insta-on-dark" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Siga a LAPBE: @lapbe.unifeb</a>
+          <a class="rede-link insta-on-dark" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Siga a LAPBE: @lapbe.unifeb</a>
         </div>
       </div>
 
@@ -2398,9 +2400,9 @@
       </div>
     </div>
     <button type="button" class="footer-comissao" data-goto="comissao-area">Área da comissão</button>
-    <div class="footer-social">
+    <div class="footer-rede">
       <p>Estudo, discussão e prática fundamentados na melhor evidência científica disponível.</p>
-      <a class="insta-link" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram&nbsp;@lapbe.unifeb</a>
+      <a class="rede-link" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram&nbsp;@lapbe.unifeb</a>
     </div>
   </div>
 </footer>
