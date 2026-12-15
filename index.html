@@ -1585,15 +1585,14 @@
 </footer>
 
 <script>
-/* Supabase (banco de dados da LAPBE). Preencher após criar o projeto:
-   Project URL e publishable key (Settings > API Keys). A publishable key
-   pode ficar no site; NUNCA coloque aqui a secret/service_role key nem o
-   token do Mercado Pago. Enquanto estiverem vazias, as páginas
-   institucionais funcionam e inscrição/áreas mostram aviso de ativação. */
-const SUPABASE_URL = ""; // ex.: https://SEU-PROJETO.supabase.co
-const SUPABASE_PUBLISHABLE_KEY = ""; // ex.: sb_publishable_...
+// Banco de dados: Supabase. Preencher com a URL do projeto e a chave publishable.
+// A chave publishable pode ficar no site; nunca coloque aqui a chave secret/service_role
+// nem o token do Mercado Pago — esses ficam só no servidor (Edge Function).
+const SUPABASE_URL = "https://phpjrpkbntvkppfchqev.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_PosN4Oey4NvEU4mkl9nooQ_ib0iUJN2";
 const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
-  ? SUPABASE_URL.replace(/\/+$/, "") + "/functions/v1/lapbe-api" : "";
+  ? SUPABASE_URL + "/functions/v1/lapbe-api"
+  : "";
 (function(){
   var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.tabs button[data-tab]'));
   var sidebarTabs = Array.prototype.slice.call(document.querySelectorAll('.sidebar-nav button[data-tab]'));
@@ -1780,7 +1779,11 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
   var alunoPixCache = {};
   var alunoPixTimers = {};
   var alunoToken = null;
-  try { alunoToken = window.sessionStorage.getItem('lapbe-supabase-aluno-token'); } catch(e) {}
+  var alunoRefreshToken = null;
+  try {
+    alunoToken = window.sessionStorage.getItem('lapbe-supabase-aluno-token');
+    alunoRefreshToken = window.sessionStorage.getItem('lapbe-supabase-aluno-refresh');
+  } catch(e) {}
 
   function alunoShowView(view){
     if(alunoAviso) alunoAviso.hidden = view !== 'aviso';
@@ -1819,47 +1822,67 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
   }
   function alunoSaveToken(token, refreshToken){
     alunoToken = token || null;
+    alunoRefreshToken = alunoToken ? (refreshToken || null) : null;
     try {
       if(alunoToken) window.sessionStorage.setItem('lapbe-supabase-aluno-token', alunoToken);
       else window.sessionStorage.removeItem('lapbe-supabase-aluno-token');
-      if(refreshToken) window.sessionStorage.setItem('lapbe-supabase-aluno-refresh', refreshToken);
-      else if(!alunoToken) window.sessionStorage.removeItem('lapbe-supabase-aluno-refresh');
+      if(alunoRefreshToken) window.sessionStorage.setItem('lapbe-supabase-aluno-refresh', alunoRefreshToken);
+      else window.sessionStorage.removeItem('lapbe-supabase-aluno-refresh');
     } catch(e) {}
   }
-  function alunoApi(payload){
+  function alunoApi(payload, isRefreshRetry){
     if(!LAPBE_API_URL){
-      return Promise.resolve({ok:false, error:'As inscrições online estão sendo ativadas no novo banco de dados. Tente de novo em breve ou fale com a comissão nos contatos desta página.'});
-    }
-    function lapbePost(body, token){
-      var h = {'Content-Type':'application/json', 'apikey': SUPABASE_PUBLISHABLE_KEY};
-      if(token) h['Authorization'] = 'Bearer ' + token;
-      return fetch(LAPBE_API_URL, {method:'POST', headers:h, body:JSON.stringify(body)})
-        .then(function(r){ return r.text(); })
-        .then(function(text){
-          try { return JSON.parse(text); }
-          catch(e){ return {ok:false, error:'Resposta inesperada do servidor. Tente de novo em alguns minutos.'}; }
-        });
-    }
-    return lapbePost(payload, payload && payload.token).then(function(data){
-      var expirada = data && !data.ok && /sess[aã]o expirada/i.test(String(data.error || ''));
-      if(!expirada || !payload || !payload.token || payload.action === 'refresh') return data;
-      var refresh = null, chave = null;
-      try {
-        if(window.sessionStorage.getItem('lapbe-supabase-aluno-token') === payload.token){
-          refresh = window.sessionStorage.getItem('lapbe-supabase-aluno-refresh'); chave = 'aluno';
-        } else if(window.sessionStorage.getItem('lapbe-supabase-comissao-token') === payload.token){
-          refresh = window.sessionStorage.getItem('lapbe-supabase-comissao-refresh'); chave = 'comissao';
-        }
-      } catch(e) {}
-      if(!refresh) return data;
-      return lapbePost({action:'refresh', refresh_token:refresh}, null).then(function(renovada){
-        if(!renovada || !renovada.ok || !renovada.token) return data;
-        if(chave === 'aluno') alunoSaveToken(renovada.token, renovada.refresh_token);
-        else comissaoSaveToken(renovada.token, renovada.refresh_token);
-        var retry = {}; Object.keys(payload).forEach(function(k){ retry[k] = payload[k]; });
-        retry.token = renovada.token;
-        return lapbePost(retry, renovada.token);
+      return Promise.resolve({
+        ok: false,
+        error: 'As inscrições e as áreas do aluno e da comissão estão sendo ativadas no novo banco de dados. Volte em breve ou fale com a comissão nos contatos da aba Inscrições.'
       });
+    }
+    var headers = {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_PUBLISHABLE_KEY
+    };
+    if(payload && payload.token) headers['Authorization'] = 'Bearer ' + payload.token;
+    return fetch(LAPBE_API_URL, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(payload)
+    }).then(function(response){
+      return response.text();
+    }).then(function(text){
+      if(!text){
+        return {ok: false, error: 'O servidor respondeu sem dados. Tente de novo em instantes.'};
+      }
+      var data = null;
+      try {
+        data = JSON.parse(text);
+      } catch(e) {}
+      if(!data || typeof data !== 'object'){
+        return {ok: false, error: 'Não foi possível entender a resposta do servidor. Tente de novo em instantes.'};
+      }
+      /* access_token do Supabase expira em ~1h: renova uma vez com o refresh
+         guardado da mesma sessão (aluno ou comissão) e repete a chamada. */
+      if(!isRefreshRetry && payload && payload.token && payload.action !== 'refresh' &&
+         !data.ok && /sessão expir/i.test(String(data.error || ''))){
+        var isAluno = payload.token === alunoToken;
+        var isComissao = !isAluno && payload.token === comissaoToken;
+        var refreshToken = isAluno ? alunoRefreshToken : (isComissao ? comissaoRefreshToken : null);
+        if(refreshToken){
+          return alunoApi({action: 'refresh', refresh_token: refreshToken}, true).then(function(refreshData){
+            if(refreshData && refreshData.ok && refreshData.token){
+              if(isAluno) alunoSaveToken(refreshData.token, refreshData.refresh_token);
+              else comissaoSaveToken(refreshData.token, refreshData.refresh_token);
+              var retryPayload = {};
+              Object.keys(payload).forEach(function(key){ retryPayload[key] = payload[key]; });
+              retryPayload.token = refreshData.token;
+              return alunoApi(retryPayload, true);
+            }
+            return data;
+          }, function(){
+            return data;
+          });
+        }
+      }
+      return data;
     });
   }
   function alunoIsTrue(value){
@@ -2767,7 +2790,11 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
   var comissaoLoaded = false;
   var comissaoAulasConhecidas = [];
   var comissaoToken = null;
-  try { comissaoToken = window.sessionStorage.getItem('lapbe-supabase-comissao-token'); } catch(e) {}
+  var comissaoRefreshToken = null;
+  try {
+    comissaoToken = window.sessionStorage.getItem('lapbe-supabase-comissao-token');
+    comissaoRefreshToken = window.sessionStorage.getItem('lapbe-supabase-comissao-refresh');
+  } catch(e) {}
 
   function comissaoSetError(message){
     if(!comissaoError) return;
@@ -2788,11 +2815,12 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
   }
   function comissaoSaveToken(token, refreshToken){
     comissaoToken = token || null;
+    comissaoRefreshToken = comissaoToken ? (refreshToken || null) : null;
     try {
       if(comissaoToken) window.sessionStorage.setItem('lapbe-supabase-comissao-token', comissaoToken);
       else window.sessionStorage.removeItem('lapbe-supabase-comissao-token');
-      if(refreshToken) window.sessionStorage.setItem('lapbe-supabase-comissao-refresh', refreshToken);
-      else if(!comissaoToken) window.sessionStorage.removeItem('lapbe-supabase-comissao-refresh');
+      if(comissaoRefreshToken) window.sessionStorage.setItem('lapbe-supabase-comissao-refresh', comissaoRefreshToken);
+      else window.sessionStorage.removeItem('lapbe-supabase-comissao-refresh');
     } catch(e) {}
   }
   function comissaoShowView(view){
