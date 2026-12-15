@@ -299,6 +299,34 @@
     border-radius:999px;padding:13px 26px;font-weight:800;cursor:not-allowed;
   }
 
+  .enroll-details{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    overflow:hidden;margin-bottom:24px;box-shadow:var(--shadow);
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .enroll-period{
+    display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    background:var(--band);color:#F5F7FA;padding:28px 30px;border-bottom:1px solid var(--band-line);
+  }
+  .enroll-period .kicker{margin:0 0 6px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+  .enroll-period .period-dates{font-family:"Cormorant Garamond",serif;font-size:clamp(1.7rem,3.4vw,2.3rem);font-weight:600;line-height:1.12;margin:0}
+  .enroll-period .period-note{margin:8px 0 0;color:#DCE8F1;max-width:56ch}
+  .enroll-price{text-align:center;border:1px solid rgba(201,162,39,.75);border-radius:18px;padding:16px 26px;background:rgba(201,162,39,.12)}
+  .enroll-price strong{display:block;font-family:"Cormorant Garamond",serif;font-size:2rem;line-height:1;color:var(--gold)}
+  .enroll-price span{font-size:.88rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#DCE8F1}
+  .fact-list{list-style:none;margin:0;padding:10px 30px 22px;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  .fact-list li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .fact-icon{
+    flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:var(--gold-soft);color:var(--navy);
+  }
+  :root[data-theme="dark"] .fact-icon{color:var(--gold)}
+  .fact-icon svg{width:23px;height:23px}
+  .fact-list h3{margin:2px 0 4px;font-size:1.08rem;color:var(--navy)}
+  :root[data-theme="dark"] .fact-list h3{color:#F5F7FA}
+  .fact-list p{margin:0;color:var(--muted)}
+  .fact-list p strong{color:var(--ink)}
+
   .insta-link{
     display:inline-flex;align-items:center;gap:9px;font-weight:800;text-decoration:none;
     border-radius:999px;padding:11px 20px;min-height:44px;
@@ -337,6 +365,8 @@
     section.block{padding-top:40px}
     .role .body{padding:18px 18px 20px}
     .enroll-card,.steps{padding:26px}
+    .enroll-period{padding:24px 22px}
+    .fact-list{grid-template-columns:1fr;padding:6px 22px 16px}
   }
   @media (max-width:560px){
     .roles{grid-template-columns:1fr}
@@ -574,7 +604,51 @@
       <div class="section-head">
         <div class="rule"></div>
         <h2 id="inscricoes-titulo">Inscrições</h2>
-        <p>Quer fazer parte da LAPBE? A inscrição é feita pelo formulário oficial da liga.</p>
+        <p>Quer fazer parte da LAPBE? As inscrições ficam abertas de 1º de janeiro a 1º de março de 2027 e são feitas pelo formulário oficial da liga.</p>
+      </div>
+
+      <div class="enroll-details">
+        <div class="enroll-period">
+          <div>
+            <p class="kicker">Período de inscrições</p>
+            <p class="period-dates">1º de janeiro a 1º de março de 2027</p>
+            <p class="period-note">A inscrição é por semestre: a cada novo semestre, é preciso se inscrever novamente.</p>
+          </div>
+          <div class="enroll-price">
+            <strong>R$ 10,00</strong>
+            <span>por aula</span>
+          </div>
+        </div>
+        <ul class="fact-list">
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+            <div>
+              <h3>Aulas quinzenais aos sábados</h3>
+              <p>Os encontros da liga acontecem a cada duas semanas, sempre aos sábados.</p>
+            </div>
+          </li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5v-5Z"/></svg></span>
+            <div>
+              <h3>Gravação no Google Classroom</h3>
+              <p>Quem não conseguir assistir à aula ao vivo naquele sábado pode ver a gravação no Google Classroom, onde ela fica disponível por <strong>uma semana</strong>. O valor da aula é devido mesmo em caso de falta.</p>
+            </div>
+          </li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <div>
+              <h3>Informe o e-mail institucional</h3>
+              <p>Na inscrição, é preciso informar o <strong>e-mail institucional</strong>: é por ele que os participantes serão adicionados à turma da LAPBE no Google Classroom.</p>
+            </div>
+          </li>
+          <li>
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m8.8 13.2-1.6 7.3 4.8-2.7 4.8 2.7-1.6-7.3"/></svg></span>
+            <div>
+              <h3>Horas complementares e certificado</h3>
+              <p>A participação na LAPBE vale <strong>horas complementares</strong> e <strong>certificado</strong>.</p>
+            </div>
+          </li>
+        </ul>
       </div>
 
       <div class="enroll-grid">
@@ -591,22 +665,22 @@
             <div class="n">2</div>
             <div>
               <h4>Preencha o formulário</h4>
-              <p>Informe seus dados e conte um pouco sobre o seu interesse em participar da liga.</p>
+              <p>Informe seus dados, incluindo o seu <strong>e-mail institucional</strong> — é por ele que você será adicionado(a) à turma da LAPBE no Google Classroom — e conte um pouco sobre o seu interesse em participar da liga.</p>
             </div>
           </div>
           <div class="step">
             <div class="n">3</div>
             <div>
               <h4>Acompanhe o retorno</h4>
-              <p>A comissão entra em contato com as próximas orientações para quem se inscreveu.</p>
+              <p>A comissão entra em contato com as próximas orientações e adiciona os participantes à turma no Google Classroom pelo e-mail institucional informado na inscrição.</p>
             </div>
           </div>
         </div>
 
         <div class="enroll-card">
-          <span class="status">Inscrições abertas</span>
+          <span class="status">1º de jan. a 1º de mar. de 2027</span>
           <h3>Faça sua inscrição na LAPBE</h3>
-          <p>Preencha o formulário oficial de inscrição e a comissão da LAPBE receberá suas informações para o controle das inscrições.</p>
+          <p>Preencha o formulário oficial de inscrição e a comissão da LAPBE receberá suas informações para o controle das inscrições. Tenha em mãos o seu e-mail institucional: ele é necessário para entrar na turma da liga no Google Classroom.</p>
           <a class="btn btn-gold" style="align-self:flex-start" href="https://docs.google.com/forms/d/e/1FAIpQLScbLUwnh3AWk1aKD0kU9MMSRbvE9C4iC5DZcAD-U-3sovavpg/viewform" target="_blank" rel="noopener">Inscrever-se agora</a>
           <a class="btn btn-whats" style="align-self:flex-start" href="https://chat.whatsapp.com/BNTxU0sGv2H9WAI61XBCuv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" aria-label="Entrar no grupo de WhatsApp da LAPBE (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>Entrar no grupo de WhatsApp</a>
           <a class="insta-link insta-on-dark" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Siga a LAPBE: @lapbe.unifeb</a>
