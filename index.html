@@ -2,12 +2,17 @@
 <html lang="pt-BR" data-theme="light" data-campaign="padrao">
 <head>
 <meta charset="utf-8" />
-<!-- Segurança (CSP): só os scripts/estilos inline deste arquivo (pelos hashes
-     abaixo), imagens do próprio site/data:/blob: (fotos e QR Pix), fontes do
-     Google Fonts e conexão apenas com o Supabase. ATENÇÃO ao editar: se mudar
-     qualquer script ou estilo inline, recalcule os hashes sha256 da CSP,
-     senão o navegador bloqueia o trecho alterado e o site para de funcionar. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zt5JO9w+QS+LBEFXTRef+kmq/QsoL5N29rqC9od2YGM=' 'sha256-4ApVbzFmdPzDC6syRgdjjLVjABNtoBp+qDawmc8T/hk='; style-src https://fonts.googleapis.com 'sha256-S379GVHbCnTY0HTDnSLQOl8ti22VEOJt/0ZwIMWFW5I=' 'sha256-gwAkvMUgY1b6N7HYSruxdjTDE3/AczfE21svUVk3CA8=' 'sha256-mJjQGq/5dUF3qXAu6pswIqPAtLQ/B7wgsYMWeJd0pjc=' 'sha256-yynbEQ4QnVkM76n7zb9FdtoSxxszLECNwu1FEcoGSEM='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src https://fonts.gstatic.com; connect-src https://phpjrpkbntvkppfchqev.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'self'" />
+<!-- Segurança (CSP): scripts e estilos inline deste próprio arquivo, imagens
+     do próprio site/data:/blob: (fotos e QR Pix), fontes do Google Fonts e
+     conexão apenas com o Supabase; todo o resto continua bloqueado
+     (default-src 'none', sem frames, objetos, workers nem base-uri).
+     NÃO usar hashes sha256 de script/estilo aqui: ao exportar/publicar o site
+     (GitHub Pages), as imagens de assets/ são embutidas como data: dentro do
+     CSS/JS, o conteúdo muda, o hash deixa de bater e o navegador bloqueia
+     TODO o CSS e o JS principal (site cru, logo gigante) — foi o bug de
+     16/12/2026. 'unsafe-inline' sem nenhum hash ao lado é o que mantém o
+     site funcionando depois da exportação. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src https://fonts.gstatic.com; connect-src https://phpjrpkbntvkppfchqev.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
