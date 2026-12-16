@@ -7,7 +7,7 @@
      Google Fonts e conexão apenas com o Supabase. ATENÇÃO ao editar: se mudar
      qualquer script ou estilo inline, recalcule os hashes sha256 da CSP,
      senão o navegador bloqueia o trecho alterado e o site para de funcionar. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zt5JO9w+QS+LBEFXTRef+kmq/QsoL5N29rqC9od2YGM=' 'sha256-3eGln/tYUnml16ZzqRfa5tNE90FIXhgj0NnoCmcJccc='; style-src https://fonts.googleapis.com 'sha256-RBRP+cuJ7QaslKPdPTeKs1mATvzs0V33yH0Ei6Lime8=' 'sha256-gwAkvMUgY1b6N7HYSruxdjTDE3/AczfE21svUVk3CA8=' 'sha256-mJjQGq/5dUF3qXAu6pswIqPAtLQ/B7wgsYMWeJd0pjc=' 'sha256-yynbEQ4QnVkM76n7zb9FdtoSxxszLECNwu1FEcoGSEM='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src https://fonts.gstatic.com; connect-src https://phpjrpkbntvkppfchqev.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zt5JO9w+QS+LBEFXTRef+kmq/QsoL5N29rqC9od2YGM=' 'sha256-4ApVbzFmdPzDC6syRgdjjLVjABNtoBp+qDawmc8T/hk='; style-src https://fonts.googleapis.com 'sha256-S379GVHbCnTY0HTDnSLQOl8ti22VEOJt/0ZwIMWFW5I=' 'sha256-gwAkvMUgY1b6N7HYSruxdjTDE3/AczfE21svUVk3CA8=' 'sha256-mJjQGq/5dUF3qXAu6pswIqPAtLQ/B7wgsYMWeJd0pjc=' 'sha256-yynbEQ4QnVkM76n7zb9FdtoSxxszLECNwu1FEcoGSEM='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src https://fonts.gstatic.com; connect-src https://phpjrpkbntvkppfchqev.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -212,7 +212,8 @@
   :root[data-campaign]:not([data-campaign="padrao"]) .footer-comissao{background:color-mix(in srgb,var(--gold) 14%,transparent)}
   :root[data-campaign]:not([data-campaign="padrao"]) .footer-comissao:hover,
   :root[data-campaign]:not([data-campaign="padrao"]) .footer-rede .rede-link:hover{background:color-mix(in srgb,var(--gold) 22%,transparent)}
-  :root[data-campaign]:not([data-campaign="padrao"]) .ambulatorio-card{border-color:color-mix(in srgb,var(--gold) 65%,transparent)}
+  :root[data-campaign]:not([data-campaign="padrao"]) .ambulatorio-card,
+  :root[data-campaign]:not([data-campaign="padrao"]) .apoie-card{border-color:color-mix(in srgb,var(--gold) 65%,transparent)}
   :root[data-campaign]:not([data-campaign="padrao"]) .role.pending-role h3{border-color:color-mix(in srgb,var(--gold) 80%,transparent)}
   :root[data-campaign]:not([data-campaign="padrao"]) .role.pending-role .photo-placeholder{background:color-mix(in srgb,var(--sky) 14%,transparent)}
   :root[data-campaign]:not([data-campaign="padrao"]) .status-badge.wait{border-color:color-mix(in srgb,var(--gold) 75%,transparent)}
@@ -693,6 +694,39 @@
   .pillar h3{margin:0 0 8px;font-size:1.18rem;color:var(--navy)}
   :root[data-theme="dark"] .pillar h3{color:#F5F7FA}
   .pillar p{margin:0;color:var(--muted)}
+
+  /* ---------- apoie a LAPBE (doações voluntárias via Pix) ---------- */
+  .apoie-card{
+    display:grid;grid-template-columns:1.08fr .92fr;overflow:hidden;margin-top:26px;
+    background:var(--card);border:1px solid rgba(201,162,39,.65);border-radius:24px;box-shadow:var(--shadow);
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .apoie-main{padding:38px}
+  .apoie-badge{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,162,39,.8);
+    background:var(--gold-soft);color:var(--navy);border-radius:999px;
+    padding:7px 15px;font-size:.82rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  }
+  :root[data-theme="dark"] .apoie-badge{color:var(--gold)}
+  .apoie-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .apoie-main h3{font-family:"Cormorant Garamond",serif;font-size:clamp(1.9rem,3.6vw,2.5rem);font-weight:600;line-height:1.12;margin:20px 0 14px;color:var(--navy)}
+  :root[data-theme="dark"] .apoie-main h3{color:#F5F7FA}
+  .apoie-main p{color:var(--muted);font-size:1.07rem;margin:0 0 16px;max-width:54ch}
+  .apoie-main p:last-child{margin-bottom:0}
+  .apoie-main p strong{color:var(--ink)}
+  .apoie-side{
+    background:var(--band);color:#F5F7FA;padding:34px 36px;border-left:1px solid var(--band-line);
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  }
+  .apoie-side h4{margin:0 0 8px;font-size:1.25rem}
+  .apoie-side p{color:var(--band-muted);margin:0;font-size:1.02rem}
+  .apoie-side p strong{color:#F5F7FA}
+  .apoie-side .pix-key{margin-top:14px;width:100%}
+  .apoie-side .pix-key code{background:rgba(255,255,255,.12);color:#F5F7FA;border-color:rgba(169,197,211,.55)}
+  .apoie-side .copy-pix{background:var(--gold);color:var(--accent-ink);border-color:transparent}
+  .apoie-side .copy-pix:hover{background:var(--gold);filter:brightness(1.07)}
+  .apoie-side .copy-feedback{color:var(--sky)}
+  .apoie-side .apoie-note{margin-top:16px;font-size:.97rem}
 
   /* ---------- PBE ---------- */
   .pbe-intro{max-width:780px}
@@ -2029,6 +2063,9 @@
     .ambulatorio-card{grid-template-columns:1fr;border-radius:20px}
     .ambulatorio-main{padding:30px 24px}
     .ambulatorio-side{padding:28px 24px}
+    .apoie-card{grid-template-columns:1fr;border-radius:20px}
+    .apoie-main{padding:30px 24px}
+    .apoie-side{padding:28px 24px;border-left:0;border-top:1px solid var(--band-line)}
     .ambulatorio-side .btn{width:100%;min-height:52px}
 
     /* inscrições */
@@ -2253,6 +2290,25 @@
           <p>Refletimos sobre como as evidências orientam decisões éticas e cuidadosas no exercício da psicologia.</p>
         </article>
       </div>
+
+      <article class="apoie-card" aria-labelledby="apoie-titulo">
+        <div class="apoie-main">
+          <span class="apoie-badge">Doações voluntárias</span>
+          <h3 id="apoie-titulo">Apoie a LAPBE</h3>
+          <p>Quem quiser fortalecer a liga pode fazer uma <strong>doação voluntária, de qualquer valor</strong>. As contribuições ajudam a manter as atividades da LAPBE — as aulas, os encontros e as ações que fazemos ao longo do ano.</p>
+          <p>A doação é opcional e separada do pagamento das aulas: <strong>você escolhe o valor livremente</strong>, sem nenhum valor fixo.</p>
+        </div>
+        <div class="apoie-side">
+          <h4>Doe pelo Pix</h4>
+          <p>Chave Pix (recebedora: <strong>Isadora Caroline</strong>):</p>
+          <div class="pix-key">
+            <code id="pix-key-doacao">karolinenandes37@gmail.com</code>
+            <button type="button" class="copy-pix" id="copy-pix-doacao">Copiar chave</button>
+            <span class="copy-feedback" id="copy-feedback-doacao" role="status" aria-live="polite"></span>
+          </div>
+          <p class="apoie-note">Antes de confirmar no aplicativo do seu banco, confira se o nome da recebedora é <strong>Isadora Caroline</strong>.</p>
+        </div>
+      </article>
     </section>
   </div>
 
@@ -2701,9 +2757,9 @@
             <div>
               <h4>Passo 2 — Pague o Pix da aula</h4>
               <p>Logo depois de enviar, pague o Pix de <strong>R$ 10,00</strong> daquela aula: pelo QR Code que aparece aqui no site ou, enquanto o pagamento automático não estiver ativo, pela chave manual abaixo. <strong>Não precisa enviar comprovante.</strong></p>
-              <p style="margin-top:12px"><strong>Chave Pix manual</strong> (favorecida: Priscila A. O. Silva):</p>
+              <p style="margin-top:12px"><strong>Chave Pix manual</strong> (favorecida: Isadora Caroline):</p>
               <div class="pix-key">
-                <code id="pix-key">priscila.aosilva@sou.unifeb.edu.br</code>
+                <code id="pix-key">karolinenandes37@gmail.com</code>
                 <button type="button" class="copy-pix" id="copy-pix">Copiar chave Pix</button>
                 <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
               </div>
@@ -3432,18 +3488,19 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
   }
 
 
-  var copyPixBtn = document.getElementById('copy-pix');
-  var pixKeyEl = document.getElementById('pix-key');
-  var copyFeedback = document.getElementById('copy-feedback');
+  function setupCopyPix(btnId, keyId, feedbackId, label){
+  var copyPixBtn = document.getElementById(btnId);
+  var pixKeyEl = document.getElementById(keyId);
+  var copyFeedback = document.getElementById(feedbackId);
   if(copyPixBtn && pixKeyEl){
     copyPixBtn.addEventListener('click', function(){
       var key = pixKeyEl.textContent.trim();
       function done(ok){
         if(copyFeedback) copyFeedback.textContent = ok ? 'Chave copiada!' : 'Não foi possível copiar. Toque e segure na chave para copiar.';
-        copyPixBtn.textContent = ok ? 'Chave copiada' : 'Copiar chave Pix';
+        copyPixBtn.textContent = ok ? 'Chave copiada' : label;
         window.setTimeout(function(){
           if(copyFeedback) copyFeedback.textContent = '';
-          copyPixBtn.textContent = 'Copiar chave Pix';
+          copyPixBtn.textContent = label;
         }, 3500);
       }
       if(navigator.clipboard && navigator.clipboard.writeText){
@@ -3463,6 +3520,9 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       }
     });
   }
+  }
+  setupCopyPix('copy-pix', 'pix-key', 'copy-feedback', 'Copiar chave Pix');
+  setupCopyPix('copy-pix-doacao', 'pix-key-doacao', 'copy-feedback-doacao', 'Copiar chave');
 
   var themeToggles = Array.prototype.slice.call(document.querySelectorAll('.theme-toggle'));
   function applyTheme(theme, save){
@@ -6346,10 +6406,10 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       var manual = el('div', 'insc-manual-pix');
       var statusP = el('p');
       statusP.appendChild(el('strong', null, 'Status: aguardando verificação da comissão. '));
-      statusP.appendChild(document.createTextNode('Faça o Pix manual de ' + alunoFormatValor(valor) + ' para a chave abaixo (favorecida: Priscila A. O. Silva), confira o nome antes de confirmar e não precisa enviar comprovante: a comissão verifica e marca “tudo certo” para você.'));
+      statusP.appendChild(document.createTextNode('Faça o Pix manual de ' + alunoFormatValor(valor) + ' para a chave abaixo (favorecida: Isadora Caroline), confira o nome antes de confirmar e não precisa enviar comprovante: a comissão verifica e marca “tudo certo” para você.'));
       manual.appendChild(statusP);
       var keyRow = el('div', 'pix-key');
-      var keyCode = el('code', null, 'priscila.aosilva@sou.unifeb.edu.br');
+      var keyCode = el('code', null, 'karolinenandes37@gmail.com');
       keyRow.appendChild(keyCode);
       var keyBtn = el('button', 'copy-pix', 'Copiar chave Pix');
       keyBtn.type = 'button';
@@ -6357,7 +6417,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       keyFeedback.setAttribute('role', 'status');
       keyFeedback.setAttribute('aria-live', 'polite');
       keyBtn.addEventListener('click', function(){
-        copyText('priscila.aosilva@sou.unifeb.edu.br', function(ok){
+        copyText('karolinenandes37@gmail.com', function(ok){
           keyFeedback.textContent = ok ? 'Chave copiada!' : 'Não foi possível copiar. Toque e segure na chave para copiar.';
           keyBtn.textContent = ok ? 'Chave copiada' : 'Copiar chave Pix';
           window.setTimeout(function(){
