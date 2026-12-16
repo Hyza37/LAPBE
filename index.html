@@ -2,8 +2,15 @@
 <html lang="pt-BR" data-theme="light" data-campaign="padrao">
 <head>
 <meta charset="utf-8" />
+<!-- Segurança (CSP): só os scripts/estilos inline deste arquivo (pelos hashes
+     abaixo), imagens do próprio site/data:/blob: (fotos e QR Pix), fontes do
+     Google Fonts e conexão apenas com o Supabase. ATENÇÃO ao editar: se mudar
+     qualquer script ou estilo inline, recalcule os hashes sha256 da CSP,
+     senão o navegador bloqueia o trecho alterado e o site para de funcionar. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zt5JO9w+QS+LBEFXTRef+kmq/QsoL5N29rqC9od2YGM=' 'sha256-3eGln/tYUnml16ZzqRfa5tNE90FIXhgj0NnoCmcJccc='; style-src https://fonts.googleapis.com 'sha256-RBRP+cuJ7QaslKPdPTeKs1mATvzs0V33yH0Ei6Lime8=' 'sha256-gwAkvMUgY1b6N7HYSruxdjTDE3/AczfE21svUVk3CA8=' 'sha256-mJjQGq/5dUF3qXAu6pswIqPAtLQ/B7wgsYMWeJd0pjc=' 'sha256-yynbEQ4QnVkM76n7zb9FdtoSxxszLECNwu1FEcoGSEM='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src https://fonts.gstatic.com; connect-src https://phpjrpkbntvkppfchqev.supabase.co https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'self'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <script>
 (function(){
   var theme = null;
@@ -2209,9 +2216,9 @@
           <p class="lead">A LAPBE é um espaço de estudo e troca para quem quer compreender a psicologia a partir da ciência: ler, questionar e discutir o que as evidências realmente dizem sobre a prática psicológica. <strong>As aulas são online, quinzenais e aos sábados.</strong></p>
           <div class="hero-actions">
             <button type="button" class="btn btn-gold" data-goto="inscricoes">Quero me inscrever</button>
-            <a class="btn btn-whats" href="https://chat.whatsapp.com/BNTxU0sGv2H9WAI61XBCuv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" aria-label="Entrar no grupo de WhatsApp da LAPBE (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>Entrar no grupo de WhatsApp</a>
+            <a class="btn btn-whats" href="https://chat.whatsapp.com/BNTxU0sGv2H9WAI61XBCuv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo de WhatsApp da LAPBE (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>Entrar no grupo de WhatsApp</a>
             <button class="btn btn-ghost" data-goto="liga">Conhecer a liga</button>
-            <a class="btn btn-ghost" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><span style="display:inline-flex;width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>@lapbe.unifeb</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><span style="display:inline-flex;width:19px;height:19px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>@lapbe.unifeb</a>
           </div>
         </div>
         <div class="hero-logo">
@@ -2262,7 +2269,7 @@
           <p class="official-lead">Conheça a LAPBE!</p>
           <p>A Liga Acadêmica de Psicologia Baseada em Evidências da UNIFEB nasce com o propósito de aproximar a ciência da prática psicológica, incentivando uma formação crítica, atualizada e comprometida com uma atuação profissional humanizada.</p>
           <p>Por meio de ensino, pesquisa, extensão, discussões, eventos científicos e divulgação do conhecimento psicológico, buscamos criar um espaço de aprendizado, troca e desenvolvimento acadêmico.</p>
-          <p class="source">Texto oficial do post de apresentação da LAPBE no Instagram: <a href="https://www.instagram.com/p/DfmN65aFpTX/?avpt=MWRhOXBua2VtaHZiOA==" target="_blank" rel="noopener">@lapbe.unifeb</a>.</p>
+          <p class="source">Texto oficial do post de apresentação da LAPBE no Instagram: <a href="https://www.instagram.com/p/DfmN65aFpTX/?avpt=MWRhOXBua2VtaHZiOA==" target="_blank" rel="noopener noreferrer">@lapbe.unifeb</a>.</p>
         </div>
         <aside class="quote-card">
           <span class="mark">“</span>
@@ -2314,7 +2321,7 @@
         <p class="pbe-converge">Integrados, os três pilares orientam decisões e intervenções para um atendimento <strong>mais seguro, ético, eficaz e individualizado</strong>.</p>
       </div>
 
-      <p class="pbe-source">Conteúdo do post da LAPBE no Instagram: <a href="https://www.instagram.com/p/DfrXdDXltxq/" target="_blank" rel="noopener">veja o post original em @lapbe.unifeb</a>.</p>
+      <p class="pbe-source">Conteúdo do post da LAPBE no Instagram: <a href="https://www.instagram.com/p/DfrXdDXltxq/" target="_blank" rel="noopener noreferrer">veja o post original em @lapbe.unifeb</a>.</p>
     </section>
   </div>
 
@@ -2471,7 +2478,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 12C19.5 16.4 12 21 12 21Z"/></svg>Absorventes</li>
           </ul>
           <p>Para participar, procure um dos membros da comissão e faça sua contribuição!</p>
-          <a class="btn btn-gold" href="https://www.instagram.com/p/DfhSj-OFsvY/" target="_blank" rel="noopener" aria-label="Ver a publicação da ação social no Instagram da LAPBE, @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Ver no Instagram @lapbe.unifeb</a>
+          <a class="btn btn-gold" href="https://www.instagram.com/p/DfhSj-OFsvY/" target="_blank" rel="noopener noreferrer" aria-label="Ver a publicação da ação social no Instagram da LAPBE, @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Ver no Instagram @lapbe.unifeb</a>
         </div>
       </article>
 
@@ -2599,7 +2606,7 @@
         <h3>Inscreva-se aqui no site</h3>
         <p class="aluno-intro">Preencha seus dados e a aula online desejada. Depois de enviar, você paga o Pix de <strong>R$ 10,00</strong> daquela aula e acompanha a confirmação na Área do aluno — sem formulário externo e sem enviar comprovante.</p>
         <p class="aluno-error" id="insc-error" role="alert" hidden></p>
-        <form class="aluno-form" id="insc-form" novalidate>
+        <form method="post" class="aluno-form" id="insc-form" novalidate>
           <div class="form-grid">
             <div class="field field-wide">
               <label for="insc-nome">Nome completo</label>
@@ -2717,8 +2724,8 @@
           <h3>Faça sua inscrição na LAPBE</h3>
           <p>É simples: escolha uma das próximas aulas (até <strong>12 horas antes</strong> do início), preencha o formulário aqui do site, pague o Pix de <strong>R$ 10,00</strong> daquela aula e acompanhe a confirmação na Área do aluno. Para a próxima aula, é só se inscrever de novo.</p>
           <button type="button" class="btn btn-gold" style="align-self:flex-start" id="insc-goto-form">Preencher inscrição agora</button>
-          <a class="btn btn-whats" style="align-self:flex-start" href="https://chat.whatsapp.com/BNTxU0sGv2H9WAI61XBCuv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" aria-label="Entrar no grupo de WhatsApp da LAPBE (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>Entrar no grupo de WhatsApp</a>
-          <a class="rede-link insta-on-dark" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Siga a LAPBE: @lapbe.unifeb</a>
+          <a class="btn btn-whats" style="align-self:flex-start" href="https://chat.whatsapp.com/BNTxU0sGv2H9WAI61XBCuv?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Entrar no grupo de WhatsApp da LAPBE (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>Entrar no grupo de WhatsApp</a>
+          <a class="rede-link insta-on-dark" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Siga a LAPBE: @lapbe.unifeb</a>
         </div>
       </div>
 
@@ -2726,11 +2733,11 @@
         <h3>Dúvidas sobre a inscrição?</h3>
         <p>Fale com a comissão da LAPBE pelo WhatsApp. Toque em um dos números para abrir a conversa:</p>
         <div class="contact-actions">
-          <a class="btn btn-whats" href="https://wa.me/5517991100863" target="_blank" rel="noopener" aria-label="Falar com a LAPBE no WhatsApp pelo número (17) 99110-0863 (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>WhatsApp (17) 99110-0863</a>
-          <a class="btn btn-whats" href="https://wa.me/5517992245443" target="_blank" rel="noopener" aria-label="Falar com a LAPBE no WhatsApp pelo número (17) 99224-5443 (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>WhatsApp (17) 99224-5443</a>
+          <a class="btn btn-whats" href="https://wa.me/5517991100863" target="_blank" rel="noopener noreferrer" aria-label="Falar com a LAPBE no WhatsApp pelo número (17) 99110-0863 (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>WhatsApp (17) 99110-0863</a>
+          <a class="btn btn-whats" href="https://wa.me/5517992245443" target="_blank" rel="noopener noreferrer" aria-label="Falar com a LAPBE no WhatsApp pelo número (17) 99224-5443 (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c.6 1.2 1.5 2 2.7 2.6l.6-.5c.2-.1.4-.2.6-.1l1.7.7c.3.1.4.3.4.5v.6c0 .3-.2.6-.5.8-2.9 1.3-8.4-3.6-7.5-7.4Z" fill="currentColor" stroke="none"/></svg>WhatsApp (17) 99224-5443</a>
         </div>
       </div>
-      <p class="reserve-link">A inscrição oficial é aqui pelo site. Se algo não funcionar, fale com a comissão nos números acima ou use o <a href="https://docs.google.com/forms/d/e/1FAIpQLSeb2gFJ7ceRE0PizFjBKAZ5uibQbXVUipfJLGjsPKjUpCbA9g/viewform" target="_blank" rel="noopener">formulário reserva</a>.</p>
+      <p class="reserve-link">A inscrição oficial é aqui pelo site. Se algo não funcionar, fale com a comissão nos números acima ou use o <a href="https://docs.google.com/forms/d/e/1FAIpQLSeb2gFJ7ceRE0PizFjBKAZ5uibQbXVUipfJLGjsPKjUpCbA9g/viewform" target="_blank" rel="noopener noreferrer">formulário reserva</a>.</p>
     </section>
   </div>
 
@@ -2756,7 +2763,7 @@
         </div>
 
         <div class="aluno-card" id="aluno-auth" hidden>
-          <form class="aluno-form" id="aluno-login-form" novalidate>
+          <form method="post" class="aluno-form" id="aluno-login-form" novalidate>
             <h3>Entrar</h3>
             <p class="aluno-intro">Use o RA da sua inscrição e a senha que você criou no primeiro acesso.</p>
             <div class="field">
@@ -2766,7 +2773,7 @@
             </div>
             <div class="field">
               <label for="aluno-login-senha">Senha</label>
-              <input id="aluno-login-senha" name="password" type="password" autocomplete="current-password" required />
+              <input id="aluno-login-senha" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required />
             </div>
             <button type="submit" class="btn btn-gold aluno-submit" id="aluno-login-btn">Entrar</button>
             <p class="aluno-switch">Ainda não criou a sua senha?
@@ -2774,7 +2781,7 @@
             </p>
           </form>
 
-          <form class="aluno-form" id="aluno-register-form" novalidate hidden>
+          <form method="post" class="aluno-form" id="aluno-register-form" novalidate hidden>
             <h3>Primeiro acesso: criar senha</h3>
             <p class="aluno-intro">Use o RA e o e-mail institucional da sua inscrição. Você só consegue criar a senha se já tiver uma inscrição.</p>
             <div class="field">
@@ -2788,12 +2795,12 @@
             </div>
             <div class="field">
               <label for="aluno-register-senha">Criar senha</label>
-              <input id="aluno-register-senha" name="password" type="password" autocomplete="new-password" minlength="6" required aria-describedby="aluno-register-senha-hint" />
-              <p class="field-hint" id="aluno-register-senha-hint">A senha precisa ter pelo menos 6 caracteres.</p>
+              <input id="aluno-register-senha" name="password" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" minlength="8" required aria-describedby="aluno-register-senha-hint" />
+              <p class="field-hint" id="aluno-register-senha-hint">Use pelo menos 8 caracteres, com letras e números. Não use a mesma senha de outros sites.</p>
             </div>
             <div class="field">
               <label for="aluno-register-confirmar">Confirmar senha</label>
-              <input id="aluno-register-confirmar" name="password-confirm" type="password" autocomplete="new-password" minlength="6" required />
+              <input id="aluno-register-confirmar" name="password-confirm" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" minlength="8" required />
             </div>
             <button type="submit" class="btn btn-gold aluno-submit" id="aluno-register-btn">Criar senha</button>
             <p class="aluno-switch">Já criou a sua senha?
@@ -2872,7 +2879,7 @@
         <p class="aluno-loading" id="comissao-loading" role="status" aria-live="polite" hidden></p>
 
         <div class="aluno-card" id="comissao-auth">
-          <form class="aluno-form" id="comissao-login-form" novalidate>
+          <form method="post" class="aluno-form" id="comissao-login-form" novalidate>
             <h3>Entrar</h3>
             <p class="aluno-intro">Use o usuário ou e-mail e a senha da sua conta da comissão.</p>
             <div class="field">
@@ -2881,7 +2888,7 @@
             </div>
             <div class="field">
               <label for="comissao-login-senha">Senha</label>
-              <input id="comissao-login-senha" name="password" type="password" autocomplete="current-password" required />
+              <input id="comissao-login-senha" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required />
             </div>
             <button type="submit" class="btn btn-gold aluno-submit" id="comissao-login-btn">Entrar</button>
             <p class="aluno-switch">Ainda não tem conta da comissão?
@@ -2889,7 +2896,7 @@
             </p>
           </form>
 
-          <form class="aluno-form" id="comissao-setup-form" novalidate hidden>
+          <form method="post" class="aluno-form" id="comissao-setup-form" novalidate hidden>
             <h3>Primeiro acesso: criar conta da comissão</h3>
             <p class="aluno-intro">Para criar sua conta, informe o código de ativação da comissão. Ele não fica guardado no site.</p>
             <div class="field">
@@ -2920,16 +2927,16 @@
             </div>
             <div class="field">
               <label for="comissao-setup-codigo">Código de ativação da comissão</label>
-              <input id="comissao-setup-codigo" name="setupCode" type="password" autocomplete="off" required />
+              <input id="comissao-setup-codigo" name="setupCode" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required />
             </div>
             <div class="field">
               <label for="comissao-setup-senha">Criar senha</label>
-              <input id="comissao-setup-senha" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="comissao-setup-senha-hint" />
-              <p class="field-hint" id="comissao-setup-senha-hint">A senha precisa ter pelo menos 8 caracteres.</p>
+              <input id="comissao-setup-senha" name="password" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" minlength="8" required aria-describedby="comissao-setup-senha-hint" />
+              <p class="field-hint" id="comissao-setup-senha-hint">Use pelo menos 8 caracteres, com letras e números. Não use a mesma senha de outros sites.</p>
             </div>
             <div class="field">
               <label for="comissao-setup-confirmar">Confirmar senha</label>
-              <input id="comissao-setup-confirmar" name="password-confirm" type="password" autocomplete="new-password" minlength="8" required />
+              <input id="comissao-setup-confirmar" name="password-confirm" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false" minlength="8" required />
             </div>
             <button type="submit" class="btn btn-gold aluno-submit" id="comissao-setup-btn">Criar conta</button>
             <p class="aluno-switch">Já tem conta?
@@ -3036,7 +3043,7 @@
           <div class="comissao-tools" id="calendario-aulas">
             <h3>Calendário de aulas</h3>
             <p class="tools-note">Cadastre manualmente cada sábado em que haverá aula. Não precisa ser de 15 em 15 dias certinho: se a professora não puder em algum sábado, é só <strong>pular aquele sábado</strong> e cadastrar o próximo. A primeira aula é quando vocês cadastrarem — não há data fixa. As inscrições de cada aula ficam abertas o ano todo e <strong>fecham sozinhas 12 horas antes</strong> do início; depois disso, os alunos só conseguem se inscrever para a próxima aula. O semestre de cada aula (para frequência e certificado) é definido pela data dela. As horas complementares do certificado <strong>não são a soma da duração das aulas</strong>: quem define a quantidade é a coordenação, ao fim de cada semestre, na seção Certificados aqui embaixo.</p>
-            <form class="aluno-form" id="calendario-form" novalidate>
+            <form method="post" class="aluno-form" id="calendario-form" novalidate>
               <div class="form-grid">
                 <div class="field field-wide">
                   <label for="calendario-titulo">Título / tema da aula</label>
@@ -3071,7 +3078,7 @@
           <div class="comissao-tools" id="certificados-comissao">
             <h3>Certificados</h3>
             <p class="tools-note">No fim de cada semestre, a <strong>professora orientadora define quantas horas complementares</strong> o semestre vale — não é a soma da duração das aulas. Informe as horas, escolha o semestre e libere: os alunos com <strong>frequência mínima de 75%</strong> passam a baixar o certificado em PDF na Área do aluno, já com essa carga horária. Se precisar corrigir, ajuste as horas e libere de novo, ou bloqueie para o botão sumir da Área do aluno.</p>
-            <form class="aluno-form" id="certificados-form" novalidate>
+            <form method="post" class="aluno-form" id="certificados-form" novalidate>
               <div class="form-grid">
                 <div class="field">
                   <label for="certificados-semestre">Semestre</label>
@@ -3097,7 +3104,7 @@
           <div class="comissao-tools" id="relatorio-semestre">
             <h3>Relatório do semestre</h3>
             <p class="tools-note">Resumo do semestre para a comissão: aulas, alunos, inscrições, valores recebidos e pendentes, frequência média e quem está elegível ao certificado (75% de frequência, sem contar falta justificada). Dá para exportar a lista de alunos em CSV e imprimir/salvar em PDF. Esses dados ficam só aqui, na área da comissão — nada disso aparece para alunos ou visitantes.</p>
-            <form class="aluno-form" id="relatorio-form" novalidate>
+            <form method="post" class="aluno-form" id="relatorio-form" novalidate>
               <div class="form-grid">
                 <div class="field">
                   <label for="relatorio-semestre-select">Semestre</label>
@@ -3169,7 +3176,7 @@
               </div>
               <p class="comissao-feedback" id="comissao-email-feedback" role="status" aria-live="polite"></p>
             </div>
-            <form class="aluno-form" id="comissao-link-form" novalidate>
+            <form method="post" class="aluno-form" id="comissao-link-form" novalidate>
               <div class="form-grid">
                 <div class="field">
                   <label for="comissao-link-aula">Aula</label>
@@ -3196,7 +3203,7 @@
           <div class="comissao-tools">
             <h3>Presença: importar lista da aula</h3>
             <p class="tools-note">Depois da aula, cole os e-mails institucionais de quem entrou no Meet (um por linha ou separados por vírgula). O sistema cruza com as inscrições da aula e mostra quem ficou presente, quem ficou ausente e quais e-mails não foram encontrados. Quem justificou a ausência aparece como <strong>falta justificada</strong> e não conta na frequência nem para o desligamento; 3 faltas seguidas sem justificativa desligam o aluno e bloqueiam novas inscrições até a comissão liberar. Você também pode marcar presença um a um nos cartões das inscrições, mais abaixo.</p>
-            <form class="aluno-form" id="comissao-import-form" novalidate>
+            <form method="post" class="aluno-form" id="comissao-import-form" novalidate>
               <div class="field">
                 <label for="comissao-import-aula">Aula</label>
                 <input id="comissao-import-aula" type="text" autocomplete="off" list="comissao-aulas-datalist" placeholder="Exatamente como está na inscrição" required />
@@ -3212,7 +3219,7 @@
           </div>
 
           <div class="comissao-filters">
-            <form class="aluno-form" id="comissao-filter-form" novalidate>
+            <form method="post" class="aluno-form" id="comissao-filter-form" novalidate>
               <div class="form-grid">
                 <div class="field field-wide">
                   <label for="comissao-busca">Buscar por nome, RA ou aula</label>
@@ -3273,7 +3280,7 @@
     <button type="button" class="footer-comissao" data-goto="comissao-area">Área da comissão</button>
     <div class="footer-rede">
       <p>Estudo, discussão e prática fundamentados na melhor evidência científica disponível.</p>
-      <a class="rede-link" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram&nbsp;@lapbe.unifeb</a>
+      <a class="rede-link" href="https://www.instagram.com/lapbe.unifeb/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da LAPBE: @lapbe.unifeb (abre em nova aba)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram&nbsp;@lapbe.unifeb</a>
     </div>
   </div>
 </footer>
@@ -3556,9 +3563,11 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       alunoLoading.hidden = !loading;
     }
   }
-  function alunoSaveToken(token, refreshToken){
+  function alunoSaveToken(token, refreshToken, manterPrazoInatividade){
     alunoToken = token || null;
     alunoRefreshToken = alunoToken ? (refreshToken || null) : null;
+    if(alunoToken){ if(!manterPrazoInatividade) lapbeInatividadeIniciar('aluno'); }
+    else lapbeInatividadeParar('aluno');
     try {
       if(alunoToken) window.sessionStorage.setItem('lapbe-supabase-aluno-token', alunoToken);
       else window.sessionStorage.removeItem('lapbe-supabase-aluno-token');
@@ -3605,8 +3614,9 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
         if(refreshToken){
           return alunoApi({action: 'refresh', refresh_token: refreshToken}, true).then(function(refreshData){
             if(refreshData && refreshData.ok && refreshData.token){
-              if(isAluno) alunoSaveToken(refreshData.token, refreshData.refresh_token);
-              else comissaoSaveToken(refreshData.token, refreshData.refresh_token);
+              /* renovação automática não conta como atividade do usuário */
+              if(isAluno) alunoSaveToken(refreshData.token, refreshData.refresh_token, true);
+              else comissaoSaveToken(refreshData.token, refreshData.refresh_token, true);
               var retryPayload = {};
               Object.keys(payload).forEach(function(key){ retryPayload[key] = payload[key]; });
               retryPayload.token = refreshData.token;
@@ -3666,12 +3676,200 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       return quando.toLocaleString('pt-BR');
     }
   }
+  /* ---------- segurança: URLs, QR, senha e CSV ----------
+     Todo conteúdo vindo do servidor/usuário é exibido com textContent
+     (nunca innerHTML com dados); links só abrem se forem https de verdade,
+     sem usuário/senha embutidos (ex.: meet.google.com@site-falso) e, para
+     Meet/pagamento, só nos domínios esperados. */
+  function lapbeUrlHttpsSegura(value, dominiosPermitidos){
+    if(!value) return '';
+    var texto = String(value).trim().split(/\s+/)[0];
+    var url = null;
+    try { url = new URL(texto); } catch(e) { return ''; }
+    if(url.protocol !== 'https:' || url.username || url.password) return '';
+    if(dominiosPermitidos && dominiosPermitidos.length){
+      var host = url.hostname.toLowerCase();
+      var permitido = dominiosPermitidos.some(function(dominio){
+        return host === dominio || host.slice(-(dominio.length + 1)) === '.' + dominio;
+      });
+      if(!permitido) return '';
+    }
+    return url.href;
+  }
   function lapbeLinkSeguro(value){
     if(!value) return '';
     var link = String(value).trim().split(/\s+/)[0];
     if(/^meet\.google\.com\//i.test(link)) link = 'https://' + link;
-    return /^https:\/\//i.test(link) ? link : '';
+    return lapbeUrlHttpsSegura(link, ['meet.google.com']);
   }
+  function lapbeLinkPagamentoSeguro(value){
+    return lapbeUrlHttpsSegura(value,
+      ['mercadopago.com.br', 'mercadopago.com', 'mercadolivre.com.br']);
+  }
+  function lapbeLinkExternoSeguro(value){
+    return lapbeUrlHttpsSegura(value, null);
+  }
+  /* QR Code Pix: só imagem raster em base64 (nunca SVG/HTML vindo do servidor) */
+  function lapbeQrSeguro(value){
+    if(!value) return '';
+    var texto = String(value).trim();
+    if(texto.length > 2000000) return '';
+    if(/^data:image\/(png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=\s]+$/.test(texto)){
+      return texto.replace(/\s/g, '');
+    }
+    if(/^[A-Za-z0-9+/=\s]+$/.test(texto)){
+      return 'data:image/png;base64,' + texto.replace(/\s/g, '');
+    }
+    return '';
+  }
+  function lapbeSenhaForte(senha){
+    return typeof senha === 'string' && senha.length >= 8 &&
+      /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(senha) && /\d/.test(senha);
+  }
+  /* CSV injection: célula que começa com = + - @ (mesmo após espaços ou
+     aspas) vira texto ao ganhar um apóstrofo na frente, para a planilha
+     não executá-la como fórmula. Vale também para o CSV gerado no servidor. */
+  function lapbeCsvSeguro(csv){
+    var texto = String(csv === null || csv === undefined ? '' : csv);
+    var saida = '';
+    var dentroAspas = false;
+    var inicioCelula = true;
+    for(var i = 0; i < texto.length; i++){
+      var ch = texto.charAt(i);
+      if(inicioCelula && !dentroAspas && ch === '"'){
+        dentroAspas = true;
+        saida += ch;
+        continue;
+      }
+      if(dentroAspas && ch === '"'){
+        if(texto.charAt(i + 1) === '"'){ saida += '""'; i++; continue; }
+        dentroAspas = false;
+        inicioCelula = false;
+        saida += ch;
+        continue;
+      }
+      if(inicioCelula){
+        if(/^[ \t]*[=+\-@\t\r]/.test(texto.slice(i, i + 24))) saida += "'";
+        inicioCelula = false;
+      }
+      saida += ch;
+      if(!dentroAspas && (ch === ';' || ch === ',' || ch === '\n' || ch === '\r')){
+        inicioCelula = true;
+      }
+    }
+    return saida;
+  }
+  function lapbeNomeArquivoSeguro(nome, padrao){
+    var limpo = String(nome || '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '-').trim();
+    if(!limpo) limpo = padrao;
+    if(!/\.csv$/i.test(limpo)) limpo += '.csv';
+    return limpo.slice(0, 120);
+  }
+
+  /* ---------- sessão: encerramento por inatividade ----------
+     Comissão: 15 minutos sem uso; aluno: 30 minutos. Um aviso aparece
+     1 minuto antes, com botão para continuar conectado. Os tokens ficam
+     só no sessionStorage (somem ao fechar a aba) e, ao sair/expirar, os
+     dados sensíveis são apagados da tela (ver alunoEncerrarSessao e
+     comissaoLimparDadosSensiveis). */
+  var lapbeInatividade = {
+    aluno: {limiteMs: 30 * 60 * 1000, rotulo: 'da Área do aluno', ativo: false, avisado: false, avisoTimer: null, expiraTimer: null},
+    comissao: {limiteMs: 15 * 60 * 1000, rotulo: 'da área da comissão', ativo: false, avisado: false, avisoTimer: null, expiraTimer: null}
+  };
+  var lapbeAvisoSessaoEl = null;
+  var lapbeAvisoSessaoTimer = null;
+  function lapbeEsconderAvisoSessao(){
+    if(lapbeAvisoSessaoTimer){ window.clearTimeout(lapbeAvisoSessaoTimer); lapbeAvisoSessaoTimer = null; }
+    if(lapbeAvisoSessaoEl) lapbeAvisoSessaoEl.hidden = true;
+  }
+  function lapbeMostrarAvisoSessao(mensagem, textoBotao, aoClicar, sumirEmMs){
+    if(!lapbeAvisoSessaoEl){
+      lapbeAvisoSessaoEl = document.createElement('div');
+      lapbeAvisoSessaoEl.setAttribute('role', 'alert');
+      lapbeAvisoSessaoEl.style.cssText =
+        'position:fixed;left:50%;transform:translateX(-50%);z-index:9999;' +
+        'bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px), 16px);' +
+        'width:min(92vw,480px);box-sizing:border-box;padding:16px 18px;border-radius:14px;' +
+        'background:#163A5C;color:#F5F7FA;border:2px solid #C9A227;' +
+        'box-shadow:0 18px 44px rgba(0,0,0,.35);font:600 16px/1.45 "Source Sans 3",sans-serif;' +
+        'display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between';
+      var texto = document.createElement('span');
+      texto.style.cssText = 'flex:1 1 240px';
+      var botao = document.createElement('button');
+      botao.type = 'button';
+      botao.style.cssText =
+        'min-height:48px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;' +
+        'background:#C9A227;color:#163A5C;font:800 16px "Source Sans 3",sans-serif';
+      lapbeAvisoSessaoEl.appendChild(texto);
+      lapbeAvisoSessaoEl.appendChild(botao);
+      document.body.appendChild(lapbeAvisoSessaoEl);
+    }
+    var textoEl = lapbeAvisoSessaoEl.querySelector('span');
+    var botaoEl = lapbeAvisoSessaoEl.querySelector('button');
+    textoEl.textContent = mensagem;
+    botaoEl.textContent = textoBotao;
+    botaoEl.onclick = function(){ lapbeEsconderAvisoSessao(); if(aoClicar) aoClicar(); };
+    lapbeAvisoSessaoEl.hidden = false;
+    if(lapbeAvisoSessaoTimer) window.clearTimeout(lapbeAvisoSessaoTimer);
+    lapbeAvisoSessaoTimer = sumirEmMs
+      ? window.setTimeout(lapbeEsconderAvisoSessao, sumirEmMs) : null;
+  }
+  function lapbeInatividadeAgendar(tipo){
+    var estado = lapbeInatividade[tipo];
+    if(estado.avisoTimer) window.clearTimeout(estado.avisoTimer);
+    if(estado.expiraTimer) window.clearTimeout(estado.expiraTimer);
+    estado.avisado = false;
+    estado.avisoTimer = window.setTimeout(function(){
+      estado.avisado = true;
+      lapbeMostrarAvisoSessao(
+        'Sua sessão ' + estado.rotulo + ' vai expirar em 1 minuto por inatividade. ' +
+        'Toque em “Continuar conectado” para seguir usando.',
+        'Continuar conectado',
+        function(){ lapbeInatividadeReiniciar(tipo); },
+        null);
+    }, Math.max(0, estado.limiteMs - 60 * 1000));
+    estado.expiraTimer = window.setTimeout(function(){
+      lapbeInatividadeParar(tipo);
+      lapbeMostrarAvisoSessao(
+        'Sua sessão ' + estado.rotulo + ' foi encerrada por inatividade, ' +
+        'para proteger os seus dados. Entre de novo quando quiser.',
+        'Entendi', null, 15000);
+      if(tipo === 'aluno') alunoEncerrarSessao(
+        'Sua sessão foi encerrada por inatividade. Entre de novo com o seu RA e a sua senha.', false);
+      else comissaoSessionExpired(
+        'Sua sessão foi encerrada por inatividade. Entre de novo na área da comissão.');
+    }, estado.limiteMs);
+  }
+  function lapbeInatividadeIniciar(tipo){
+    var estado = lapbeInatividade[tipo];
+    estado.ativo = true;
+    lapbeInatividadeAgendar(tipo);
+  }
+  function lapbeInatividadeReiniciar(tipo){
+    var estado = lapbeInatividade[tipo];
+    if(!estado.ativo) return;
+    if(estado.avisado) lapbeEsconderAvisoSessao();
+    lapbeInatividadeAgendar(tipo);
+  }
+  function lapbeInatividadeParar(tipo){
+    var estado = lapbeInatividade[tipo];
+    estado.ativo = false;
+    estado.avisado = false;
+    if(estado.avisoTimer){ window.clearTimeout(estado.avisoTimer); estado.avisoTimer = null; }
+    if(estado.expiraTimer){ window.clearTimeout(estado.expiraTimer); estado.expiraTimer = null; }
+  }
+  var lapbeUltimaAtividade = 0;
+  function lapbeRegistrarAtividade(){
+    var agora = Date.now();
+    var algumAvisado = lapbeInatividade.aluno.avisado || lapbeInatividade.comissao.avisado;
+    if(!algumAvisado && agora - lapbeUltimaAtividade < 5000) return;
+    lapbeUltimaAtividade = agora;
+    lapbeInatividadeReiniciar('aluno');
+    lapbeInatividadeReiniciar('comissao');
+  }
+  ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function(evento){
+    document.addEventListener(evento, lapbeRegistrarAtividade, {passive: true});
+  });
   function lapbeEstrelasTexto(nota){
     var n = Math.max(0, Math.min(5, Math.round(Number(nota) || 0)));
     var texto = '';
@@ -4684,7 +4882,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
         var link = el('a', 'btn btn-whats', 'WhatsApp ' + contato[0]);
         link.href = contato[1];
         link.target = '_blank';
-        link.rel = 'noopener';
+        link.rel = 'noopener noreferrer';
         link.setAttribute('aria-label', 'Falar com a comissão da LAPBE no WhatsApp pelo número ' + contato[0] + ' (abre em nova aba)');
         acoes.appendChild(link);
       });
@@ -4706,13 +4904,13 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       var link1 = el('a', null, '(17) 99110-0863');
       link1.href = 'https://wa.me/5517991100863';
       link1.target = '_blank';
-      link1.rel = 'noopener';
+      link1.rel = 'noopener noreferrer';
       texto.appendChild(link1);
       texto.appendChild(document.createTextNode(' ou '));
       var link2 = el('a', null, '(17) 99224-5443');
       link2.href = 'https://wa.me/5517992245443';
       link2.target = '_blank';
-      link2.rel = 'noopener';
+      link2.rel = 'noopener noreferrer';
       texto.appendChild(link2);
       texto.appendChild(document.createTextNode('.'));
       box.appendChild(texto);
@@ -4974,7 +5172,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
           var meetBtn = el('a', 'btn btn-gold meet-btn', 'Entrar na aula (Google Meet)');
           meetBtn.href = linkMeet;
           meetBtn.target = '_blank';
-          meetBtn.rel = 'noopener';
+          meetBtn.rel = 'noopener noreferrer';
           meetBtn.setAttribute('aria-label', 'Entrar na aula pelo Google Meet (abre em nova aba)');
           acesso.appendChild(meetBtn);
           acesso.appendChild(el('p', 'inscricao-note',
@@ -5235,11 +5433,11 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     nota.textContent = 'Escaneie o QR Code ou use o código copia-e-cola no aplicativo do seu banco. A confirmação é automática: assim que o pagamento cair, esta inscrição aparece como “tudo certo” aqui, sem precisar enviar comprovante.';
     box.appendChild(nota);
 
-    if(pix.qrCodeBase64){
+    var qrSeguro = lapbeQrSeguro(pix.qrCodeBase64);
+    if(qrSeguro){
       var qr = document.createElement('img');
       qr.className = 'pix-qr';
-      var base64 = String(pix.qrCodeBase64);
-      qr.src = base64.indexOf('data:') === 0 ? base64 : 'data:image/png;base64,' + base64;
+      qr.src = qrSeguro;
       qr.alt = 'QR Code Pix para pagar esta aula da LAPBE';
       box.appendChild(qr);
     }
@@ -5276,12 +5474,13 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     actions.appendChild(verifyBtn);
     box.appendChild(actions);
 
-    if(pix.ticketUrl && /^https:\/\//i.test(String(pix.ticketUrl))){
+    var ticketUrlSegura = lapbeLinkPagamentoSeguro(pix.ticketUrl);
+    if(ticketUrlSegura){
       var ticket = document.createElement('a');
       ticket.className = 'pix-ticket';
-      ticket.href = String(pix.ticketUrl);
+      ticket.href = ticketUrlSegura;
       ticket.target = '_blank';
-      ticket.rel = 'noopener';
+      ticket.rel = 'noopener noreferrer';
       ticket.textContent = 'Abrir página do pagamento';
       box.appendChild(ticket);
     }
@@ -5507,13 +5706,9 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
         alunoRender(data);
         alunoShowView('panel');
       } else {
-        alunoStopAllPixPolling();
-        alunoPixCache = {};
-        alunoSaveToken(null);
-        alunoRendered = false;
-        alunoShowForm('login');
-        alunoShowView('auth');
-        alunoSetError((data && data.error) ? String(data.error) : 'Sua sessão expirou. Entre de novo com o seu RA e a sua senha.');
+        alunoEncerrarSessao(
+          (data && data.error) ? String(data.error)
+            : 'Sua sessão expirou. Entre de novo com o seu RA e a sua senha.', false);
       }
     }, function(){
       alunoSetLoading(false);
@@ -5604,8 +5799,8 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       if(alunoRegisterEmail) alunoRegisterEmail.focus();
       return;
     }
-    if(password.length < 6){
-      alunoSetError('A senha precisa ter pelo menos 6 caracteres.');
+    if(!lapbeSenhaForte(password)){
+      alunoSetError('A senha precisa ter pelo menos 8 caracteres, com letras e números.');
       if(alunoRegisterSenha) alunoRegisterSenha.focus();
       return;
     }
@@ -5632,8 +5827,13 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     });
   });
 
-  if(alunoLogout) alunoLogout.addEventListener('click', function(){
+  /* sair/expirar/inatividade: apaga token e todos os dados do aluno da tela */
+  function alunoEncerrarSessao(mensagemErro, focarRa){
     certificadoFechar();
+    certificadoAtual = null;
+    certificadoAtualSemestre = null;
+    var certSheet = document.getElementById('certificado-sheet');
+    if(certSheet) certSheet.innerHTML = '';
     alunoStopAllPixPolling();
     alunoPixCache = {};
     alunoLastData = null;
@@ -5647,12 +5847,28 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       var box = document.getElementById(id);
       if(box){ box.innerHTML = ''; box.hidden = true; }
     });
+    var saudacao = document.getElementById('aluno-saudacao');
+    if(saudacao) saudacao.textContent = 'Olá!';
+    var raTexto = document.getElementById('aluno-ra-text');
+    if(raTexto) raTexto.textContent = '';
+    [['aluno-resumo-total', '0'], ['aluno-resumo-ok', '0'],
+     ['aluno-resumo-aguardando', '0'], ['aluno-resumo-pago', 'R$ 0,00']
+    ].forEach(function(par){
+      var item = document.getElementById(par[0]);
+      if(item) item.textContent = par[1];
+    });
+    var semInscricoes = document.getElementById('aluno-sem-inscricoes');
+    if(semInscricoes) semInscricoes.hidden = true;
     if(alunoLoginSenha) alunoLoginSenha.value = '';
     if(alunoRegisterSenha) alunoRegisterSenha.value = '';
     if(alunoRegisterConfirmar) alunoRegisterConfirmar.value = '';
     alunoShowForm('login');
     alunoShowView(LAPBE_API_URL ? 'auth' : 'aviso');
-    if(alunoLoginRa) alunoLoginRa.focus();
+    if(mensagemErro) alunoSetError(mensagemErro);
+    if(focarRa && alunoLoginRa) alunoLoginRa.focus();
+  }
+  if(alunoLogout) alunoLogout.addEventListener('click', function(){
+    alunoEncerrarSessao(null, true);
   });
 
   if(!LAPBE_API_URL) alunoShowView('aviso');
@@ -6083,11 +6299,11 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       var box = el('div', 'pix-box');
       box.appendChild(el('h5', null, 'Pague com Pix para confirmar esta aula'));
       box.appendChild(el('p', 'pix-note', 'Escaneie o QR Code ou use o código copia-e-cola no aplicativo do seu banco. A confirmação é automática: assim que o pagamento cair, sua inscrição aparece como “tudo certo” na Área do aluno, sem precisar enviar comprovante.'));
-      if(pix.qrCodeBase64){
+      var qrSeguro = lapbeQrSeguro(pix.qrCodeBase64);
+      if(qrSeguro){
         var qr = document.createElement('img');
         qr.className = 'pix-qr';
-        var base64 = String(pix.qrCodeBase64);
-        qr.src = base64.indexOf('data:') === 0 ? base64 : 'data:image/png;base64,' + base64;
+        qr.src = qrSeguro;
         qr.alt = 'QR Code Pix para pagar esta aula da LAPBE';
         box.appendChild(qr);
       }
@@ -6114,11 +6330,12 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       });
       actions.appendChild(copyBtn);
       box.appendChild(actions);
-      if(pix.ticketUrl && /^https:\/\//i.test(String(pix.ticketUrl))){
+      var ticketUrlSegura = lapbeLinkPagamentoSeguro(pix.ticketUrl);
+      if(ticketUrlSegura){
         var ticket = el('a', 'pix-ticket', 'Abrir página do pagamento');
-        ticket.href = String(pix.ticketUrl);
+        ticket.href = ticketUrlSegura;
         ticket.target = '_blank';
-        ticket.rel = 'noopener';
+        ticket.rel = 'noopener noreferrer';
         box.appendChild(ticket);
       }
       if(pix.expiraEm){
@@ -6290,9 +6507,11 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       comissaoLoading.hidden = !loading;
     }
   }
-  function comissaoSaveToken(token, refreshToken){
+  function comissaoSaveToken(token, refreshToken, manterPrazoInatividade){
     comissaoToken = token || null;
     comissaoRefreshToken = comissaoToken ? (refreshToken || null) : null;
+    if(comissaoToken){ if(!manterPrazoInatividade) lapbeInatividadeIniciar('comissao'); }
+    else lapbeInatividadeParar('comissao');
     try {
       if(comissaoToken) window.sessionStorage.setItem('lapbe-supabase-comissao-token', comissaoToken);
       else window.sessionStorage.removeItem('lapbe-supabase-comissao-token');
@@ -6311,11 +6530,74 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
   function comissaoSessionExpired(message){
     comissaoSaveToken(null);
     comissaoLoaded = false;
-    relatorioLimpar();
+    comissaoLimparDadosSensiveis();
     comissaoShowForm('login');
     comissaoShowView('auth');
     comissaoSetSuccess('');
     comissaoSetError(message || 'Sua sessão expirou. Entre de novo na área da comissão.');
+  }
+  /* sair/expirar/inatividade: apaga da tela inscrições, contas, relatório,
+     formulários com dados de alunos e qualquer senha/código digitado */
+  function comissaoLimparDadosSensiveis(){
+    limparFotoEditor('comissao');
+    comissaoAulasConhecidas = [];
+    calendarioEditandoId = null;
+    ['comissao-lista', 'comissao-contas', 'comissao-links-lista',
+     'calendario-lista', 'certificados-lista', 'comissao-import-resultado',
+     'comissao-desligados'].forEach(function(id){
+      var node = document.getElementById(id);
+      if(node) node.innerHTML = '';
+    });
+    var desligadosSecao = document.getElementById('comissao-desligados-secao');
+    if(desligadosSecao) desligadosSecao.hidden = true;
+    calendarioLimparFormulario();
+    calendarioFeedback('', '');
+    certificadosLiberadosAtual = null;
+    certificadosHorasEditadas = false;
+    certificadosFeedback('', '');
+    certificadosSincronizarFormulario();
+    var linksVazio = document.getElementById('comissao-links-vazio');
+    if(linksVazio) linksVazio.hidden = false;
+    emailLinksDisponivel = null;
+    emailLinksBusy = false;
+    var emailStatus = document.getElementById('comissao-email-status');
+    if(emailStatus){
+      emailStatus.className = 'email-links-status verificando';
+      emailStatus.textContent = 'Verificando o e-mail…';
+    }
+    var emailDescricao = document.getElementById('comissao-email-descricao');
+    if(emailDescricao) emailDescricao.textContent = 'Quem pagou a aula recebe o link do Meet no e-mail institucional, além de vê-lo na Área do aluno. Estamos verificando se o envio por e-mail já está ativo.';
+    emailLinksFeedback('', '');
+    var emailEnviarBtn = document.getElementById('comissao-email-enviar');
+    if(emailEnviarBtn){ emailEnviarBtn.disabled = false; emailEnviarBtn.textContent = 'Enviar links por e-mail agora'; }
+    var avalResumo = document.getElementById('comissao-avaliacoes-resumo');
+    if(avalResumo){ avalResumo.hidden = true; avalResumo.textContent = ''; }
+    ['comissao-link-feedback', 'comissao-import-feedback',
+     'comissao-desligados-feedback'].forEach(function(id){
+      var fb = document.getElementById(id);
+      if(fb){ fb.textContent = ''; fb.className = 'comissao-feedback'; }
+    });
+    var saudacao = document.getElementById('comissao-saudacao');
+    if(saudacao) saudacao.textContent = 'Olá!';
+    var cargoText = document.getElementById('comissao-cargo-text');
+    if(cargoText) cargoText.textContent = '';
+    [['comissao-resumo-total', '0'], ['comissao-resumo-ok', '0'],
+     ['comissao-resumo-pendentes', '0'], ['comissao-resumo-pago', 'R$ 0,00']
+    ].forEach(function(par){
+      var item = document.getElementById(par[0]);
+      if(item) item.textContent = par[1];
+    });
+    var resumoExtra = document.getElementById('comissao-resumo-extra');
+    if(resumoExtra) resumoExtra.textContent = '';
+    var listaNote = document.getElementById('comissao-lista-note');
+    if(listaNote) listaNote.textContent = '';
+    /* formulários: busca, filtros, link da aula, e-mails importados, senhas */
+    ['comissao-filter-form', 'comissao-link-form', 'comissao-import-form',
+     'comissao-login-form', 'comissao-setup-form'].forEach(function(id){
+      var form = document.getElementById(id);
+      if(form && form.reset) form.reset();
+    });
+    relatorioLimpar();
   }
   function comissaoHandleError(data, fallback){
     var message = (data && data.error) ? String(data.error) : fallback;
@@ -6478,7 +6760,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ comissaoSetError('Informe um e-mail válido.'); return; }
     if(!/^[a-z0-9._-]{3,30}$/.test(usuario)){ comissaoSetError('O usuário deve ter de 3 a 30 caracteres: letras, números, ponto, traço ou sublinhado.'); return; }
     if(!setupCode){ comissaoSetError('Informe o código de ativação da comissão.'); if(codigoEl) codigoEl.focus(); return; }
-    if(password.length < 8){ comissaoSetError('A senha precisa ter pelo menos 8 caracteres.'); if(senhaEl) senhaEl.focus(); return; }
+    if(!lapbeSenhaForte(password)){ comissaoSetError('A senha precisa ter pelo menos 8 caracteres, com letras e números.'); if(senhaEl) senhaEl.focus(); return; }
     if(password !== confirm){ comissaoSetError('As senhas não são iguais. Confira e tente de novo.'); if(confirmarEl) confirmarEl.focus(); return; }
     comissaoBusy = true;
     if(comissaoSetupBtn){ comissaoSetupBtn.disabled = true; comissaoSetupBtn.textContent = 'Criando conta...'; }
@@ -6508,49 +6790,10 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
 
   var comissaoLogout = document.getElementById('comissao-logout');
   if(comissaoLogout) comissaoLogout.addEventListener('click', function(){
-    limparFotoEditor('comissao');
     comissaoSaveToken(null);
     comissaoLoaded = false;
     comissaoClearMessages();
-    var lista = document.getElementById('comissao-lista');
-    if(lista) lista.innerHTML = '';
-    var contas = document.getElementById('comissao-contas');
-    if(contas) contas.innerHTML = '';
-    var links = document.getElementById('comissao-links-lista');
-    if(links) links.innerHTML = '';
-    var calendarioLista = document.getElementById('calendario-lista');
-    if(calendarioLista) calendarioLista.innerHTML = '';
-    calendarioLimparFormulario();
-    calendarioFeedback('', '');
-    certificadosLiberadosAtual = null;
-    certificadosHorasEditadas = false;
-    var certificadosLista = document.getElementById('certificados-lista');
-    if(certificadosLista) certificadosLista.innerHTML = '';
-    certificadosFeedback('', '');
-    certificadosSincronizarFormulario();
-    var linksVazio = document.getElementById('comissao-links-vazio');
-    if(linksVazio) linksVazio.hidden = false;
-    emailLinksDisponivel = null;
-    emailLinksBusy = false;
-    var emailStatus = document.getElementById('comissao-email-status');
-    if(emailStatus){
-      emailStatus.className = 'email-links-status verificando';
-      emailStatus.textContent = 'Verificando o e-mail…';
-    }
-    var emailDescricao = document.getElementById('comissao-email-descricao');
-    if(emailDescricao) emailDescricao.textContent = 'Quem pagou a aula recebe o link do Meet no e-mail institucional, além de vê-lo na Área do aluno. Estamos verificando se o envio por e-mail já está ativo.';
-    emailLinksFeedback('', '');
-    var emailEnviarBtn = document.getElementById('comissao-email-enviar');
-    if(emailEnviarBtn){ emailEnviarBtn.disabled = false; emailEnviarBtn.textContent = 'Enviar links por e-mail agora'; }
-    var avalResumo = document.getElementById('comissao-avaliacoes-resumo');
-    if(avalResumo){ avalResumo.hidden = true; avalResumo.textContent = ''; }
-    ['comissao-link-feedback', 'comissao-import-feedback'].forEach(function(id){
-      var fb = document.getElementById(id);
-      if(fb){ fb.textContent = ''; fb.className = 'comissao-feedback'; }
-    });
-    var importResultado = document.getElementById('comissao-import-resultado');
-    if(importResultado) importResultado.innerHTML = '';
-    relatorioLimpar();
+    comissaoLimparDadosSensiveis();
     comissaoShowForm('login');
     comissaoShowView('auth');
   });
@@ -6618,7 +6861,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
           var a = el('a', null, link);
           a.href = link;
           a.target = '_blank';
-          a.rel = 'noopener';
+          a.rel = 'noopener noreferrer';
           p.appendChild(a);
           li.appendChild(p);
         } else if(item.linkMeet){
@@ -6772,7 +7015,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
         var a = el('a', null, link);
         a.href = link;
         a.target = '_blank';
-        a.rel = 'noopener';
+        a.rel = 'noopener noreferrer';
         linkP.appendChild(a);
         item.appendChild(linkP);
       } else {
@@ -7277,7 +7520,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
             var wa = el('a', null, inscricao.telefone);
             wa.href = 'https://wa.me/' + (digits.length <= 11 ? '55' + digits : digits);
             wa.target = '_blank';
-            wa.rel = 'noopener';
+            wa.rel = 'noopener noreferrer';
             telLi.appendChild(wa);
           } else {
             telLi.appendChild(el('strong', null, inscricao.telefone));
@@ -7294,13 +7537,14 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
         comissaoMetaItem(meta, 'Vai faltar', inscricao.vaiFaltar);
         comissaoMetaItem(meta, 'Justificativa', inscricao.justificativa);
         comissaoMetaItem(meta, 'Status Mercado Pago', inscricao.mpStatus);
-        if(inscricao.comprovanteUrl && /^https:\/\//i.test(String(inscricao.comprovanteUrl))){
+        var comprovanteSeguro = lapbeLinkExternoSeguro(inscricao.comprovanteUrl);
+        if(comprovanteSeguro){
           var compLi = el('li');
           compLi.appendChild(document.createTextNode('Comprovante: '));
           var comp = el('a', null, 'abrir comprovante');
-          comp.href = String(inscricao.comprovanteUrl).split(' ')[0];
+          comp.href = comprovanteSeguro;
           comp.target = '_blank';
-          comp.rel = 'noopener';
+          comp.rel = 'noopener noreferrer';
           compLi.appendChild(comp);
           meta.appendChild(compLi);
         }
@@ -7594,11 +7838,11 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       comissaoExportar.disabled = false;
       comissaoExportar.textContent = 'Exportar CSV';
       if(data && data.ok && typeof data.csv === 'string'){
-        var blob = new Blob([data.csv], {type: 'text/csv;charset=utf-8'});
+        var blob = new Blob([lapbeCsvSeguro(data.csv)], {type: 'text/csv;charset=utf-8'});
         var url = URL.createObjectURL(blob);
         var a = document.createElement('a');
         a.href = url;
-        a.download = data.filename ? String(data.filename) : 'lapbe-inscricoes.csv';
+        a.download = lapbeNomeArquivoSeguro(data.filename, 'lapbe-inscricoes.csv');
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -8077,7 +8321,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
   }
   function relatorioCsvCelula(valor){
     var texto = (valor === null || valor === undefined) ? '' : String(valor);
-    if(/^[=+\-@\t\r]/.test(texto)) texto = "'" + texto;
+    if(/^[ \t]*[=+\-@\t\r]/.test(texto)) texto = "'" + texto;
     if(/[";\n\r]/.test(texto)) texto = '"' + texto.replace(/"/g, '""') + '"';
     return texto;
   }
@@ -8518,6 +8762,9 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     }
   }
   comissaoShowView(comissaoToken ? 'dashboard' : 'auth');
+  /* sessão restaurada do sessionStorage também entra no prazo de inatividade */
+  if(alunoToken) lapbeInatividadeIniciar('aluno');
+  if(comissaoToken) lapbeInatividadeIniciar('comissao');
 
   var start = (location.hash || '').replace('#','');
   if(panels[start] && start !== 'inicio') show(start, false);
