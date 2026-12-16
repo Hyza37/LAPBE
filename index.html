@@ -1150,6 +1150,28 @@
   .link-aula-item p{margin:3px 0 0;color:var(--muted)}
   .link-aula-item a{font-weight:700;color:var(--navy);text-underline-offset:3px;overflow-wrap:anywhere}
   :root[data-theme="dark"] .link-aula-item a{color:var(--sky)}
+  .email-links-box{
+    border:1px solid var(--line);border-radius:16px;background:var(--sky-soft);
+    padding:18px;margin:0 0 20px;
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .email-links-topo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:8px}
+  .email-links-box h4{margin:0;font-size:1.08rem;color:var(--navy)}
+  :root[data-theme="dark"] .email-links-box h4{color:#F5F7FA}
+  .email-links-status{
+    display:inline-flex;align-items:center;gap:7px;border-radius:999px;
+    padding:6px 14px;font-weight:800;font-size:.92rem;line-height:1.35;
+  }
+  .email-links-status.ativo{background:var(--ok-bg);border:1px solid var(--ok-border);color:var(--ok-text)}
+  .email-links-status.aguardando{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 65%,var(--navy));color:var(--navy)}
+  :root[data-theme="dark"] .email-links-status.aguardando{color:var(--gold)}
+  .email-links-status.verificando{background:var(--card);border:1px solid var(--line);color:var(--muted)}
+  .email-links-box p{margin:0;color:var(--muted);max-width:68ch}
+  .email-links-box p strong{color:var(--ink)}
+  .email-links-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  .email-links-acoes .btn{min-height:52px}
+  .email-links-acoes .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .email-links-box .comissao-feedback{margin-top:12px}
   .import-resultado{margin-top:16px}
   .import-resultado:empty{margin-top:0}
   .import-resultado p{margin:0 0 8px;font-weight:700}
@@ -2330,7 +2352,7 @@
             <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
             <div>
               <h3>Informe o e-mail institucional</h3>
-              <p>Na inscrição, é preciso informar o <strong>e-mail institucional</strong>: é por ele que os participantes serão adicionados à turma da LAPBE no Google Classroom.</p>
+              <p>Na inscrição, é preciso informar o <strong>e-mail institucional</strong>: é por ele que os participantes serão adicionados à turma da LAPBE no Google Classroom. Depois que o pagamento da aula for confirmado, o <strong>link do Google Meet</strong> também é enviado para esse e-mail — além de ficar disponível na <strong>Área do aluno</strong>.</p>
             </div>
           </li>
           <li>
@@ -2390,7 +2412,7 @@
             <div class="field">
               <label for="insc-email">E-mail institucional</label>
               <input id="insc-email" name="emailInstitucional" type="email" autocomplete="email" placeholder="seu.nome@sou.unifeb.edu.br" required aria-describedby="insc-email-hint" />
-              <p class="field-hint" id="insc-email-hint">É por ele que você entra na turma da LAPBE no Google Classroom.</p>
+              <p class="field-hint" id="insc-email-hint">É por ele que você entra na turma da LAPBE no Google Classroom. Quem pagou a aula também recebe o link do Meet nesse e-mail, além de vê-lo na Área do aluno — confira se digitou certinho.</p>
             </div>
             <div class="field field-wide">
               <label id="insc-aula-label">Aula em que você quer se inscrever</label>
@@ -2426,6 +2448,7 @@
               <li><strong>Falta justificada não conta</strong> na frequência nem para o desligamento; ausência sem justificativa conta como falta.</li>
               <li>Horas complementares e certificado exigem <strong>frequência mínima de 75%</strong> em cada semestre; a quantidade de horas complementares é definida pela coordenação ao fim de cada semestre, a contagem recomeça a cada semestre e o histórico passado fica na Área do aluno.</li>
               <li><strong>Três faltas consecutivas sem justificativa</strong> resultam em desligamento da liga e <strong>bloqueio de novas inscrições até a comissão liberar</strong>.</li>
+              <li>Depois que o pagamento for confirmado, o <strong>link da aula (Google Meet)</strong> fica na <strong>Área do aluno</strong> e também é enviado para o <strong>e-mail institucional</strong> informado na inscrição.</li>
               <li>A gravação da aula fica disponível no Google Classroom por <strong>uma semana</strong>.</li>
             </ul>
             <label class="checkbox-row" for="insc-termo">
@@ -2468,7 +2491,7 @@
             <div class="n" aria-hidden="true">3</div>
             <div>
               <h4>Passo 3 — Acompanhe na Área do aluno</h4>
-              <p>Crie sua senha na <strong>Área do aluno</strong> com o seu RA e e-mail institucional para ver suas aulas e se está <strong>tudo certo</strong> com o pagamento e a inscrição.</p>
+              <p>Crie sua senha na <strong>Área do aluno</strong> com o seu RA e e-mail institucional para ver suas aulas e se está <strong>tudo certo</strong> com o pagamento e a inscrição. Quando o pagamento for confirmado, o link do Meet aparece lá e também chega no seu <strong>e-mail institucional</strong>.</p>
             </div>
           </div>
         </div>
@@ -2501,7 +2524,7 @@
       <div class="section-head">
         <div class="rule"></div>
         <h2 id="aluno-titulo">Área do aluno</h2>
-        <p>Entre com o seu RA e a sua senha para ver as suas aulas, entrar no Google Meet das aulas pagas, acompanhar a sua presença e frequência e avaliar cada aula.</p>
+        <p>Entre com o seu RA e a sua senha para ver as suas aulas, entrar no Google Meet das aulas pagas, acompanhar a sua presença e frequência e avaliar cada aula. Quem pagou também recebe o link da aula no <strong>e-mail institucional</strong>, além de vê-lo aqui.</p>
       </div>
 
       <div class="aluno-shell">
@@ -2611,7 +2634,7 @@
       <div class="section-head">
         <div class="rule"></div>
         <h2 id="comissao-area-titulo">Área da comissão</h2>
-        <p>Espaço restrito da comissão da LAPBE para cadastrar as datas das aulas, acompanhar as inscrições, liberar o link do Meet só para quem pagou, registrar presença, ver as avaliações das aulas e exportar a lista.</p>
+        <p>Espaço restrito da comissão da LAPBE para cadastrar as datas das aulas, acompanhar as inscrições, liberar e enviar por e-mail o link do Meet só para quem pagou, registrar presença, ver as avaliações das aulas e exportar a lista.</p>
       </div>
 
       <div class="comissao-shell">
@@ -2791,7 +2814,7 @@
                 <div class="field field-wide">
                   <label for="calendario-link">Link do Google Meet (opcional)</label>
                   <input id="calendario-link" type="url" inputmode="url" autocomplete="off" placeholder="https://meet.google.com/xxx-xxxx-xxx" aria-describedby="calendario-link-hint" />
-                  <p class="field-hint" id="calendario-link-hint">Pode preencher depois, editando a aula. Só aluno com pagamento confirmado vê o link.</p>
+                  <p class="field-hint" id="calendario-link-hint">Pode preencher depois, editando a aula. Só aluno com pagamento confirmado vê o link na Área do aluno e recebe o link no e-mail institucional.</p>
                 </div>
               </div>
               <div class="calendario-form-acoes">
@@ -2832,7 +2855,18 @@
 
           <div class="comissao-tools">
             <h3>Link das aulas (Meet)</h3>
-            <p class="tools-note">Cadastre o link do Google Meet de cada aula. Só o aluno com pagamento confirmado daquela aula vê o botão de entrada na Área do aluno. No Meet, deixe a entrada com aprovação do organizador e confira o e-mail institucional de quem pedir para entrar antes de aceitar.</p>
+            <p class="tools-note">Cadastre o link do Google Meet de cada aula. Só o aluno com pagamento confirmado daquela aula vê o botão de entrada na Área do aluno e recebe o link também no e-mail institucional. No Meet, deixe a entrada com aprovação do organizador e confira o e-mail institucional de quem pedir para entrar antes de aceitar.</p>
+            <div class="email-links-box" id="comissao-email-links">
+              <div class="email-links-topo">
+                <h4>Link da aula por e-mail</h4>
+                <span class="email-links-status verificando" id="comissao-email-status" role="status">Verificando o e-mail…</span>
+              </div>
+              <p id="comissao-email-descricao">Quem pagou a aula recebe o link do Meet no e-mail institucional, além de vê-lo na Área do aluno. Estamos verificando se o envio por e-mail já está ativo.</p>
+              <div class="email-links-acoes">
+                <button type="button" class="btn btn-gold" id="comissao-email-enviar">Enviar links por e-mail agora</button>
+              </div>
+              <p class="comissao-feedback" id="comissao-email-feedback" role="status" aria-live="polite"></p>
+            </div>
             <form class="aluno-form" id="comissao-link-form" novalidate>
               <div class="form-grid">
                 <div class="field">
@@ -4327,13 +4361,13 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
           meetBtn.setAttribute('aria-label', 'Entrar na aula pelo Google Meet (abre em nova aba)');
           acesso.appendChild(meetBtn);
           acesso.appendChild(el('p', 'inscricao-note',
-            'Entre com o seu e-mail institucional: a comissão confere o pagamento e aprova a entrada na sala.'));
+            'Entre com o seu e-mail institucional: a comissão confere o pagamento e aprova a entrada na sala. Você também recebe este link no seu e-mail institucional.'));
           card.appendChild(acesso);
         } else if(pagoConfirmado){
           var aguardandoLink = el('div', 'aula-acesso');
           if(dataHoraAula) aguardandoLink.appendChild(el('p', 'aula-datahora', 'Aula em ' + dataHoraAula));
           aguardandoLink.appendChild(el('p', 'inscricao-note',
-            'O link da aula aparece aqui quando a comissão liberar.'));
+            'O link da aula aparece aqui quando a comissão liberar — e também é enviado para o seu e-mail institucional.'));
           card.appendChild(aguardandoLink);
         }
 
@@ -5495,7 +5529,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       inscSuccess.appendChild(manual);
     }
 
-    inscSuccess.appendChild(el('p', null, 'Para acompanhar: crie sua senha na Área do aluno com o seu RA e e-mail institucional e veja suas aulas e se o pagamento já foi verificado.'));
+    inscSuccess.appendChild(el('p', null, 'Para acompanhar: crie sua senha na Área do aluno com o seu RA e e-mail institucional e veja suas aulas e se o pagamento já foi verificado. Depois que o pagamento for confirmado, o link da aula aparece lá e também é enviado para o seu e-mail institucional.'));
 
     var botoes = el('div', 'insc-success-actions');
     var alunoBtn = el('button', 'btn btn-gold', 'Ir para a Área do aluno');
@@ -5604,6 +5638,8 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
   var certificadosLiberadosAtual = null; /* null = servidor ainda sem certificados */
   var certificadosBusy = false;
   var certificadosHorasEditadas = false;
+  var emailLinksBusy = false;
+  var emailLinksDisponivel = null; /* null = ainda não sabemos (ou servidor antigo, sem emailLinks) */
   var comissaoToken = null;
   var comissaoRefreshToken = null;
   try {
@@ -5865,6 +5901,18 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     certificadosSincronizarFormulario();
     var linksVazio = document.getElementById('comissao-links-vazio');
     if(linksVazio) linksVazio.hidden = false;
+    emailLinksDisponivel = null;
+    emailLinksBusy = false;
+    var emailStatus = document.getElementById('comissao-email-status');
+    if(emailStatus){
+      emailStatus.className = 'email-links-status verificando';
+      emailStatus.textContent = 'Verificando o e-mail…';
+    }
+    var emailDescricao = document.getElementById('comissao-email-descricao');
+    if(emailDescricao) emailDescricao.textContent = 'Quem pagou a aula recebe o link do Meet no e-mail institucional, além de vê-lo na Área do aluno. Estamos verificando se o envio por e-mail já está ativo.';
+    emailLinksFeedback('', '');
+    var emailEnviarBtn = document.getElementById('comissao-email-enviar');
+    if(emailEnviarBtn){ emailEnviarBtn.disabled = false; emailEnviarBtn.textContent = 'Enviar links por e-mail agora'; }
     var avalResumo = document.getElementById('comissao-avaliacoes-resumo');
     if(avalResumo){ avalResumo.hidden = true; avalResumo.textContent = ''; }
     ['comissao-link-feedback', 'comissao-import-feedback'].forEach(function(id){
@@ -5950,6 +5998,49 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
       });
     }
     if(vazio) vazio.hidden = links.length !== 0;
+  }
+
+  /* ---------- link da aula por e-mail (comissão) ----------
+     A listagem traz emailLinks {disponivel, enviados}; servidor antigo,
+     sem esse campo, cai em "aguardando configuração" sem quebrar o painel. */
+  function emailLinksFeedback(message, tipo){
+    var fb = document.getElementById('comissao-email-feedback');
+    if(!fb) return;
+    fb.className = 'comissao-feedback' + (tipo ? ' ' + tipo : '');
+    fb.textContent = message || '';
+  }
+  function comissaoRenderEmailLinks(emailLinks){
+    var status = document.getElementById('comissao-email-status');
+    var descricao = document.getElementById('comissao-email-descricao');
+    if(!status || !descricao) return;
+    if(!emailLinks || typeof emailLinks !== 'object'){
+      emailLinksDisponivel = null;
+      status.className = 'email-links-status aguardando';
+      status.textContent = 'Aguardando configuração';
+      descricao.textContent = 'O envio do link por e-mail ainda não está ativo: falta configurar o serviço de e-mail no servidor — isso é feito fora do site, sem colar nenhuma chave aqui. Por enquanto, quem pagou continua vendo o link normalmente na Área do aluno.';
+      return;
+    }
+    var disponivel = alunoIsTrue(emailLinks.disponivel);
+    emailLinksDisponivel = disponivel;
+    var enviados = alunoNumero(emailLinks.enviados, null);
+    if(disponivel){
+      status.className = 'email-links-status ativo';
+      status.textContent = 'E-mail ativo ✓';
+      var texto = 'Quem pagou a aula recebe o link do Meet no e-mail institucional, além de vê-lo na Área do aluno.';
+      if(enviados !== null && enviados >= 0){
+        texto += enviados === 0
+          ? ' Nenhum link foi enviado por e-mail ainda.'
+          : (enviados === 1
+            ? ' Já foi enviado 1 link por e-mail.'
+            : ' Já foram enviados ' + Math.floor(enviados) + ' links por e-mail.');
+      }
+      texto += ' Use o botão abaixo para enviar agora os links que ainda estiverem pendentes.';
+      descricao.textContent = texto;
+    } else {
+      status.className = 'email-links-status aguardando';
+      status.textContent = 'Aguardando configuração';
+      descricao.textContent = 'O envio do link por e-mail ainda não está ativo: falta configurar o serviço de e-mail no servidor — isso é feito fora do site, sem colar nenhuma chave aqui. Por enquanto, quem pagou continua vendo o link normalmente na Área do aluno.';
+    }
   }
 
   /* ---------- calendário de aulas (comissão) ----------
@@ -6477,6 +6568,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     comissaoRenderAulas((data && data.aulas) || inscricoes.map(function(i){ return i && i.aula; }));
     comissaoRenderCalendario(data && data.aulasTodas);
     comissaoRenderLinks(data && data.linksAulas);
+    comissaoRenderEmailLinks(data && data.emailLinks);
     comissaoRenderAulas([]);
     comissaoRenderResumoAvaliacoes(data, inscricoes);
     comissaoRenderDesligados(data);
@@ -6999,7 +7091,7 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     }).then(function(data){
       if(btn){ btn.disabled = false; btn.textContent = 'Salvar link da aula'; }
       if(data && data.ok){
-        feedback('Link salvo! Só alunos com pagamento confirmado desta aula veem o botão “Entrar na aula” na Área do aluno.', 'ok');
+        feedback('Link salvo! Só alunos com pagamento confirmado desta aula veem o botão “Entrar na aula” na Área do aluno e recebem o link também no e-mail institucional.', 'ok');
         comissaoLoadList(true);
       } else {
         feedback(lapbeErroAmigavel(data, 'Não foi possível salvar o link agora. Tente de novo.'), 'erro');
@@ -7008,6 +7100,81 @@ const LAPBE_API_URL = (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)
     }, function(){
       if(btn){ btn.disabled = false; btn.textContent = 'Salvar link da aula'; }
       feedback('Não foi possível conectar agora. Verifique a sua internet e tente de novo.', 'erro');
+    });
+  });
+
+  /* enviar agora, por e-mail, os links pendentes de quem já pagou */
+  var comissaoEmailEnviar = document.getElementById('comissao-email-enviar');
+  if(comissaoEmailEnviar) comissaoEmailEnviar.addEventListener('click', function(){
+    if(emailLinksBusy) return;
+    if(!comissaoToken){ comissaoSessionExpired(); return; }
+    emailLinksBusy = true;
+    comissaoEmailEnviar.disabled = true;
+    comissaoEmailEnviar.textContent = 'Enviando links por e-mail...';
+    emailLinksFeedback('Enviando o link da aula para o e-mail institucional de quem já pagou...', '');
+    alunoApi({action: 'comissao_enviar_links_email', token: comissaoToken}).then(function(data){
+      emailLinksBusy = false;
+      comissaoEmailEnviar.disabled = false;
+      comissaoEmailEnviar.textContent = 'Enviar links por e-mail agora';
+      if(data && data.ok){
+        var enviados = Math.max(0, Math.floor(alunoNumero(data.enviados, 0)));
+        var pendentes = Math.max(0, Math.floor(alunoNumero(data.pendentes, 0)));
+        var disponivel = (data.emailDisponivel === undefined || data.emailDisponivel === null)
+          ? true
+          : alunoIsTrue(data.emailDisponivel);
+        comissaoRenderEmailLinks({disponivel: disponivel});
+        if(!disponivel){
+          emailLinksFeedback(
+            'Ainda não foi possível enviar: falta configurar o serviço de e-mail no servidor — isso é feito fora do site, sem colar nenhuma chave aqui. Quem pagou continua vendo o link na Área do aluno.' +
+            (pendentes > 0
+              ? (pendentes === 1 ? ' Há 1 link aguardando envio.' : ' Há ' + pendentes + ' links aguardando envio.')
+              : ''),
+            'erro');
+        } else if(enviados > 0 && pendentes > 0){
+          emailLinksFeedback(
+            'Pronto! ' + (enviados === 1 ? '1 link enviado agora' : enviados + ' links enviados agora') +
+            ' para o e-mail institucional de quem já pagou. Ainda ' +
+            (pendentes === 1 ? 'resta 1 link pendente' : 'restam ' + pendentes + ' links pendentes') +
+            ' — confira se o link dessas aulas já foi cadastrado e tente de novo em instantes.',
+            'ok');
+        } else if(enviados > 0){
+          emailLinksFeedback(
+            'Pronto! ' + (enviados === 1 ? '1 link enviado agora' : enviados + ' links enviados agora') +
+            ' para o e-mail institucional de quem já pagou. Nenhum link ficou pendente.',
+            'ok');
+        } else if(pendentes > 0){
+          emailLinksFeedback(
+            'Nenhum link foi enviado agora e ainda ' +
+            (pendentes === 1 ? 'há 1 link pendente' : 'há ' + pendentes + ' links pendentes') +
+            '. Confira se o link da aula já foi cadastrado aqui em cima e tente de novo em instantes.',
+            'erro');
+        } else {
+          emailLinksFeedback(
+            'Nenhum link pendente: quem já pagou já recebeu o link no e-mail institucional — e também vê o link na Área do aluno.',
+            'ok');
+        }
+        /* atualiza o status e o total de enviados da listagem */
+        comissaoLoadList(true);
+      } else {
+        var erro = (data && data.error) ? String(data.error) : '';
+        if(/sessão expirou/i.test(erro)){
+          emailLinksFeedback('', '');
+          comissaoSessionExpired(erro);
+        } else if(!erro || /action|ação desconhecida|desconhecid|not found|404|não implementad|e-?mail|configur/i.test(erro)){
+          /* servidor antigo ou serviço de e-mail ainda não configurado */
+          comissaoRenderEmailLinks({disponivel: false});
+          emailLinksFeedback(
+            'O envio por e-mail ainda não está ativo: falta configurar o serviço de e-mail no servidor — isso é feito fora do site, sem colar nenhuma chave aqui. Quem pagou continua vendo o link na Área do aluno.',
+            'erro');
+        } else {
+          emailLinksFeedback(erro, 'erro');
+        }
+      }
+    }, function(){
+      emailLinksBusy = false;
+      comissaoEmailEnviar.disabled = false;
+      comissaoEmailEnviar.textContent = 'Enviar links por e-mail agora';
+      emailLinksFeedback('Não foi possível conectar agora. Verifique a sua internet e tente de novo.', 'erro');
     });
   });
 
